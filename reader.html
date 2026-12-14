@@ -211,5 +211,59 @@
             }
         });
     </script>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyDydTDF5_DOC3BDH6YAbkcNu_NT0qmRcTc",
+        authDomain: "nepplaygaming.firebaseapp.com",
+        projectId: "nepplaygaming",
+        storageBucket: "nepplaygaming.firebasestorage.app",
+        messagingSenderId: "893565645520",
+        appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Hide the page immediately to prevent flashing content
+    document.documentElement.style.display = 'none';
+
+    onAuthStateChanged(auth, async (user) => {
+        if (user) {
+            // Check if user has paid
+            try {
+                const userDoc = await getDoc(doc(db, "users", user.uid));
+                if (userDoc.exists() && userDoc.data().hasPaidBBS === true) {
+                    // GRANT ACCESS
+                    document.documentElement.style.display = 'block';
+                    
+                    // Update the watermark dynamically with their real email!
+                    const watermarkDiv = document.getElementById('watermark');
+                    if (watermarkDiv) {
+                        let html = '';
+                        for (let i = 0; i < 30; i++) {
+                            html += `<span>${user.email}</span>`;
+                        }
+                        watermarkDiv.innerHTML = html;
+                    }
+                } else {
+                    // LOGGED IN BUT HASN'T PAID
+                    alert("You have not purchased the eBook yet. Please pay Rs. 250 to unlock.");
+                    window.location.href = 'index.html'; 
+                }
+            } catch (e) {
+                console.error(e);
+                window.location.href = 'index.html';
+            }
+        } else {
+            // NOT LOGGED IN
+            window.location.href = 'login.html';
+        }
+    });
+</script>
 </body>
 </html>
