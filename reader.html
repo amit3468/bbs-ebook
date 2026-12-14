@@ -3,157 +3,225 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BBS 1st Year - eBook Reader</title>
+    <title>BBS 1st Year - Premium eBook</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-               /* 🚨 ANTI-SCREENSHOT & ANTI-COPY CSS */
+        /* 🚨 ANTI-COPY & DRAG CSS */
         body {
-            -webkit-user-select: none; /* Safari */
-            -ms-user-select: none; /* IE 10 and IE 11 */
-            user-select: none; /* Standard syntax */
-            -webkit-touch-callout: none; /* Stops the long-press menu on iOS */
+            -webkit-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none; /* Stops iOS long-press menu */
             background-color: #f8f9fa;
-            font-family: 'Georgia', serif; 
+            font-family: 'Georgia', serif;
         }
-        /* Prevent image dragging */
         img { pointer-events: none; -webkit-user-drag: none; }
 
         /* 🚨 WATERMARK CSS */
         .watermark-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 9999;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-around;
-            align-content: space-around;
-            opacity: 0.08; /* Very faint so it doesn't ruin reading */
-            transform: rotate(-30deg);
-            font-size: 24px;
-            font-weight: bold;
-            color: #000;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9999;
+            display: flex; flex-wrap: wrap;
+            justify-content: space-around; align-content: space-around;
+            opacity: 0.06; transform: rotate(-30deg);
+            font-size: 24px; font-weight: bold; color: #000;
             font-family: Arial, sans-serif;
         }
 
-        /* 🚨 BLUR ON FOCUS LOSS OVERLAY */
+        /* 🚨 BLUR OVERLAY */
         #focus-loss-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.95);
-            z-index: 10000;
-            color: white;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 20px;
+            display: none; position: fixed; inset: 0;
+            background: rgba(0, 0, 0, 0.95); z-index: 10000;
+            color: white; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center; padding: 20px; cursor: pointer;
         }
         
-        /* Reading Area */
+        /* Reading Area Styling */
         .reading-area {
-            max-width: 800px;
-            margin: 0 auto;
-            background: white;
-            padding: 40px;
-            box-shadow: 0 0 20px rgba(0,0,0,0.05);
-            border-radius: 8px;
-            line-height: 1.8;
-            color: #333;
+            max-width: 850px; margin: 0 auto; background: white;
+            padding: 50px; box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            border-radius: 8px; line-height: 1.8; color: #1f2937;
         }
-        .reading-area h1, .reading-area h2, .reading-area h3 { font-family: 'Segoe UI', sans-serif; color: #1a202c; margin-top: 1.5em; margin-bottom: 0.5em; }
-        .reading-area p { margin-bottom: 1em; text-align: justify; }
-        .highlight { background-color: #fef08a; padding: 0 4px; border-radius: 4px; }
+        .reading-area h1 { font-size: 2rem; font-weight: 900; color: #1e3a8a; margin-bottom: 0.5rem; font-family: 'Segoe UI', sans-serif; }
+        .reading-area h2 { font-size: 1.5rem; font-weight: 800; color: #2563eb; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; font-family: 'Segoe UI', sans-serif; }
+        .reading-area h3 { font-size: 1.2rem; font-weight: 700; color: #374151; margin-top: 1.5rem; margin-bottom: 0.75rem; font-family: 'Segoe UI', sans-serif; }
+        .reading-area p { margin-bottom: 1.2rem; text-align: justify; }
+        .reading-area ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.2rem; }
+        .reading-area li { margin-bottom: 0.5rem; }
+        
+        /* Highlight boxes */
+        .question-box { background-color: #f3f4f6; border-left: 4px solid #3b82f6; padding: 1rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0; font-family: 'Segoe UI', sans-serif; }
+        .answer-box { background-color: #ecfdf5; border-left: 4px solid #10b981; padding: 1rem; margin: 1rem 0; border-radius: 0 8px 8px 0; font-family: 'Segoe UI', sans-serif; color: #065f46; }
     </style>
 </head>
 <body class="bg-gray-100">
 
-    <!-- 🚨 WATERMARK (Dynamically generated based on user) -->
-    <div class="watermark-overlay" id="watermark">
-        <!-- JS will fill this with the user's email -->
-    </div>
+    <!-- 🚨 WATERMARK -->
+    <div class="watermark-overlay" id="watermark"></div>
 
-    <!-- 🚨 BLUR OVERLAY (Shows if they try to take a screenshot or switch tabs) -->
+    <!-- 🚨 BLUR OVERLAY -->
     <div id="focus-loss-overlay">
         <i class="fa-solid fa-eye-slash text-6xl mb-4 text-red-500"></i>
-        <h1 class="text-3xl font-bold mb-2">Screen Hidden for Security</h1>
-        <p class="text-gray-400">Please click anywhere to continue reading.</p>
-        <p class="text-sm text-red-400 mt-4">Screenshots and screen recording are strictly prohibited.</p>
+        <h1 class="text-3xl font-bold mb-2 font-sans">Screen Hidden for Security</h1>
+        <p class="text-gray-400 font-sans">Tap anywhere to continue reading.</p>
+        <p class="text-sm text-red-400 mt-4 font-sans">This content is watermarked to your account.</p>
     </div>
 
     <!-- Top Navigation -->
     <nav class="bg-white border-b border-gray-200 fixed w-full top-0 z-50">
-        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <i class="fa-solid fa-book-open text-blue-600 text-xl"></i>
-                <span class="font-bold text-gray-800">BBS 1st Year Premium eBook</span>
+                <span class="font-bold text-gray-800 font-sans hidden sm:block">BBS 1st Year Premium eBook</span>
+                <span class="font-bold text-gray-800 font-sans sm:hidden">BBS eBook</span>
             </div>
             <div class="flex items-center gap-4">
-                <span class="text-sm font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full border border-green-200">
+                <span class="text-xs font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full border border-green-200 font-sans">
                     <i class="fa-solid fa-circle-check mr-1"></i> Premium Unlocked
                 </span>
-                <button onclick="alert('Logging out...')" class="text-gray-500 hover:text-red-500"><i class="fa-solid fa-right-from-bracket"></i></button>
+                <a href="index.html" class="text-gray-500 hover:text-red-500 font-sans"><i class="fa-solid fa-right-from-bracket"></i></a>
             </div>
         </div>
     </nav>
 
     <!-- Main Content -->
-    <div class="pt-24 pb-20 px-4 flex gap-6 max-w-6xl mx-auto">
+    <div class="pt-24 pb-20 px-4 flex gap-6 max-w-7xl mx-auto">
         
         <!-- Sidebar (Table of Contents) -->
-        <div class="w-1/4 hidden md:block">
-            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sticky top-24">
-                <h3 class="font-bold text-gray-800 mb-4 border-b pb-2">Table of Contents</h3>
-                <ul class="space-y-2 text-sm text-gray-600">
-                    <li class="font-bold text-blue-600 bg-blue-50 p-2 rounded cursor-pointer"><i class="fa-solid fa-book mr-2"></i> Chapter 1: Accounting</li>
-                    <li class="p-2 hover:bg-gray-50 rounded cursor-pointer"><i class="fa-solid fa-book mr-2"></i> Chapter 2: Economics</li>
-                    <li class="p-2 hover:bg-gray-50 rounded cursor-pointer"><i class="fa-solid fa-book mr-2"></i> Chapter 3: Business Math</li>
-                    <li class="mt-4 pt-4 border-t border-gray-100 font-bold text-gray-800">Old is Gold Solutions</li>
-                    <li class="p-2 hover:bg-gray-50 rounded cursor-pointer"><i class="fa-solid fa-file-lines mr-2 text-green-500"></i> 2079 Past Paper</li>
-                    <li class="p-2 hover:bg-gray-50 rounded cursor-pointer"><i class="fa-solid fa-file-lines mr-2 text-green-500"></i> 2078 Past Paper</li>
-                </ul>
+        <div class="w-1/4 hidden lg:block">
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sticky top-24 max-h-[80vh] overflow-y-auto">
+                <h3 class="font-bold text-gray-800 mb-4 border-b pb-2 font-sans">Table of Contents</h3>
+                
+                <div class="mb-4">
+                    <h4 class="font-black text-blue-900 text-sm uppercase mb-2">1. Financial Accounting</h4>
+                    <ul class="space-y-1 text-sm text-gray-600 font-sans">
+                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer text-blue-600 font-bold"><i class="fa-solid fa-book mr-2"></i> Ch 1: Basic Concepts</li>
+                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer"><i class="fa-solid fa-book mr-2"></i> Ch 2: Journal & Ledger</li>
+                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer"><i class="fa-solid fa-book mr-2"></i> Ch 3: Trial Balance</li>
+                    </ul>
+                </div>
+
+                <div class="mb-4">
+                    <h4 class="font-black text-blue-900 text-sm uppercase mb-2">2. Business Economics</h4>
+                    <ul class="space-y-1 text-sm text-gray-600 font-sans">
+                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer"><i class="fa-solid fa-book mr-2"></i> Ch 1: Intro to Economics</li>
+                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer"><i class="fa-solid fa-book mr-2"></i> Ch 2: Demand & Supply</li>
+                    </ul>
+                </div>
+
+                <div class="mb-4">
+                    <h4 class="font-black text-blue-900 text-sm uppercase mb-2">3. Business Math</h4>
+                    <ul class="space-y-1 text-sm text-gray-600 font-sans">
+                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer"><i class="fa-solid fa-book mr-2"></i> Ch 1: Set Theory</li>
+                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer"><i class="fa-solid fa-book mr-2"></i> Ch 2: Functions</li>
+                    </ul>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-gray-100">
+                    <h4 class="font-black text-red-600 text-sm uppercase mb-2"><i class="fa-solid fa-star mr-1"></i> Old is Gold Solutions</h4>
+                    <ul class="space-y-1 text-sm text-gray-600 font-sans">
+                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer"><i class="fa-solid fa-file-lines mr-2 text-green-500"></i> 2079 Past Paper</li>
+                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer"><i class="fa-solid fa-file-lines mr-2 text-green-500"></i> 2078 Past Paper</li>
+                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer"><i class="fa-solid fa-file-lines mr-2 text-green-500"></i> 2077 Past Paper</li>
+                    </ul>
+                </div>
             </div>
         </div>
 
         <!-- The eBook Text -->
-        <div class="w-full md:w-3/4">
+        <div class="w-full lg:w-3/4">
             <div class="reading-area">
-                <h1 class="text-3xl font-black mb-4">Chapter 1: Basic Accounting Concepts</h1>
-                <p class="text-gray-500 italic mb-6">New Curriculum - 2080 Edition</p>
                 
-                <h3 class="text-xl font-bold mt-8">1.1 Introduction to Accounting</h3>
-                <p>Accounting is often called the "language of business." It is a systematic process of identifying, recording, measuring, classifying, verifying, summarizing, interpreting, and communicating financial information. It reveals profit or loss for a given period and the value and nature of a firm's assets, liabilities, and owners' equity.</p>
-                
-                <h3 class="text-xl font-bold mt-8">1.2 Objective Questions (Old is Gold)</h3>
-                <p><strong>Q1. Which of the following is not a current asset?</strong><br>
-                a) Cash in hand<br>
-                b) Sundry Debtors<br>
-                c) Machinery<br>
-                d) Prepaid Expenses</p>
-                
-                <p class="text-green-600 font-bold mt-2">Answer: c) Machinery</p>
-                
-                <p><strong>Q2. (From 2079 Board Exam) Define the dual aspect concept of accounting.</strong></p>
-                <p>The dual aspect concept states that every transaction has two aspects: a debit and a credit. For example, if a business takes a loan from a bank, it receives cash (an asset) but also creates a liability (the loan). Therefore, Assets = Liabilities + Capital.</p>
+                <!-- SUBJECT 1 -->
+                <h1 class="text-4xl text-center mb-2">BBS 1st Year</h1>
+                <p class="text-center text-gray-500 font-sans mb-10">Complete Study Guide & Old is Gold Solutions</p>
 
-                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 my-6">
-                    <p class="text-sm text-yellow-800 font-bold"><i class="fa-solid fa-lightbulb mr-2"></i> Pro Tip for Exam: Always remember that drawings reduce capital. It is a very common trick question.</p>
+                <h2>1. FINANCIAL ACCOUNTING</h2>
+                
+                <h3>Chapter 1: Basic Accounting Concepts</h3>
+                <p><strong>1.1 Introduction to Accounting</strong><br>
+                Accounting is often called the "language of business." It is a systematic process of identifying, recording, measuring, classifying, verifying, summarizing, interpreting, and communicating financial information. It reveals profit or loss for a given period and the value and nature of a firm's assets, liabilities, and owners' equity.</p>
+                
+                <p><strong>1.2 Objectives of Accounting</strong></p>
+                <ul>
+                    <li>To keep systematic records of financial transactions.</li>
+                    <li>To ascertain the profit or loss of the business.</li>
+                    <li>To ascertain the financial position of the business.</li>
+                    <li>To provide information to various users (owners, creditors, government).</li>
+                </ul>
+
+                <div class="question-box">
+                    <strong>Old is Gold Q1 (2079 Board Exam):</strong><br>
+                    Define the dual aspect concept of accounting and explain its importance.
                 </div>
 
-                <h3 class="text-xl font-bold mt-8">1.3 Long Questions (5 Years Past Solution)</h3>
-                <p><strong>Q3. Prepare a Trading Account from the following information...</strong></p>
-                <p>(Data table omitted for demo)... The net profit was calculated as Rs. 45,000 after adjusting for closing stock and outstanding wages.</p>
+                <div class="answer-box">
+                    <strong>Solution:</strong><br>
+                    The dual aspect concept states that every transaction has two aspects: a debit and a credit. For example, if a business takes a loan from a bank, it receives cash (an asset) but also creates a liability (the loan). Therefore, the accounting equation <strong>Assets = Liabilities + Capital</strong> always holds true. It is the foundation of double-entry bookkeeping.
+                </div>
+
+                <h3>Chapter 2: Journal and Ledger</h3>
+                <p><strong>2.1 Journal</strong><br>
+                A journal is the book of original entry where transactions are recorded chronologically (date-wise). It shows which account is debited and which is credited, along with a brief explanation called a "narration."</p>
                 
-                <p class="mt-8 text-center text-gray-400 text-sm italic">-- End of Preview --</p>
+                <p><strong>2.2 Ledger</strong><br>
+                A ledger is a principal book of accounts. It is a collection of all accounts where the transactions from the journal are posted. This helps in summarizing the total effect of transactions on a particular account.</p>
+
+                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 my-6">
+                    <p class="text-sm text-yellow-800 font-bold font-sans"><i class="fa-solid fa-lightbulb mr-2"></i> Pro Tip for Exam: Always remember the golden rule of accounting: "Debit what comes in, Credit what goes out."</p>
+                </div>
+
+                <!-- SUBJECT 2 -->
+                <h2 style="margin-top: 4rem;">2. BUSINESS ECONOMICS</h2>
+                
+                <h3>Chapter 1: Introduction to Economics</h3>
+                <p>Economics is the social science that studies how individuals, governments, firms, and nations make choices on allocating scarce resources to satisfy their unlimited wants. Business economics applies these economic theories and quantitative methods to analyze business enterprises and the factors contributing to the diversity of organizational structures.</p>
+
+                <h3>Chapter 2: Demand and Supply</h3>
+                <p><strong>Law of Demand:</strong> Other things being equal, the quantity demanded of a commodity falls when its price rises, and rises when its price falls. There is an inverse relationship between price and quantity demanded.</p>
+
+                <div class="question-box">
+                    <strong>Old is Gold Q2 (2078):</strong><br>
+                    What are the determinants of demand? Explain any four.
+                </div>
+
+                <div class="answer-box">
+                    <strong>Solution:</strong><br>
+                    1. Price of the commodity itself.<br>
+                    2. Income of the consumer.<br>
+                    3. Prices of related goods (Substitutes and Complements).<br>
+                    4. Tastes and preferences of the consumer.
+                </div>
+
+                <!-- SUBJECT 3 -->
+                <h2 style="margin-top: 4rem;">3. BUSINESS MATHEMATICS</h2>
+                
+                <h3>Chapter 1: Set Theory</h3>
+                <p>A set is a well-defined collection of distinct objects, considered as an object in its own right. For example, the numbers 2, 4, and 6 are distinct objects when considered separately, but when they are considered collectively they form a single set of size three, written as {2, 4, 6}.</p>
+                <p><strong>Types of Sets:</strong></p>
+                <ul>
+                    <li><strong>Finite Set:</strong> A set with a countable number of elements.</li>
+                    <li><strong>Infinite Set:</strong> A set with an uncountable number of elements.</li>
+                    <li><strong>Null Set (Empty Set):</strong> A set containing no elements, denoted by ∅.</li>
+                </ul>
+
+                <!-- SUBJECT 4 -->
+                <h2 style="margin-top: 4rem;">4. BUSINESS ENGLISH</h2>
+                
+                <h3>Chapter 1: Grammar and Vocabulary</h3>
+                <p><strong>Tense Usage:</strong> In business writing, accuracy is crucial. Always ensure that the subject and verb agree in number. For example, "The manager <em>is</em> writing a report" (singular) vs. "The managers <em>are</em> writing a report" (plural).</p>
+
+                <p class="mt-12 text-center text-gray-400 text-sm italic">-- End of Sample Content --<br>To add more, edit the reader.html file and insert more &lt;p&gt; and &lt;h2&gt; tags.</p>
             </div>
         </div>
     </div>
 
-        <!-- 🚨 SECURITY JAVASCRIPT -->
+    <!-- 🚨 SECURITY JAVASCRIPT -->
     <script>
         // 1. Set the user email for the watermark
+        // In a real app, you would get this from Firebase Auth: firebase.auth().currentUser.email
         const userEmail = "student@example.com";
         
         const watermarkDiv = document.getElementById('watermark');
@@ -166,7 +234,7 @@
         // 2. Disable Right-Click
         document.addEventListener('contextmenu', event => event.preventDefault());
 
-        // 3. Disable Shortcuts
+        // 3. Disable Keyboard Shortcuts
         document.addEventListener('keydown', function(e) {
             if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'p' || e.key === 's')) {
                 e.preventDefault();
@@ -186,7 +254,7 @@
             try { navigator.clipboard.writeText(''); } catch (err) {}
         }
 
-        // 5. FIX: Clicking the overlay itself hides it
+        // 5. Click to unblur
         const overlayEl = document.getElementById('focus-loss-overlay');
         if (overlayEl) {
             overlayEl.addEventListener('click', function() {
@@ -195,59 +263,5 @@
             });
         }
     </script>
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
-    const firebaseConfig = {
-        apiKey: "AIzaSyDydTDF5_DOC3BDH6YAbkcNu_NT0qmRcTc",
-        authDomain: "nepplaygaming.firebaseapp.com",
-        projectId: "nepplaygaming",
-        storageBucket: "nepplaygaming.firebasestorage.app",
-        messagingSenderId: "893565645520",
-        appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-
-    // Hide the page immediately to prevent flashing content
-    document.documentElement.style.display = 'none';
-
-    onAuthStateChanged(auth, async (user) => {
-        if (user) {
-            // Check if user has paid
-            try {
-                const userDoc = await getDoc(doc(db, "users", user.uid));
-                if (userDoc.exists() && userDoc.data().hasPaidBBS === true) {
-                    // GRANT ACCESS
-                    document.documentElement.style.display = 'block';
-                    
-                    // Update the watermark dynamically with their real email!
-                    const watermarkDiv = document.getElementById('watermark');
-                    if (watermarkDiv) {
-                        let html = '';
-                        for (let i = 0; i < 30; i++) {
-                            html += `<span>${user.email}</span>`;
-                        }
-                        watermarkDiv.innerHTML = html;
-                    }
-                } else {
-                    // LOGGED IN BUT HASN'T PAID
-                    alert("You have not purchased the eBook yet. Please pay Rs. 250 to unlock.");
-                    window.location.href = 'index.html'; 
-                }
-            } catch (e) {
-                console.error(e);
-                window.location.href = 'index.html';
-            }
-        } else {
-            // NOT LOGGED IN
-            window.location.href = 'login.html';
-        }
-    });
-</script>
 </body>
 </html>
