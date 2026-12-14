@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BBS 1st Year - Premium eBook</title>
+    <title>Premium eBooks & Solutions</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -38,23 +38,19 @@
             text-align: center; padding: 20px; cursor: pointer;
         }
         
-        /* Reading Area Styling */
         .reading-area {
             max-width: 900px; margin: 0 auto; background: white;
             padding: 40px; box-shadow: 0 0 20px rgba(0,0,0,0.05);
             border-radius: 12px; min-height: 80vh;
         }
         
-        /* Highlight boxes */
         .answer-box { background-color: #ecfdf5; border-left: 4px solid #10b981; padding: 1rem; margin: 1rem 0; border-radius: 0 8px 8px 0; font-family: 'Segoe UI', sans-serif; color: #065f46; }
     </style>
 </head>
 <body class="bg-gray-100">
 
-    <!-- 🚨 WATERMARK -->
     <div class="watermark-overlay" id="watermark"></div>
 
-    <!-- 🚨 BLUR OVERLAY -->
     <div id="focus-loss-overlay">
         <i class="fa-solid fa-eye-slash text-6xl mb-4 text-red-500"></i>
         <h1 class="text-3xl font-bold mb-2 font-sans">Screen Hidden for Security</h1>
@@ -65,8 +61,8 @@
     <nav class="bg-white border-b border-gray-200 fixed w-full top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between font-sans">
             <div class="flex items-center gap-3">
-                <i class="fa-solid fa-book-open text-blue-600 text-xl"></i>
-                <span class="font-bold text-gray-800 hidden sm:block">BBS 1st Year Premium</span>
+                <i class="fa-solid fa-graduation-cap text-blue-600 text-xl"></i>
+                <span class="font-bold text-gray-800 hidden sm:block">Premium Academy</span>
             </div>
             <div class="flex items-center gap-4">
                 <span class="text-xs font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full border border-green-200 hidden sm:block">
@@ -81,55 +77,64 @@
     <div class="pt-24 pb-20 px-4 max-w-7xl mx-auto">
 
         <!-- ========================================== -->
-        <!-- VIEW 1: SUBJECT SELECTION                  -->
+        <!-- VIEW 1: CLASS SELECTION (LANDING PAGE)     -->
         <!-- ========================================== -->
-        <div id="view-subjects">
+        <div id="view-classes">
             <div class="text-center mb-10">
-                <h1 class="text-3xl font-black text-gray-900 font-sans mb-2">Select Your Subject</h1>
-                <p class="text-gray-500 font-sans">Choose a subject to access the year-wise Old is Gold solutions.</p>
+                <h1 class="text-3xl font-black text-gray-900 font-sans mb-2">Welcome to Your Premium Library</h1>
+                <p class="text-gray-500 font-sans max-w-2xl mx-auto">Select your class below to access complete syllabus notes, year-wise Old is Gold solutions, and exam-focused materials.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- MGT 201 -->
-                <div onclick="openSubject('mgt201', 'MGT 201: Business English')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
-                    <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-language"></i></div>
-                    <h3 class="font-black text-lg text-gray-900 font-sans mb-1">MGT 201</h3>
-                    <p class="font-bold text-gray-700 font-sans mb-3">Business English</p>
-                    <span class="text-sm text-blue-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Class 10 -->
+                <div onclick="openClass('class10', 'Class 10 (SEE)')" class="bg-white rounded-2xl p-8 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group text-center">
+                    <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-full flex items-center justify-center text-3xl mb-6 mx-auto group-hover:scale-110 transition-transform shadow-lg"><i class="fa-solid fa-child"></i></div>
+                    <h3 class="font-black text-2xl text-gray-900 font-sans mb-2">Class 10</h3>
+                    <p class="font-bold text-blue-600 font-sans text-sm mb-4">SEE Preparation</p>
+                    <p class="text-sm text-gray-500 font-sans">Complete notes, solutions, and past papers for all SEE subjects.</p>
                 </div>
-                <!-- MGT 202 -->
-                <div onclick="openSubject('mgt202', 'MGT 202: Business Statistics')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
-                    <div class="w-14 h-14 bg-green-50 text-green-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-chart-pie"></i></div>
-                    <h3 class="font-black text-lg text-gray-900 font-sans mb-1">MGT 202</h3>
-                    <p class="font-bold text-gray-700 font-sans mb-3">Business Statistics</p>
-                    <span class="text-sm text-blue-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
+
+                <!-- Class 11 & 12 -->
+                <div onclick="openClass('class11_12', 'Class 11 & 12')" class="bg-white rounded-2xl p-8 shadow-sm border border-gray-200 hover:border-green-500 hover:shadow-md cursor-pointer transition-all duration-200 group text-center">
+                    <div class="w-20 h-20 bg-gradient-to-br from-green-500 to-green-600 text-white rounded-full flex items-center justify-center text-3xl mb-6 mx-auto group-hover:scale-110 transition-transform shadow-lg"><i class="fa-solid fa-user-graduate"></i></div>
+                    <h3 class="font-black text-2xl text-gray-900 font-sans mb-2">Class 11 & 12</h3>
+                    <p class="font-bold text-green-600 font-sans text-sm mb-4">Science & Management</p>
+                    <p class="text-sm text-gray-500 font-sans">Comprehensive guides for Physics, Chemistry, Accounts, and more.</p>
                 </div>
-                <!-- MGT 203 -->
-                <div onclick="openSubject('mgt203', 'MGT 203: Microeconomics')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
-                    <div class="w-14 h-14 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-coins"></i></div>
-                    <h3 class="font-black text-lg text-gray-900 font-sans mb-1">MGT 203</h3>
-                    <p class="font-bold text-gray-700 font-sans mb-3">Microeconomics for Business</p>
-                    <span class="text-sm text-blue-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
-                </div>
-                <!-- MGT 211 -->
-                <div onclick="openSubject('mgt211', 'MGT 211: Financial Accounting')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
-                    <div class="w-14 h-14 bg-yellow-50 text-yellow-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-calculator"></i></div>
-                    <h3 class="font-black text-lg text-gray-900 font-sans mb-1">MGT 211</h3>
-                    <p class="font-bold text-gray-700 font-sans mb-3">Accounting for Financial Analysis</p>
-                    <span class="text-sm text-blue-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
-                </div>
-                <!-- MGT 213 -->
-                <div onclick="openSubject('mgt213', 'MGT 213: Principles of Management')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
-                    <div class="w-14 h-14 bg-red-50 text-red-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-users-gear"></i></div>
-                    <h3 class="font-black text-lg text-gray-900 font-sans mb-1">MGT 213</h3>
-                    <p class="font-bold text-gray-700 font-sans mb-3">Principles of Management</p>
-                    <span class="text-sm text-blue-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
+
+                <!-- BBS 1st Year -->
+                <div onclick="openClass('bbs1', 'BBS 1st Year')" class="bg-white rounded-2xl p-8 shadow-sm border border-gray-200 hover:border-yellow-500 hover:shadow-md cursor-pointer transition-all duration-200 group text-center">
+                    <div class="w-20 h-20 bg-gradient-to-br from-yellow-500 to-orange-500 text-white rounded-full flex items-center justify-center text-3xl mb-6 mx-auto group-hover:scale-110 transition-transform shadow-lg"><i class="fa-solid fa-building-columns"></i></div>
+                    <h3 class="font-black text-2xl text-gray-900 font-sans mb-2">BBS 1st Year</h3>
+                    <p class="font-bold text-yellow-600 font-sans text-sm mb-4">Tribhuvan University</p>
+                    <p class="text-sm text-gray-500 font-sans">Old is Gold solutions for MGT 201, 202, 203, 211, and 213.</p>
                 </div>
             </div>
         </div>
 
         <!-- ========================================== -->
-        <!-- VIEW 2: YEAR SELECTION                     -->
+        <!-- VIEW 2: SUBJECT SELECTION                  -->
+        <!-- ========================================== -->
+        <div id="view-subjects" class="hidden">
+            <div class="mb-6">
+                <button onclick="backToClasses()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg font-sans flex items-center gap-2 transition">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Classes
+                </button>
+            </div>
+
+            <div class="text-center mb-10">
+                <h1 id="subjectViewTitle" class="text-3xl font-black text-gray-900 font-sans mb-2">Class Name</h1>
+                <p class="text-gray-500 font-sans">Select a subject to view the year-wise solutions.</p>
+            </div>
+
+            <!-- Dynamic Subject Grid -->
+            <div id="subjectGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Subjects injected here via JS -->
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- VIEW 3: YEAR SELECTION                     -->
         <!-- ========================================== -->
         <div id="view-years" class="hidden">
             <div class="mb-6">
@@ -144,20 +149,19 @@
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-                <!-- Year Cards -->
-                <div onclick="openYear('2079')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-8 shadow-sm border border-yellow-200 hover:border-yellow-500 hover:shadow-md cursor-pointer text-center group transition-all">
+                <div onclick="openYear('2079')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-8 shadow-sm border border-yellow-200 hover:border-yellow-500 cursor-pointer text-center group transition-all">
                     <div class="w-16 h-16 bg-yellow-400 text-white rounded-full flex items-center justify-center text-2xl mb-4 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
                     <h3 class="font-black text-2xl text-gray-900 font-sans">2079</h3>
                 </div>
-                <div onclick="openYear('2080')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-8 shadow-sm border border-yellow-200 hover:border-yellow-500 hover:shadow-md cursor-pointer text-center group transition-all">
+                <div onclick="openYear('2080')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-8 shadow-sm border border-yellow-200 hover:border-yellow-500 cursor-pointer text-center group transition-all">
                     <div class="w-16 h-16 bg-yellow-400 text-white rounded-full flex items-center justify-center text-2xl mb-4 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
                     <h3 class="font-black text-2xl text-gray-900 font-sans">2080</h3>
                 </div>
-                <div onclick="openYear('2081')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-8 shadow-sm border border-yellow-200 hover:border-yellow-500 hover:shadow-md cursor-pointer text-center group transition-all">
+                <div onclick="openYear('2081')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-8 shadow-sm border border-yellow-200 hover:border-yellow-500 cursor-pointer text-center group transition-all">
                     <div class="w-16 h-16 bg-yellow-400 text-white rounded-full flex items-center justify-center text-2xl mb-4 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
                     <h3 class="font-black text-2xl text-gray-900 font-sans">2081</h3>
                 </div>
-                <div onclick="openYear('2082')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-8 shadow-sm border border-yellow-200 hover:border-yellow-500 hover:shadow-md cursor-pointer text-center group transition-all">
+                <div onclick="openYear('2082')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-8 shadow-sm border border-yellow-200 hover:border-yellow-500 cursor-pointer text-center group transition-all">
                     <div class="w-16 h-16 bg-yellow-400 text-white rounded-full flex items-center justify-center text-2xl mb-4 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
                     <h3 class="font-black text-2xl text-gray-900 font-sans">2082</h3>
                 </div>
@@ -165,23 +169,21 @@
         </div>
 
         <!-- ========================================== -->
-        <!-- VIEW 3: READING AREA (Q&A)                 -->
+        <!-- VIEW 4: READING AREA (Q&A)                 -->
         <!-- ========================================== -->
         <div id="view-content" class="hidden">
-            <!-- Breadcrumbs & Back -->
             <div class="mb-6 flex items-center justify-between flex-wrap gap-2 font-sans">
                 <button onclick="backToYears()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg flex items-center gap-2 transition">
                     <i class="fa-solid fa-arrow-left"></i> Back to Years
                 </button>
                 <div class="text-sm font-bold text-gray-500">
-                    <span id="breadcrumbSubject">Subject</span> <i class="fa-solid fa-chevron-right mx-1 text-xs"></i> <span id="breadcrumbYear" class="text-blue-600">Year</span>
+                    <span id="breadcrumbClass">Class</span> <i class="fa-solid fa-chevron-right mx-1 text-xs"></i> <span id="breadcrumbSubject">Subject</span> <i class="fa-solid fa-chevron-right mx-1 text-xs"></i> <span id="breadcrumbYear" class="text-blue-600">Year</span>
                 </div>
             </div>
 
             <div class="reading-area">
                 <h1 id="contentTitle" class="text-center text-3xl font-black mb-8 text-blue-900 font-sans">Questions & Answers</h1>
                 
-                <!-- DYNAMIC CONTAINER FOR FIREBASE QUESTIONS -->
                 <div id="dynamicQuestionsContainer" class="space-y-4 font-sans">
                     <div class="text-center py-10 text-gray-500">
                         <i class="fa-solid fa-spinner fa-spin text-3xl mb-3 text-blue-500"></i>
@@ -210,9 +212,64 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
+        // --- SMART SUBJECT DATA ---
+        const classSubjects = {
+            'class10': [
+                { id: 'c10-math', name: 'Mathematics', icon: 'fa-calculator', color: 'blue' },
+                { id: 'c10-science', name: 'Science', icon: 'fa-flask', color: 'green' },
+                { id: 'c10-english', name: 'English', icon: 'fa-language', color: 'purple' },
+                { id: 'c10-nepali', name: 'Nepali', icon: 'fa-book', color: 'red' },
+                { id: 'c10-social', name: 'Social Studies', icon: 'fa-globe', color: 'yellow' }
+            ],
+            'class11_12': [
+                { id: 'c11-phy', name: 'Physics', icon: 'fa-atom', color: 'blue' },
+                { id: 'c11-chem', name: 'Chemistry', icon: 'fa-vial', color: 'green' },
+                { id: 'c11-bio', name: 'Biology', icon: 'fa-dna', color: 'purple' },
+                { id: 'c11-acc', name: 'Accountancy', icon: 'fa-file-invoice-dollar', color: 'yellow' },
+                { id: 'c11-eco', name: 'Economics', icon: 'fa-chart-line', color: 'red' }
+            ],
+            'bbs1': [
+                { id: 'mgt201', name: 'Business English', icon: 'fa-language', color: 'blue' },
+                { id: 'mgt202', name: 'Business Statistics', icon: 'fa-chart-pie', color: 'green' },
+                { id: 'mgt203', name: 'Microeconomics', icon: 'fa-coins', color: 'purple' },
+                { id: 'mgt211', name: 'Financial Accounting', icon: 'fa-calculator', color: 'yellow' },
+                { id: 'mgt213', name: 'Principles of Management', icon: 'fa-users-gear', color: 'red' }
+            ]
+        };
+
         // --- APP LOGIC: MULTI-LEVEL NAVIGATION ---
+        let currentClassId = '';
+        let currentClassName = '';
         let currentSubjectId = '';
         let currentSubjectName = '';
+
+        window.openClass = function(id, name) {
+            currentClassId = id;
+            currentClassName = name;
+            
+            document.getElementById('view-classes').classList.add('hidden');
+            document.getElementById('view-subjects').classList.remove('hidden');
+            document.getElementById('view-years').classList.add('hidden');
+            document.getElementById('view-content').classList.add('hidden');
+            
+            document.getElementById('subjectViewTitle').innerText = name;
+
+            // Dynamically load subjects for this class
+            const grid = document.getElementById('subjectGrid');
+            grid.innerHTML = '';
+            
+            classSubjects[id].forEach(sub => {
+                grid.innerHTML += `
+                    <div onclick="openSubject('${sub.id}', '${sub.name}')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-${sub.color}-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
+                        <div class="w-14 h-14 bg-${sub.color}-50 text-${sub.color}-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid ${sub.icon}"></i></div>
+                        <h3 class="font-black text-lg text-gray-900 font-sans mb-1">${sub.name}</h3>
+                        <span class="text-sm text-${sub.color}-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                    </div>
+                `;
+            });
+            
+            window.scrollTo(0, 0);
+        }
 
         window.openSubject = function(id, name) {
             currentSubjectId = id;
@@ -230,9 +287,10 @@
             document.getElementById('view-years').classList.add('hidden');
             document.getElementById('view-content').classList.remove('hidden');
             
+            document.getElementById('breadcrumbClass').innerText = currentClassName;
             document.getElementById('breadcrumbSubject').innerText = currentSubjectName;
             document.getElementById('breadcrumbYear').innerText = year;
-            document.getElementById('contentTitle').innerText = `${currentSubjectName.split(':')[0]} - ${year} Solutions`;
+            document.getElementById('contentTitle').innerText = `${currentSubjectName} - ${year}`;
 
             const container = document.getElementById('dynamicQuestionsContainer');
             container.innerHTML = '<div class="text-center py-10 text-gray-500"><i class="fa-solid fa-spinner fa-spin text-3xl mb-3 text-blue-500"></i><p>Loading questions...</p></div>';
@@ -278,6 +336,12 @@
             window.scrollTo(0, 0);
         }
 
+        window.backToClasses = function() {
+            document.getElementById('view-subjects').classList.add('hidden');
+            document.getElementById('view-classes').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
         window.backToSubjects = function() {
             document.getElementById('view-years').classList.add('hidden');
             document.getElementById('view-subjects').classList.remove('hidden');
@@ -289,7 +353,6 @@
             document.getElementById('view-years').classList.remove('hidden');
             window.scrollTo(0, 0);
         }
-
 
         // --- SECURITY FEATURES ---
         const userEmail = "student@example.com"; 
