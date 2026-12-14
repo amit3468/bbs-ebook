@@ -45,6 +45,36 @@
         }
         
         .answer-box { background-color: #ecfdf5; border-left: 4px solid #10b981; padding: 1rem; margin: 1rem 0; border-radius: 0 8px 8px 0; font-family: 'Segoe UI', sans-serif; color: #065f46; }
+                /* 🚨 RICH TEXT STYLING (TABLES & IMAGES) */
+        .answer-box, summary {
+            word-wrap: break-word;
+        }
+        .answer-box img, summary img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 10px 0;
+            display: block;
+        }
+        .answer-box table, summary table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            display: block;
+            overflow-x: auto; /* Makes tables scrollable on mobile */
+        }
+        .answer-box th, .answer-box td,
+        summary th, summary td {
+            border: 1px solid #cbd5e1;
+            padding: 8px 12px;
+            text-align: left;
+            min-width: 80px;
+        }
+        .answer-box th {
+            background-color: #f1f5f9;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body class="bg-gray-100">
