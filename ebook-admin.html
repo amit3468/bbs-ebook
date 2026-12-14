@@ -10,34 +10,40 @@
 <body class="bg-gray-100 p-6 font-sans">
 
     <div class="max-w-4xl mx-auto">
-        <!-- Header -->
         <div class="flex justify-between items-center mb-8 bg-white p-6 rounded-xl shadow-sm border border-gray-200">
             <div>
-                <h1 class="text-2xl font-black text-gray-800">📚 eBook Content Manager</h1>
-                <p class="text-gray-500 text-sm mt-1">Add and manage Old is Gold Questions</p>
+                <h1 class="text-2xl font-black text-gray-800">📚 Content Manager</h1>
+                <p class="text-gray-500 text-sm mt-1">Add and manage Questions</p>
             </div>
             <a href="reader.html" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition">
                 <i class="fa-solid fa-eye mr-2"></i> View eBook
             </a>
         </div>
 
-        <!-- Add Question Form -->
         <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 mb-8">
             <h2 class="text-xl font-bold text-gray-800 mb-6 border-b pb-2">Add New Question</h2>
             <form id="addQuestionForm">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    
+                    <!-- Class Select -->
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-2">Class</label>
+                        <select id="classLevel" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500" onchange="updateSubjectsDropdown()">
+                            <option value="" disabled selected>-- Select Class --</option>
+                            <option value="class10">Class 10 (SEE)</option>
+                            <option value="class11_12">Class 11 & 12</option>
+                            <option value="bbs1">BBS 1st Year</option>
+                        </select>
+                    </div>
+
                     <!-- Subject Select -->
                     <div>
                         <label class="block text-gray-700 font-bold mb-2">Subject</label>
                         <select id="subject" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
-                            <option value="" disabled selected>-- Select Subject --</option>
-                            <option value="mgt201">MGT 201: Business English</option>
-                            <option value="mgt202">MGT 202: Business Statistics</option>
-                            <option value="mgt203">MGT 203: Microeconomics</option>
-                            <option value="mgt211">MGT 211: Financial Accounting</option>
-                            <option value="mgt213">MGT 213: Principles of Management</option>
+                            <option value="" disabled selected>-- Select Class First --</option>
                         </select>
                     </div>
+
                     <!-- Year Select -->
                     <div>
                         <label class="block text-gray-700 font-bold mb-2">Year</label>
@@ -62,30 +68,10 @@
                 </div>
 
                 <button type="submit" id="saveBtn" class="w-full bg-green-600 hover:bg-green-700 text-white font-black py-4 rounded-lg transition shadow-md">
-                    <i class="fa-solid fa-plus mr-2"></i> Save Question to Database
+                    <i class="fa-solid fa-plus mr-2"></i> Save Question
                 </button>
             </form>
             <p id="statusMsg" class="mt-4 text-center font-bold hidden"></p>
-        </div>
-
-        <!-- Existing Questions List -->
-        <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200">
-            <h2 class="text-xl font-bold text-gray-800 mb-6 border-b pb-2">Manage Existing Questions</h2>
-            <div class="mb-4 flex gap-4">
-                <select id="filterSubject" class="border border-gray-300 rounded-lg px-4 py-2">
-                    <option value="all">All Subjects</option>
-                    <option value="mgt201">MGT 201</option>
-                    <option value="mgt202">MGT 202</option>
-                    <option value="mgt203">MGT 203</option>
-                    <option value="mgt211">MGT 211</option>
-                    <option value="mgt213">MGT 213</option>
-                </select>
-                <button onclick="loadQuestions()" class="bg-gray-800 text-white px-4 py-2 rounded-lg font-bold">Filter</button>
-            </div>
-            
-            <div id="questionList" class="space-y-4">
-                <p class="text-gray-500 text-center">Loading questions...</p>
-            </div>
         </div>
     </div>
 
@@ -109,15 +95,52 @@
         const form = document.getElementById('addQuestionForm');
         const saveBtn = document.getElementById('saveBtn');
         const statusMsg = document.getElementById('statusMsg');
-        const questionList = document.getElementById('questionList');
 
-        // Add Question
+        // Smart Subjects Logic
+        const classSubjects = {
+            'class10': [
+                { id: 'c10-math', name: 'Mathematics' },
+                { id: 'c10-science', name: 'Science' },
+                { id: 'c10-english', name: 'English' },
+                { id: 'c10-nepali', name: 'Nepali' },
+                { id: 'c10-social', name: 'Social Studies' }
+            ],
+            'class11_12': [
+                { id: 'c11-phy', name: 'Physics' },
+                { id: 'c11-chem', name: 'Chemistry' },
+                { id: 'c11-bio', name: 'Biology' },
+                { id: 'c11-acc', name: 'Accountancy' },
+                { id: 'c11-eco', name: 'Economics' }
+            ],
+            'bbs1': [
+                { id: 'mgt201', name: 'Business English' },
+                { id: 'mgt202', name: 'Business Statistics' },
+                { id: 'mgt203', name: 'Microeconomics' },
+                { id: 'mgt211', name: 'Financial Accounting' },
+                { id: 'mgt213', name: 'Principles of Management' }
+            ]
+        };
+
+        window.updateSubjectsDropdown = function() {
+            const classVal = document.getElementById('classLevel').value;
+            const subSelect = document.getElementById('subject');
+            
+            subSelect.innerHTML = '<option value="" disabled selected>-- Select Subject --</option>';
+            
+            if (classVal && classSubjects[classVal]) {
+                classSubjects[classVal].forEach(sub => {
+                    subSelect.innerHTML += `<option value="${sub.id}">${sub.name}</option>`;
+                });
+            }
+        };
+
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             saveBtn.disabled = true;
             saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Saving...';
             statusMsg.classList.add('hidden');
 
+            const classLevel = document.getElementById('classLevel').value;
             const subject = document.getElementById('subject').value;
             const year = document.getElementById('year').value;
             const question = document.getElementById('questionText').value.trim();
@@ -125,6 +148,7 @@
 
             try {
                 await addDoc(collection(db, "ebook_questions"), {
+                    classLevel: classLevel,
                     subject: subject,
                     year: year,
                     question: question,
@@ -134,69 +158,16 @@
 
                 statusMsg.textContent = "✅ Question added successfully!";
                 statusMsg.className = "mt-4 text-center font-bold text-green-600 block";
-                form.reset();
-                loadQuestions();
+                document.getElementById('questionText').value = '';
+                document.getElementById('answerText').value = '';
             } catch (error) {
                 statusMsg.textContent = "❌ Error: " + error.message;
                 statusMsg.className = "mt-4 text-center font-bold text-red-600 block";
             } finally {
                 saveBtn.disabled = false;
-                saveBtn.innerHTML = '<i class="fa-solid fa-plus mr-2"></i> Save Question to Database';
+                saveBtn.innerHTML = '<i class="fa-solid fa-plus mr-2"></i> Save Question';
             }
         });
-
-        // Load Questions
-        window.loadQuestions = async function() {
-            questionList.innerHTML = '<p class="text-gray-500 text-center">Loading questions...</p>';
-            const filterSub = document.getElementById('filterSubject').value;
-            
-            try {
-                let q;
-                if (filterSub === 'all') {
-                    q = query(collection(db, "ebook_questions"));
-                } else {
-                    q = query(collection(db, "ebook_questions"), where("subject", "==", filterSub));
-                }
-
-                const snap = await getDocs(q);
-                if (snap.empty) {
-                    questionList.innerHTML = '<p class="text-gray-500 text-center py-4">No questions found.</p>';
-                    return;
-                }
-
-                let html = '';
-                snap.forEach(docSnap => {
-                    const data = docSnap.data();
-                    html += `
-                        <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 flex justify-between items-start gap-4">
-                            <div>
-                                <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded mb-2 inline-block uppercase">${data.subject} - ${data.year}</span>
-                                <p class="font-bold text-gray-800">${data.question}</p>
-                                <p class="text-sm text-gray-600 mt-1"><strong>Ans:</strong> ${data.answer}</p>
-                            </div>
-                            <button onclick="deleteQuestion('${docSnap.id}')" class="text-red-500 hover:text-red-700 bg-red-50 p-2 rounded"><i class="fa-solid fa-trash"></i></button>
-                        </div>
-                    `;
-                });
-                questionList.innerHTML = html;
-            } catch (error) {
-                questionList.innerHTML = `<p class="text-red-500 text-center">Error loading: ${error.message}</p>`;
-            }
-        };
-
-        // Delete Question
-        window.deleteQuestion = async function(id) {
-            if (!confirm("Are you sure you want to delete this question?")) return;
-            try {
-                await deleteDoc(doc(db, "ebook_questions", id));
-                loadQuestions();
-            } catch (error) {
-                alert("Error deleting: " + error.message);
-            }
-        };
-
-        // Load on start
-        loadQuestions();
     </script>
 </body>
 </html>
