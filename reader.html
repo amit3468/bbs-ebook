@@ -40,15 +40,10 @@
         
         /* Reading Area Styling */
         .reading-area {
-            max-width: 850px; margin: 0 auto; background: white;
+            max-width: 900px; margin: 0 auto; background: white;
             padding: 40px; box-shadow: 0 0 20px rgba(0,0,0,0.05);
-            border-radius: 12px; line-height: 1.8; color: #1f2937;
-            min-height: 80vh;
+            border-radius: 12px; min-height: 80vh;
         }
-        .reading-area h1 { font-size: 2rem; font-weight: 900; color: #1e3a8a; margin-bottom: 1rem; font-family: 'Segoe UI', sans-serif; }
-        .reading-area h2 { font-size: 1.5rem; font-weight: 800; color: #2563eb; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; font-family: 'Segoe UI', sans-serif; }
-        .reading-area h3 { font-size: 1.2rem; font-weight: 700; color: #374151; margin-top: 1.5rem; margin-bottom: 0.75rem; font-family: 'Segoe UI', sans-serif; }
-        .reading-area p { margin-bottom: 1.2rem; text-align: justify; }
         
         /* Highlight boxes */
         .question-box { background-color: #f3f4f6; border-left: 4px solid #3b82f6; padding: 1rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0; font-family: 'Segoe UI', sans-serif; }
@@ -69,16 +64,16 @@
 
     <!-- Top Navigation -->
     <nav class="bg-white border-b border-gray-200 fixed w-full top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between font-sans">
             <div class="flex items-center gap-3">
                 <i class="fa-solid fa-book-open text-blue-600 text-xl"></i>
-                <span class="font-bold text-gray-800 font-sans">BBS 1st Year Premium</span>
+                <span class="font-bold text-gray-800 hidden sm:block">BBS 1st Year Premium</span>
             </div>
             <div class="flex items-center gap-4">
-                <span class="text-xs font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full border border-green-200 font-sans hidden sm:block">
+                <span class="text-xs font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full border border-green-200 hidden sm:block">
                     <i class="fa-solid fa-circle-check mr-1"></i> Premium Unlocked
                 </span>
-                <a href="index.html" class="text-gray-500 hover:text-red-500 font-sans"><i class="fa-solid fa-right-from-bracket"></i></a>
+                <a href="index.html" class="text-gray-500 hover:text-red-500"><i class="fa-solid fa-right-from-bracket"></i></a>
             </div>
         </div>
     </nav>
@@ -87,202 +82,172 @@
     <div class="pt-24 pb-20 px-4 max-w-7xl mx-auto">
 
         <!-- ========================================== -->
-        <!-- VIEW 1: DASHBOARD (SUBJECTS & YEARS)       -->
+        <!-- VIEW 1: SUBJECT SELECTION                  -->
         <!-- ========================================== -->
-        <div id="dashboardView">
+        <div id="view-subjects">
             <div class="text-center mb-10">
-                <h1 class="text-3xl font-black text-gray-900 font-sans mb-2">Welcome to Your eBook</h1>
-                <p class="text-gray-500 font-sans">Select a subject to study, or practice by year.</p>
+                <h1 class="text-3xl font-black text-gray-900 font-sans mb-2">Select Your Subject</h1>
+                <p class="text-gray-500 font-sans">Choose a subject to access the year-wise Old is Gold solutions.</p>
             </div>
 
-            <!-- SUBJECT-WISE SECTION -->
-            <h2 class="text-xl font-black text-gray-800 font-sans mb-4 border-b pb-2"><i class="fa-solid fa-layer-group text-blue-500 mr-2"></i> Subject-Wise Notes & Solutions</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-                <div onclick="openContent('mgt201')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 cursor-pointer group">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- MGT 201 -->
+                <div onclick="openSubject('mgt201', 'MGT 201: Business English')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
                     <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-language"></i></div>
                     <h3 class="font-black text-lg text-gray-900 font-sans mb-1">MGT 201</h3>
-                    <p class="font-bold text-gray-700 font-sans">Business English</p>
+                    <p class="font-bold text-gray-700 font-sans mb-3">Business English</p>
+                    <span class="text-sm text-blue-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
                 </div>
-                <div onclick="openContent('mgt202')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 cursor-pointer group">
+                <!-- MGT 202 -->
+                <div onclick="openSubject('mgt202', 'MGT 202: Business Statistics')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
                     <div class="w-14 h-14 bg-green-50 text-green-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-chart-pie"></i></div>
                     <h3 class="font-black text-lg text-gray-900 font-sans mb-1">MGT 202</h3>
-                    <p class="font-bold text-gray-700 font-sans">Business Statistics</p>
+                    <p class="font-bold text-gray-700 font-sans mb-3">Business Statistics</p>
+                    <span class="text-sm text-blue-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
                 </div>
-                <div onclick="openContent('mgt203')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 cursor-pointer group">
+                <!-- MGT 203 -->
+                <div onclick="openSubject('mgt203', 'MGT 203: Microeconomics')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
                     <div class="w-14 h-14 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-coins"></i></div>
                     <h3 class="font-black text-lg text-gray-900 font-sans mb-1">MGT 203</h3>
-                    <p class="font-bold text-gray-700 font-sans">Microeconomics</p>
+                    <p class="font-bold text-gray-700 font-sans mb-3">Microeconomics for Business</p>
+                    <span class="text-sm text-blue-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
                 </div>
-                <div onclick="openContent('mgt211')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 cursor-pointer group">
+                <!-- MGT 211 -->
+                <div onclick="openSubject('mgt211', 'MGT 211: Financial Accounting')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
                     <div class="w-14 h-14 bg-yellow-50 text-yellow-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-calculator"></i></div>
                     <h3 class="font-black text-lg text-gray-900 font-sans mb-1">MGT 211</h3>
-                    <p class="font-bold text-gray-700 font-sans">Financial Accounting</p>
+                    <p class="font-bold text-gray-700 font-sans mb-3">Accounting for Financial Analysis</p>
+                    <span class="text-sm text-blue-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
                 </div>
-                <div onclick="openContent('mgt213')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 cursor-pointer group">
+                <!-- MGT 213 -->
+                <div onclick="openSubject('mgt213', 'MGT 213: Principles of Management')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
                     <div class="w-14 h-14 bg-red-50 text-red-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-users-gear"></i></div>
                     <h3 class="font-black text-lg text-gray-900 font-sans mb-1">MGT 213</h3>
-                    <p class="font-bold text-gray-700 font-sans">Principles of Management</p>
-                </div>
-            </div>
-
-            <!-- YEAR-WISE SECTION (OLD IS GOLD) -->
-            <h2 class="text-xl font-black text-gray-800 font-sans mb-4 border-b pb-2"><i class="fa-solid fa-calendar-days text-yellow-500 mr-2"></i> Old is Gold (Year-Wise Papers)</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div onclick="openContent('year2079')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-6 shadow-sm border border-yellow-200 hover:border-yellow-500 cursor-pointer group text-center">
-                    <div class="w-16 h-16 bg-yellow-400 text-white rounded-full flex items-center justify-center text-2xl mb-4 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
-                    <h3 class="font-black text-xl text-gray-900 font-sans">2079</h3>
-                    <p class="font-bold text-gray-700 font-sans text-sm">Past Paper Solutions</p>
-                </div>
-                <div onclick="openContent('year2080')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-6 shadow-sm border border-yellow-200 hover:border-yellow-500 cursor-pointer group text-center">
-                    <div class="w-16 h-16 bg-yellow-400 text-white rounded-full flex items-center justify-center text-2xl mb-4 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
-                    <h3 class="font-black text-xl text-gray-900 font-sans">2080</h3>
-                    <p class="font-bold text-gray-700 font-sans text-sm">Past Paper Solutions</p>
-                </div>
-                <div onclick="openContent('year2081')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-6 shadow-sm border border-yellow-200 hover:border-yellow-500 cursor-pointer group text-center">
-                    <div class="w-16 h-16 bg-yellow-400 text-white rounded-full flex items-center justify-center text-2xl mb-4 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
-                    <h3 class="font-black text-xl text-gray-900 font-sans">2081</h3>
-                    <p class="font-bold text-gray-700 font-sans text-sm">Past Paper Solutions</p>
+                    <p class="font-bold text-gray-700 font-sans mb-3">Principles of Management</p>
+                    <span class="text-sm text-blue-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
                 </div>
             </div>
         </div>
 
         <!-- ========================================== -->
-        <!-- VIEW 2: READING AREA (HIDDEN BY DEFAULT)   -->
+        <!-- VIEW 2: YEAR SELECTION                     -->
         <!-- ========================================== -->
-        <div id="readingView" class="hidden">
+        <div id="view-years" class="hidden">
             <div class="mb-6">
-                <button onclick="closeContent()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg font-sans flex items-center gap-2 transition">
-                    <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+                <button onclick="backToSubjects()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg font-sans flex items-center gap-2 transition">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Subjects
                 </button>
             </div>
 
+            <div class="text-center mb-10">
+                <h1 id="yearViewTitle" class="text-3xl font-black text-gray-900 font-sans mb-2">Subject Name</h1>
+                <p class="text-gray-500 font-sans">Select a year to view the Old is Gold Questions & Answers.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                <!-- Year Cards -->
+                <div onclick="openYear('2079')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-8 shadow-sm border border-yellow-200 hover:border-yellow-500 hover:shadow-md cursor-pointer text-center group transition-all">
+                    <div class="w-16 h-16 bg-yellow-400 text-white rounded-full flex items-center justify-center text-2xl mb-4 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
+                    <h3 class="font-black text-2xl text-gray-900 font-sans">2079</h3>
+                </div>
+                <div onclick="openYear('2080')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-8 shadow-sm border border-yellow-200 hover:border-yellow-500 hover:shadow-md cursor-pointer text-center group transition-all">
+                    <div class="w-16 h-16 bg-yellow-400 text-white rounded-full flex items-center justify-center text-2xl mb-4 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
+                    <h3 class="font-black text-2xl text-gray-900 font-sans">2080</h3>
+                </div>
+                <div onclick="openYear('2081')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-8 shadow-sm border border-yellow-200 hover:border-yellow-500 hover:shadow-md cursor-pointer text-center group transition-all">
+                    <div class="w-16 h-16 bg-yellow-400 text-white rounded-full flex items-center justify-center text-2xl mb-4 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
+                    <h3 class="font-black text-2xl text-gray-900 font-sans">2081</h3>
+                </div>
+                <div onclick="openYear('2082')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-8 shadow-sm border border-yellow-200 hover:border-yellow-500 hover:shadow-md cursor-pointer text-center group transition-all">
+                    <div class="w-16 h-16 bg-yellow-400 text-white rounded-full flex items-center justify-center text-2xl mb-4 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
+                    <h3 class="font-black text-2xl text-gray-900 font-sans">2082</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- VIEW 3: READING AREA (Q&A)                 -->
+        <!-- ========================================== -->
+        <div id="view-content" class="hidden">
+            <!-- Breadcrumbs & Back -->
+            <div class="mb-6 flex items-center justify-between flex-wrap gap-2 font-sans">
+                <button onclick="backToYears()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg flex items-center gap-2 transition">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Years
+                </button>
+                <div class="text-sm font-bold text-gray-500">
+                    <span id="breadcrumbSubject">Subject</span> <i class="fa-solid fa-chevron-right mx-1 text-xs"></i> <span id="breadcrumbYear" class="text-blue-600">Year</span>
+                </div>
+            </div>
+
             <div class="reading-area">
+                <h1 id="contentTitle" class="text-center text-3xl font-black mb-8 text-blue-900">Questions & Answers</h1>
                 
                 <!-- ========================================== -->
-                <!-- YEAR 2079 CONTENT                          -->
+                <!-- MGT 201 CONTENT CONTAINERS                 -->
                 <!-- ========================================== -->
-                <div id="content-year2079" class="subject-content hidden">
-                    <h1 class="text-center">2079 Board Exam Papers</h1>
-                    <p class="text-center text-gray-500 font-sans mb-8">Complete Questions & Answers</p>
-
-                    <div class="space-y-4 font-sans">
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center">
-                                <span>MGT 211: Financial Accounting (Q1)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <div class="question-box"><strong>Question:</strong> Define the dual aspect concept of accounting and explain its importance.</div>
-                                <div class="answer-box"><strong>Answer:</strong> The dual aspect concept states that every transaction has two aspects: a debit and a credit. For example, if a business takes a loan from a bank, it receives cash (an asset) but also creates a liability (the loan). Therefore, the accounting equation Assets = Liabilities + Capital always holds true. It is the foundation of double-entry bookkeeping.</div>
-                            </div>
-                        </details>
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center">
-                                <span>MGT 201: Business English (Q2)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <div class="question-box"><strong>Question:</strong> Write a business letter to a supplier complaining about damaged goods.</div>
-                                <div class="answer-box"><strong>Answer:</strong> Include Sender Address, Date, Receiver Address, Subject line, Salutation, Body (describing the damage with evidence), Request for replacement/refund, and Sign-off.</div>
-                            </div>
-                        </details>
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center">
-                                <span>MGT 213: Principles of Management (Q3)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <div class="question-box"><strong>Question:</strong> What are the four functions of management? Briefly explain each.</div>
-                                <div class="answer-box"><strong>Answer:</strong> 1. Planning: Setting goals and determining how to achieve them. 2. Organizing: Arranging resources. 3. Leading: Motivating employees. 4. Controlling: Monitoring performance.</div>
-                            </div>
-                        </details>
-                    </div>
+                <div id="qa-mgt201-2079" class="qa-block hidden space-y-4 font-sans">
+                    <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
+                        <summary class="bg-gray-100 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center"><span>Q1: Write a business letter to a supplier.</span><i class="fa-solid fa-chevron-down group-open:rotate-180 transition-transform"></i></summary>
+                        <div class="p-6 border-t border-gray-200"><div class="answer-box"><strong>Answer:</strong> Include Sender Address, Date, Receiver, Subject, Body, Request for replacement, Sign-off.</div></div>
+                    </details>
                 </div>
+                <div id="qa-mgt201-2080" class="qa-block hidden space-y-4 font-sans">
+                    <div class="p-4 bg-gray-50 rounded text-center text-gray-500">Content for 2080 coming soon...</div>
+                </div>
+                <div id="qa-mgt201-2081" class="qa-block hidden space-y-4 font-sans"><div class="p-4 bg-gray-50 rounded text-center text-gray-500">Content for 2081 coming soon...</div></div>
+                <div id="qa-mgt201-2082" class="qa-block hidden space-y-4 font-sans"><div class="p-4 bg-gray-50 rounded text-center text-gray-500">Content for 2082 coming soon...</div></div>
 
                 <!-- ========================================== -->
-                <!-- YEAR 2080 CONTENT                          -->
+                <!-- MGT 202 CONTENT CONTAINERS                 -->
                 <!-- ========================================== -->
-                <div id="content-year2080" class="subject-content hidden">
-                    <h1 class="text-center">2080 Board Exam Papers</h1>
-                    <p class="text-center text-gray-500 font-sans mb-8">Complete Questions & Answers</p>
-
-                    <div class="space-y-4 font-sans">
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center">
-                                <span>MGT 203: Microeconomics (Q1)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <div class="question-box"><strong>Question:</strong> Define opportunity cost with an example.</div>
-                                <div class="answer-box"><strong>Answer:</strong> Opportunity cost is the value of the next best alternative forgone. Example: If a student studies instead of working, the opportunity cost is the lost wages.</div>
-                            </div>
-                        </details>
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center">
-                                <span>MGT 202: Business Statistics (Q2)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <div class="question-box"><strong>Question:</strong> Define statistics. State any two limitations.</div>
-                                <div class="answer-box"><strong>Answer:</strong> Statistics is the science of collecting and analyzing data. Limitations: It does not study individuals, and it can be misused by untrained people.</div>
-                            </div>
-                        </details>
-                    </div>
+                <div id="qa-mgt202-2079" class="qa-block hidden space-y-4 font-sans">
+                    <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
+                        <summary class="bg-gray-100 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center"><span>Q1: Define Statistics.</span><i class="fa-solid fa-chevron-down group-open:rotate-180 transition-transform"></i></summary>
+                        <div class="p-6 border-t border-gray-200"><div class="answer-box"><strong>Answer:</strong> Statistics is the science of collecting, analyzing, and presenting data.</div></div>
+                    </details>
                 </div>
+                <div id="qa-mgt202-2080" class="qa-block hidden space-y-4 font-sans"><div class="p-4 bg-gray-50 rounded text-center text-gray-500">Content for 2080 coming soon...</div></div>
+                <div id="qa-mgt202-2081" class="qa-block hidden space-y-4 font-sans"><div class="p-4 bg-gray-50 rounded text-center text-gray-500">Content for 2081 coming soon...</div></div>
+                <div id="qa-mgt202-2082" class="qa-block hidden space-y-4 font-sans"><div class="p-4 bg-gray-50 rounded text-center text-gray-500">Content for 2082 coming soon...</div></div>
 
                 <!-- ========================================== -->
-                <!-- YEAR 2081 CONTENT                          -->
+                <!-- MGT 203 CONTENT CONTAINERS                 -->
                 <!-- ========================================== -->
-                <div id="content-year2081" class="subject-content hidden">
-                    <h1 class="text-center">2081 Board Exam Papers</h1>
-                    <p class="text-center text-gray-500 font-sans mb-8">Complete Questions & Answers</p>
-
-                    <div class="space-y-4 font-sans">
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center">
-                                <span>MGT 213: Principles of Management (Q1)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <div class="question-box"><strong>Question:</strong> Explain the managerial skills required at different levels of management.</div>
-                                <div class="answer-box"><strong>Answer:</strong> Top managers need Conceptual skills, Middle managers need Human skills, and First-line managers need Technical skills.</div>
-                            </div>
-                        </details>
-                    </div>
+                <div id="qa-mgt203-2079" class="qa-block hidden space-y-4 font-sans">
+                    <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
+                        <summary class="bg-gray-100 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center"><span>Q1: Define opportunity cost.</span><i class="fa-solid fa-chevron-down group-open:rotate-180 transition-transform"></i></summary>
+                        <div class="p-6 border-t border-gray-200"><div class="answer-box"><strong>Answer:</strong> The value of the next best alternative forgone.</div></div>
+                    </details>
                 </div>
+                <div id="qa-mgt203-2080" class="qa-block hidden space-y-4 font-sans"><div class="p-4 bg-gray-50 rounded text-center text-gray-500">Content for 2080 coming soon...</div></div>
+                <div id="qa-mgt203-2081" class="qa-block hidden space-y-4 font-sans"><div class="p-4 bg-gray-50 rounded text-center text-gray-500">Content for 2081 coming soon...</div></div>
+                <div id="qa-mgt203-2082" class="qa-block hidden space-y-4 font-sans"><div class="p-4 bg-gray-50 rounded text-center text-gray-500">Content for 2082 coming soon...</div></div>
 
                 <!-- ========================================== -->
-                <!-- SUBJECT CONTENT: MGT 201 TO 213 (Kept from previous code, add below) -->
+                <!-- MGT 211 CONTENT CONTAINERS                 -->
                 <!-- ========================================== -->
-                <div id="content-mgt201" class="subject-content hidden">
-                    <h1>MGT 201: Business English</h1>
-                    <p class="text-sm text-gray-500 font-sans italic mb-4">Select a unit to view notes and questions.</p>
-                    <div class="p-4 bg-gray-50 border rounded-lg text-center font-sans text-gray-500">Content kept from previous step.</div>
+                <div id="qa-mgt211-2079" class="qa-block hidden space-y-4 font-sans">
+                    <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
+                        <summary class="bg-gray-100 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center"><span>Q1: Define dual aspect concept.</span><i class="fa-solid fa-chevron-down group-open:rotate-180 transition-transform"></i></summary>
+                        <div class="p-6 border-t border-gray-200"><div class="answer-box"><strong>Answer:</strong> Every transaction has a debit and credit aspect. Assets = Liabilities + Capital.</div></div>
+                    </details>
                 </div>
+                <div id="qa-mgt211-2080" class="qa-block hidden space-y-4 font-sans"><div class="p-4 bg-gray-50 rounded text-center text-gray-500">Content for 2080 coming soon...</div></div>
+                <div id="qa-mgt211-2081" class="qa-block hidden space-y-4 font-sans"><div class="p-4 bg-gray-50 rounded text-center text-gray-500">Content for 2081 coming soon...</div></div>
+                <div id="qa-mgt211-2082" class="qa-block hidden space-y-4 font-sans"><div class="p-4 bg-gray-50 rounded text-center text-gray-500">Content for 2082 coming soon...</div></div>
 
-                <div id="content-mgt202" class="subject-content hidden">
-                    <h1>MGT 202: Business Statistics</h1>
-                    <p class="text-sm text-gray-500 font-sans italic mb-4">Select a unit to view notes and questions.</p>
-                    <div class="p-4 bg-gray-50 border rounded-lg text-center font-sans text-gray-500">Content kept from previous step.</div>
+                <!-- ========================================== -->
+                <!-- MGT 213 CONTENT CONTAINERS                 -->
+                <!-- ========================================== -->
+                <div id="qa-mgt213-2079" class="qa-block hidden space-y-4 font-sans">
+                    <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
+                        <summary class="bg-gray-100 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center"><span>Q1: Four functions of management.</span><i class="fa-solid fa-chevron-down group-open:rotate-180 transition-transform"></i></summary>
+                        <div class="p-6 border-t border-gray-200"><div class="answer-box"><strong>Answer:</strong> Planning, Organizing, Leading, Controlling.</div></div>
+                    </details>
                 </div>
-
-                <div id="content-mgt203" class="subject-content hidden">
-                    <h1>MGT 203: Microeconomics</h1>
-                    <p class="text-sm text-gray-500 font-sans italic mb-4">Select a unit to view notes and questions.</p>
-                    <div class="p-4 bg-gray-50 border rounded-lg text-center font-sans text-gray-500">Content kept from previous step.</div>
-                </div>
-
-                <div id="content-mgt211" class="subject-content hidden">
-                    <h1>MGT 211: Financial Accounting</h1>
-                    <p class="text-sm text-gray-500 font-sans italic mb-4">Select a unit to view notes and questions.</p>
-                    <div class="p-4 bg-gray-50 border rounded-lg text-center font-sans text-gray-500">Content kept from previous step.</div>
-                </div>
-
-                <div id="content-mgt213" class="subject-content hidden">
-                    <h1>MGT 213: Principles of Management</h1>
-                    <p class="text-sm text-gray-500 font-sans italic mb-4">Select a unit to view notes and questions.</p>
-                    <div class="p-4 bg-gray-50 border rounded-lg text-center font-sans text-gray-500">Content kept from previous step.</div>
-                </div>
+                <div id="qa-mgt213-2080" class="qa-block hidden space-y-4 font-sans"><div class="p-4 bg-gray-50 rounded text-center text-gray-500">Content for 2080 coming soon...</div></div>
+                <div id="qa-mgt213-2081" class="qa-block hidden space-y-4 font-sans"><div class="p-4 bg-gray-50 rounded text-center text-gray-500">Content for 2081 coming soon...</div></div>
+                <div id="qa-mgt213-2082" class="qa-block hidden space-y-4 font-sans"><div class="p-4 bg-gray-50 rounded text-center text-gray-500">Content for 2082 coming soon...</div></div>
 
             </div>
         </div>
@@ -291,38 +256,56 @@
 
     <!-- 🚨 SECURITY & APP LOGIC JAVASCRIPT -->
     <script>
-        // --- APP LOGIC: NAVIGATION ---
-        
-        function openContent(contentId) {
-            // Hide the dashboard
-            document.getElementById('dashboardView').classList.add('hidden');
-            // Show the reading area
-            document.getElementById('readingView').classList.remove('hidden');
+        // --- APP LOGIC: MULTI-LEVEL NAVIGATION ---
+        let currentSubjectId = '';
+        let currentSubjectName = '';
+
+        function openSubject(id, name) {
+            currentSubjectId = id;
+            currentSubjectName = name;
             
-            // Hide all contents
-            document.querySelectorAll('.subject-content').forEach(el => {
-                el.classList.add('hidden');
-            });
+            document.getElementById('view-subjects').classList.add('hidden');
+            document.getElementById('view-years').classList.remove('hidden');
+            document.getElementById('view-content').classList.add('hidden');
             
-            // Show the selected content
-            const contentToShow = document.getElementById('content-' + contentId);
-            if (contentToShow) {
-                contentToShow.classList.remove('hidden');
-            }
-            
-            // Scroll to top
+            document.getElementById('yearViewTitle').innerText = name;
             window.scrollTo(0, 0);
         }
 
-        function closeContent() {
-            // Hide the reading area
-            document.getElementById('readingView').classList.add('hidden');
-            // Show the dashboard
-            document.getElementById('dashboardView').classList.remove('hidden');
+        function openYear(year) {
+            document.getElementById('view-years').classList.add('hidden');
+            document.getElementById('view-content').classList.remove('hidden');
+            
+            // Update Breadcrumbs
+            document.getElementById('breadcrumbSubject').innerText = currentSubjectName;
+            document.getElementById('breadcrumbYear').innerText = year;
+            document.getElementById('contentTitle').innerText = `${currentSubjectName.split(':')[0]} - ${year} Solutions`;
+
+            // Hide all Q&A blocks
+            document.querySelectorAll('.qa-block').forEach(el => el.classList.add('hidden'));
+            
+            // Show the specific block (e.g., qa-mgt211-2079)
+            const targetBlock = document.getElementById(`qa-${currentSubjectId}-${year}`);
+            if (targetBlock) {
+                targetBlock.classList.remove('hidden');
+            }
+            window.scrollTo(0, 0);
         }
 
-        // --- SECURITY FEATURES ---
+        function backToSubjects() {
+            document.getElementById('view-years').classList.add('hidden');
+            document.getElementById('view-subjects').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
 
+        function backToYears() {
+            document.getElementById('view-content').classList.add('hidden');
+            document.getElementById('view-years').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+
+        // --- SECURITY FEATURES ---
         const userEmail = "student@example.com"; 
         const watermarkDiv = document.getElementById('watermark');
         let watermarkHTML = '';
