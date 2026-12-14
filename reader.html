@@ -12,7 +12,7 @@
             -webkit-user-select: none;
             -ms-user-select: none;
             user-select: none;
-            -webkit-touch-callout: none; /* Stops iOS long-press menu */
+            -webkit-touch-callout: none;
             background-color: #f8f9fa;
             font-family: 'Georgia', serif;
         }
@@ -41,15 +41,15 @@
         /* Reading Area Styling */
         .reading-area {
             max-width: 850px; margin: 0 auto; background: white;
-            padding: 50px; box-shadow: 0 0 20px rgba(0,0,0,0.05);
-            border-radius: 8px; line-height: 1.8; color: #1f2937;
+            padding: 40px; box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            border-radius: 12px; line-height: 1.8; color: #1f2937;
+            min-height: 80vh;
         }
-        .reading-area h1 { font-size: 2rem; font-weight: 900; color: #1e3a8a; margin-bottom: 0.5rem; font-family: 'Segoe UI', sans-serif; }
+        .reading-area h1 { font-size: 2rem; font-weight: 900; color: #1e3a8a; margin-bottom: 1rem; font-family: 'Segoe UI', sans-serif; }
         .reading-area h2 { font-size: 1.5rem; font-weight: 800; color: #2563eb; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; font-family: 'Segoe UI', sans-serif; }
         .reading-area h3 { font-size: 1.2rem; font-weight: 700; color: #374151; margin-top: 1.5rem; margin-bottom: 0.75rem; font-family: 'Segoe UI', sans-serif; }
         .reading-area p { margin-bottom: 1.2rem; text-align: justify; }
         .reading-area ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.2rem; }
-        .reading-area li { margin-bottom: 0.5rem; }
         
         /* Highlight boxes */
         .question-box { background-color: #f3f4f6; border-left: 4px solid #3b82f6; padding: 1rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0; font-family: 'Segoe UI', sans-serif; }
@@ -66,7 +66,6 @@
         <i class="fa-solid fa-eye-slash text-6xl mb-4 text-red-500"></i>
         <h1 class="text-3xl font-bold mb-2 font-sans">Screen Hidden for Security</h1>
         <p class="text-gray-400 font-sans">Tap anywhere to continue reading.</p>
-        <p class="text-sm text-red-400 mt-4 font-sans">This content is watermarked to your account.</p>
     </div>
 
     <!-- Top Navigation -->
@@ -74,11 +73,10 @@
         <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <i class="fa-solid fa-book-open text-blue-600 text-xl"></i>
-                <span class="font-bold text-gray-800 font-sans hidden sm:block">BBS 1st Year Premium eBook</span>
-                <span class="font-bold text-gray-800 font-sans sm:hidden">BBS eBook</span>
+                <span class="font-bold text-gray-800 font-sans">BBS 1st Year Premium</span>
             </div>
             <div class="flex items-center gap-4">
-                <span class="text-xs font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full border border-green-200 font-sans">
+                <span class="text-xs font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full border border-green-200 font-sans hidden sm:block">
                     <i class="fa-solid fa-circle-check mr-1"></i> Premium Unlocked
                 </span>
                 <a href="index.html" class="text-gray-500 hover:text-red-500 font-sans"><i class="fa-solid fa-right-from-bracket"></i></a>
@@ -86,143 +84,234 @@
         </div>
     </nav>
 
-    <!-- Main Content -->
-    <div class="pt-24 pb-20 px-4 flex gap-6 max-w-7xl mx-auto">
-        
-        <!-- Sidebar (Table of Contents) -->
-        <div class="w-1/4 hidden lg:block">
-            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sticky top-24 max-h-[80vh] overflow-y-auto">
-                <h3 class="font-bold text-gray-800 mb-4 border-b pb-2 font-sans">Table of Contents</h3>
+    <!-- MAIN CONTAINER -->
+    <div class="pt-24 pb-20 px-4 max-w-7xl mx-auto">
+
+        <!-- ========================================== -->
+        <!-- VIEW 1: SUBJECT SELECTION MENU             -->
+        <!-- ========================================== -->
+        <div id="subjectSelectionView">
+            <div class="text-center mb-10">
+                <h1 class="text-3xl font-black text-gray-900 font-sans mb-2">Select Your Subject</h1>
+                <p class="text-gray-500 font-sans">Choose a subject to access the syllabus, notes, and Old is Gold solutions.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 
-                <div class="mb-4">
-                    <h4 class="font-black text-blue-900 text-sm uppercase mb-2">1. Financial Accounting</h4>
-                    <ul class="space-y-1 text-sm text-gray-600 font-sans">
-                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer text-blue-600 font-bold"><i class="fa-solid fa-book mr-2"></i> Ch 1: Basic Concepts</li>
-                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer"><i class="fa-solid fa-book mr-2"></i> Ch 2: Journal & Ledger</li>
-                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer"><i class="fa-solid fa-book mr-2"></i> Ch 3: Trial Balance</li>
-                    </ul>
+                <!-- MGT 201 -->
+                <div onclick="openSubject('mgt201')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
+                    <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-language"></i>
+                    </div>
+                    <h3 class="font-black text-lg text-gray-900 font-sans mb-1">MGT 201</h3>
+                    <p class="font-bold text-gray-700 font-sans mb-3">Business English</p>
+                    <span class="text-sm text-blue-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
                 </div>
 
-                <div class="mb-4">
-                    <h4 class="font-black text-blue-900 text-sm uppercase mb-2">2. Business Economics</h4>
-                    <ul class="space-y-1 text-sm text-gray-600 font-sans">
-                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer"><i class="fa-solid fa-book mr-2"></i> Ch 1: Intro to Economics</li>
-                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer"><i class="fa-solid fa-book mr-2"></i> Ch 2: Demand & Supply</li>
-                    </ul>
+                <!-- MGT 202 -->
+                <div onclick="openSubject('mgt202')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
+                    <div class="w-14 h-14 bg-green-50 text-green-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                    <h3 class="font-black text-lg text-gray-900 font-sans mb-1">MGT 202</h3>
+                    <p class="font-bold text-gray-700 font-sans mb-3">Business Statistics</p>
+                    <span class="text-sm text-blue-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
                 </div>
 
-                <div class="mb-4">
-                    <h4 class="font-black text-blue-900 text-sm uppercase mb-2">3. Business Math</h4>
-                    <ul class="space-y-1 text-sm text-gray-600 font-sans">
-                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer"><i class="fa-solid fa-book mr-2"></i> Ch 1: Set Theory</li>
-                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer"><i class="fa-solid fa-book mr-2"></i> Ch 2: Functions</li>
-                    </ul>
+                <!-- MGT 203 -->
+                <div onclick="openSubject('mgt203')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
+                    <div class="w-14 h-14 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-coins"></i>
+                    </div>
+                    <h3 class="font-black text-lg text-gray-900 font-sans mb-1">MGT 203</h3>
+                    <p class="font-bold text-gray-700 font-sans mb-3">Microeconomics for Business</p>
+                    <span class="text-sm text-blue-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
                 </div>
 
-                <div class="mt-6 pt-4 border-t border-gray-100">
-                    <h4 class="font-black text-red-600 text-sm uppercase mb-2"><i class="fa-solid fa-star mr-1"></i> Old is Gold Solutions</h4>
-                    <ul class="space-y-1 text-sm text-gray-600 font-sans">
-                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer"><i class="fa-solid fa-file-lines mr-2 text-green-500"></i> 2079 Past Paper</li>
-                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer"><i class="fa-solid fa-file-lines mr-2 text-green-500"></i> 2078 Past Paper</li>
-                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer"><i class="fa-solid fa-file-lines mr-2 text-green-500"></i> 2077 Past Paper</li>
-                    </ul>
+                <!-- MGT 211 -->
+                <div onclick="openSubject('mgt211')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
+                    <div class="w-14 h-14 bg-yellow-50 text-yellow-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <h3 class="font-black text-lg text-gray-900 font-sans mb-1">MGT 211</h3>
+                    <p class="font-bold text-gray-700 font-sans mb-3">Accounting for Financial Analysis</p>
+                    <span class="text-sm text-blue-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
                 </div>
+
+                <!-- MGT 213 -->
+                <div onclick="openSubject('mgt213')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
+                    <div class="w-14 h-14 bg-red-50 text-red-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+                    <h3 class="font-black text-lg text-gray-900 font-sans mb-1">MGT 213</h3>
+                    <p class="font-bold text-gray-700 font-sans mb-3">Principles of Management</p>
+                    <span class="text-sm text-blue-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                </div>
+
             </div>
         </div>
 
-        <!-- The eBook Text -->
-        <div class="w-full lg:w-3/4">
+        <!-- ========================================== -->
+        <!-- VIEW 2: READING AREA (HIDDEN BY DEFAULT)   -->
+        <!-- ========================================== -->
+        <div id="readingView" class="hidden">
+            <div class="mb-6">
+                <button onclick="closeSubject()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg font-sans flex items-center gap-2 transition">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Subjects
+                </button>
+            </div>
+
             <div class="reading-area">
                 
-                <!-- SUBJECT 1 -->
-                <h1 class="text-4xl text-center mb-2">BBS 1st Year</h1>
-                <p class="text-center text-gray-500 font-sans mb-10">Complete Study Guide & Old is Gold Solutions</p>
-
-                <h2>1. FINANCIAL ACCOUNTING</h2>
-                
-                <h3>Chapter 1: Basic Accounting Concepts</h3>
-                <p><strong>1.1 Introduction to Accounting</strong><br>
-                Accounting is often called the "language of business." It is a systematic process of identifying, recording, measuring, classifying, verifying, summarizing, interpreting, and communicating financial information. It reveals profit or loss for a given period and the value and nature of a firm's assets, liabilities, and owners' equity.</p>
-                
-                <p><strong>1.2 Objectives of Accounting</strong></p>
-                <ul>
-                    <li>To keep systematic records of financial transactions.</li>
-                    <li>To ascertain the profit or loss of the business.</li>
-                    <li>To ascertain the financial position of the business.</li>
-                    <li>To provide information to various users (owners, creditors, government).</li>
-                </ul>
-
-                <div class="question-box">
-                    <strong>Old is Gold Q1 (2079 Board Exam):</strong><br>
-                    Define the dual aspect concept of accounting and explain its importance.
+                <!-- CONTENT: MGT 201 -->
+                <div id="content-mgt201" class="subject-content hidden">
+                    <h1>MGT 201: Business English</h1>
+                    <p class="text-gray-500 font-sans italic mb-6">Complete Syllabus & Old is Gold Solutions</p>
+                    
+                    <h2>Syllabus Overview</h2>
+                    <p>This course aims to develop students' English language skills in a business context, focusing on reading, writing, and comprehension.</p>
+                    
+                    <h2>Unit 1: Business Vocabulary</h2>
+                    <h3>1.1 Common Business Terms</h3>
+                    <p>Understanding terms like 'invoice', 'revenue', 'stakeholder', and 'liability' is crucial for professional communication.</p>
+                    
+                    <div class="question-box">
+                        <strong>Old is Gold Q1 (2079):</strong><br>
+                        Write a business letter to a supplier complaining about damaged goods.
+                    </div>
+                    <div class="answer-box">
+                        <strong>Solution Format:</strong><br>
+                        Include Sender Address, Date, Receiver Address, Subject line, Salutation, Body (describing damage with evidence), Request for replacement/refund, and Sign-off.
+                    </div>
                 </div>
 
-                <div class="answer-box">
-                    <strong>Solution:</strong><br>
-                    The dual aspect concept states that every transaction has two aspects: a debit and a credit. For example, if a business takes a loan from a bank, it receives cash (an asset) but also creates a liability (the loan). Therefore, the accounting equation <strong>Assets = Liabilities + Capital</strong> always holds true. It is the foundation of double-entry bookkeeping.
+                <!-- CONTENT: MGT 202 -->
+                <div id="content-mgt202" class="subject-content hidden">
+                    <h1>MGT 202: Business Statistics</h1>
+                    <p class="text-gray-500 font-sans italic mb-6">Complete Syllabus & Old is Gold Solutions</p>
+                    
+                    <h2>Syllabus Overview</h2>
+                    <p>Focuses on the collection, analysis, interpretation, and presentation of data.</p>
+                    
+                    <h2>Unit 1: Introduction to Statistics</h2>
+                    <h3>1.1 Measures of Central Tendency</h3>
+                    <p>Mean, Median, and Mode are the three main measures. The Mean is the average, the Median is the middle value, and the Mode is the most frequent value.</p>
+                    
+                    <div class="question-box">
+                        <strong>Old is Gold Q1 (2078):</strong><br>
+                        Calculate the standard deviation from the given dataset: [10, 12, 15, 18, 20].
+                    </div>
+                    <div class="answer-box">
+                        <strong>Step-by-Step:</strong><br>
+                        1. Find the mean (15).<br>
+                        2. Subtract the mean from each number and square the result.<br>
+                        3. Find the average of those squared differences (variance = 12.8).<br>
+                        4. Square root the variance (SD ≈ 3.58).
+                    </div>
                 </div>
 
-                <h3>Chapter 2: Journal and Ledger</h3>
-                <p><strong>2.1 Journal</strong><br>
-                A journal is the book of original entry where transactions are recorded chronologically (date-wise). It shows which account is debited and which is credited, along with a brief explanation called a "narration."</p>
-                
-                <p><strong>2.2 Ledger</strong><br>
-                A ledger is a principal book of accounts. It is a collection of all accounts where the transactions from the journal are posted. This helps in summarizing the total effect of transactions on a particular account.</p>
-
-                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 my-6">
-                    <p class="text-sm text-yellow-800 font-bold font-sans"><i class="fa-solid fa-lightbulb mr-2"></i> Pro Tip for Exam: Always remember the golden rule of accounting: "Debit what comes in, Credit what goes out."</p>
+                <!-- CONTENT: MGT 203 -->
+                <div id="content-mgt203" class="subject-content hidden">
+                    <h1>MGT 203: Microeconomics for Business</h1>
+                    <p class="text-gray-500 font-sans italic mb-6">Complete Syllabus & Old is Gold Solutions</p>
+                    
+                    <h2>Unit 1: Introduction to Microeconomics</h2>
+                    <h3>1.1 The Problem of Scarcity</h3>
+                    <p>Economics is the study of how society manages its scarce resources. Scarcity means that society has limited resources and therefore cannot produce all the goods and services people wish to have.</p>
+                    
+                    <div class="question-box">
+                        <strong>Old is Gold Q1 (2077):</strong><br>
+                        Explain the law of diminishing marginal utility with an example.
+                    </div>
+                    <div class="answer-box">
+                        <strong>Answer:</strong><br>
+                        As a person consumes more units of a specific good, the additional satisfaction (marginal utility) derived from each additional unit decreases. Example: Eating the first samosa gives high utility; the 4th samosa gives much less.
+                    </div>
                 </div>
 
-                <!-- SUBJECT 2 -->
-                <h2 style="margin-top: 4rem;">2. BUSINESS ECONOMICS</h2>
-                
-                <h3>Chapter 1: Introduction to Economics</h3>
-                <p>Economics is the social science that studies how individuals, governments, firms, and nations make choices on allocating scarce resources to satisfy their unlimited wants. Business economics applies these economic theories and quantitative methods to analyze business enterprises and the factors contributing to the diversity of organizational structures.</p>
-
-                <h3>Chapter 2: Demand and Supply</h3>
-                <p><strong>Law of Demand:</strong> Other things being equal, the quantity demanded of a commodity falls when its price rises, and rises when its price falls. There is an inverse relationship between price and quantity demanded.</p>
-
-                <div class="question-box">
-                    <strong>Old is Gold Q2 (2078):</strong><br>
-                    What are the determinants of demand? Explain any four.
+                <!-- CONTENT: MGT 211 -->
+                <div id="content-mgt211" class="subject-content hidden">
+                    <h1>MGT 211: Accounting for Financial Analysis</h1>
+                    <p class="text-gray-500 font-sans italic mb-6">Complete Syllabus & Old is Gold Solutions</p>
+                    
+                    <h2>Unit 1: Basic Accounting Concepts</h2>
+                    <h3>1.1 Introduction to Accounting</h3>
+                    <p>Accounting is often called the "language of business." It is a systematic process of identifying, recording, measuring, classifying, verifying, summarizing, interpreting, and communicating financial information.</p>
+                    
+                    <div class="question-box">
+                        <strong>Old is Gold Q1 (2079):</strong><br>
+                        Define the dual aspect concept of accounting and explain its importance.
+                    </div>
+                    <div class="answer-box">
+                        <strong>Solution:</strong><br>
+                        The dual aspect concept states that every transaction has two aspects: a debit and a credit. Therefore, the accounting equation <strong>Assets = Liabilities + Capital</strong> always holds true.
+                    </div>
                 </div>
 
-                <div class="answer-box">
-                    <strong>Solution:</strong><br>
-                    1. Price of the commodity itself.<br>
-                    2. Income of the consumer.<br>
-                    3. Prices of related goods (Substitutes and Complements).<br>
-                    4. Tastes and preferences of the consumer.
+                <!-- CONTENT: MGT 213 -->
+                <div id="content-mgt213" class="subject-content hidden">
+                    <h1>MGT 213: Principles of Management</h1>
+                    <p class="text-gray-500 font-sans italic mb-6">Complete Syllabus & Old is Gold Solutions</p>
+                    
+                    <h2>Unit 1: Introduction to Management</h2>
+                    <h3>1.1 Definition of Management</h3>
+                    <p>Management is the process of planning, organizing, leading, and controlling the work of organization members to achieve organizational goals.</p>
+                    
+                    <div class="question-box">
+                        <strong>Old is Gold Q1 (2078):</strong><br>
+                        What are the four functions of management? Briefly explain each.
+                    </div>
+                    <div class="answer-box">
+                        <strong>Answer:</strong><br>
+                        1. <strong>Planning:</strong> Setting goals and determining the best way to achieve them.<br>
+                        2. <strong>Organizing:</strong> Arranging resources and tasks.<br>
+                        3. <strong>Leading:</strong> Motivating and directing employees.<br>
+                        4. <strong>Controlling:</strong> Monitoring performance and making corrections.
+                    </div>
                 </div>
 
-                <!-- SUBJECT 3 -->
-                <h2 style="margin-top: 4rem;">3. BUSINESS MATHEMATICS</h2>
-                
-                <h3>Chapter 1: Set Theory</h3>
-                <p>A set is a well-defined collection of distinct objects, considered as an object in its own right. For example, the numbers 2, 4, and 6 are distinct objects when considered separately, but when they are considered collectively they form a single set of size three, written as {2, 4, 6}.</p>
-                <p><strong>Types of Sets:</strong></p>
-                <ul>
-                    <li><strong>Finite Set:</strong> A set with a countable number of elements.</li>
-                    <li><strong>Infinite Set:</strong> A set with an uncountable number of elements.</li>
-                    <li><strong>Null Set (Empty Set):</strong> A set containing no elements, denoted by ∅.</li>
-                </ul>
-
-                <!-- SUBJECT 4 -->
-                <h2 style="margin-top: 4rem;">4. BUSINESS ENGLISH</h2>
-                
-                <h3>Chapter 1: Grammar and Vocabulary</h3>
-                <p><strong>Tense Usage:</strong> In business writing, accuracy is crucial. Always ensure that the subject and verb agree in number. For example, "The manager <em>is</em> writing a report" (singular) vs. "The managers <em>are</em> writing a report" (plural).</p>
-
-                <p class="mt-12 text-center text-gray-400 text-sm italic">-- End of Sample Content --<br>To add more, edit the reader.html file and insert more &lt;p&gt; and &lt;h2&gt; tags.</p>
+                <p class="mt-12 text-center text-gray-400 text-sm italic">-- End of Sample Content --</p>
             </div>
         </div>
+
     </div>
 
-    <!-- 🚨 SECURITY JAVASCRIPT -->
+    <!-- 🚨 SECURITY & APP LOGIC JAVASCRIPT -->
     <script>
+        // --- APP LOGIC: SUBJECT SELECTION ---
+        
+        function openSubject(subjectId) {
+            // Hide the menu
+            document.getElementById('subjectSelectionView').classList.add('hidden');
+            // Show the reading area
+            document.getElementById('readingView').classList.remove('hidden');
+            
+            // Hide all subject contents
+            document.querySelectorAll('.subject-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            
+            // Show the selected subject content
+            const contentToShow = document.getElementById('content-' + subjectId);
+            if (contentToShow) {
+                contentToShow.classList.remove('hidden');
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function closeSubject() {
+            // Hide the reading area
+            document.getElementById('readingView').classList.add('hidden');
+            // Show the menu
+            document.getElementById('subjectSelectionView').classList.remove('hidden');
+        }
+
+        // --- SECURITY FEATURES ---
+
         // 1. Set the user email for the watermark
-        // In a real app, you would get this from Firebase Auth: firebase.auth().currentUser.email
-        const userEmail = "student@example.com";
+        const userEmail = "student@example.com"; // This will be dynamic with Firebase later
         
         const watermarkDiv = document.getElementById('watermark');
         let watermarkHTML = '';
@@ -234,7 +323,7 @@
         // 2. Disable Right-Click
         document.addEventListener('contextmenu', event => event.preventDefault());
 
-        // 3. Disable Keyboard Shortcuts
+        // 3. Disable Shortcuts
         document.addEventListener('keydown', function(e) {
             if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'p' || e.key === 's')) {
                 e.preventDefault();
