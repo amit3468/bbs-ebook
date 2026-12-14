@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - BBS Premium eBook</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-black text-blue-900">BBS Premium</h1>
+            <p class="text-gray-500 mt-2">Login to access your eBook</p>
+        </div>
+
+        <div id="errorMsg" class="hidden bg-red-100 text-red-700 p-3 rounded-lg mb-4 text-sm font-bold text-center"></div>
+
+        <form id="authForm" class="space-y-4">
+            <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2">Email Address</label>
+                <input type="email" id="email" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500" placeholder="student@example.com">
+            </div>
+            <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                <input type="password" id="password" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500" placeholder="••••••••">
+            </div>
+            
+            <button type="submit" id="submitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-3 rounded-lg transition mt-4">
+                Login
+            </button>
+        </form>
+
+        <p class="text-center text-sm text-gray-600 mt-6">
+            Don't have an account? 
+            <a href="#" id="toggleAuth" class="text-blue-600 font-bold hover:underline">Register here</a>
+        </p>
+    </div>
+
+    <!-- Firebase Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDydTDF5_DOC3BDH6YAbkcNu_NT0qmRcTc", // Make sure this is your actual config
+            authDomain: "nepplaygaming.firebaseapp.com",
+            projectId: "nepplaygaming",
+            storageBucket: "nepplaygaming.firebasestorage.app",
+            messagingSenderId: "893565645520",
+            appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let isLoginMode = true;
+        const form = document.getElementById('authForm');
+        const toggleBtn = document.getElementById('toggleAuth');
+        const submitBtn = document.getElementById('submitBtn');
+        const errorMsg = document.getElementById('errorMsg');
+
+        toggleBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            isLoginMode = !isLoginMode;
+            document.querySelector('h1').textContent = isLoginMode ? 'BBS Premium' : 'Create Account';
+            document.querySelector('p.text-gray-500').textContent = isLoginMode ? 'Login to access your eBook' : 'Register to purchase the eBook';
+            submitBtn.textContent = isLoginMode ? 'Login' : 'Register';
+            toggleBtn.textContent = isLoginMode ? 'Register here' : 'Login here';
+            errorMsg.classList.add('hidden');
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Please wait...';
+            errorMsg.classList.add('hidden');
+
+            try {
+                if (isLoginMode) {
+                    // LOGIN
+                    await signInWithEmailAndPassword(auth, email, password);
+                    window.location.href = 'reader.html'; // Send to eBook
+                } else {
+                    // REGISTER
+                    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                    const user = userCredential.user;
+                    
+                    // Create user profile in Database with NO access yet
+                    await setDoc(doc(db, "users", user.uid), {
+                        email: email,
+                        hasPaidBBS: false, // By default, they haven't paid
+                        createdAt: new Date()
+                    });
+                    
+                    alert("Account created! Please contact Admin on WhatsApp to pay Rs. 250 and unlock the eBook.");
+                    window.location.href = 'index.html'; // Send to sales page
+                }
+            } catch (error) {
+                errorMsg.textContent = error.message;
+                errorMsg.classList.remove('hidden');
+                submitBtn.disabled = false;
+                submitBtn.textContent = isLoginMode ? 'Login' : 'Register';
+            }
+        });
+    </script>
+</body>
+</html>
