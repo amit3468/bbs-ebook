@@ -150,13 +150,11 @@
         </div>
     </div>
 
-    <!-- 🚨 SECURITY JAVASCRIPT -->
+        <!-- 🚨 SECURITY JAVASCRIPT -->
     <script>
         // 1. Set the user email for the watermark
-        // In a real app, you would get this from Firebase Auth: firebase.auth().currentUser.email
         const userEmail = "student@example.com";
         
-        // Generate the watermark text repeating across the screen
         const watermarkDiv = document.getElementById('watermark');
         let watermarkHTML = '';
         for (let i = 0; i < 30; i++) {
@@ -164,52 +162,37 @@
         }
         watermarkDiv.innerHTML = watermarkHTML;
 
-        // 2. Disable Right-Click (Context Menu)
+        // 2. Disable Right-Click
         document.addEventListener('contextmenu', event => event.preventDefault());
 
-        // 3. Disable Keyboard Shortcuts (Ctrl+C, Ctrl+P, Ctrl+S, PrintScreen)
+        // 3. Disable Shortcuts
         document.addEventListener('keydown', function(e) {
-            // Prevent Ctrl+C (Copy), Ctrl+P (Print), Ctrl+S (Save)
             if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'p' || e.key === 's')) {
                 e.preventDefault();
                 alert("Copying, printing, and saving are disabled for security.");
             }
-            
-            // Detect Print Screen key (KeyCode 44)
             if (e.key === 'PrintScreen' || e.keyCode === 44) {
-                // Note: Modern browsers restrict what we can do here, but we can try to blur the screen
                 blurScreen();
             }
         });
 
-        // 4. Focus Loss Blur (If they try to open Snipping Tool or switch tabs)
+        // 4. Focus Loss Blur
         window.addEventListener('blur', blurScreen);
 
         function blurScreen() {
             const overlay = document.getElementById('focus-loss-overlay');
             overlay.style.display = 'flex';
-            
-            // Clear clipboard for extra security
-            try {
-                navigator.clipboard.writeText('');
-            } catch (err) {}
+            try { navigator.clipboard.writeText(''); } catch (err) {}
         }
 
-        // Clicking anywhere removes the blur
-        document.body.addEventListener('click', function() {
-            const overlay = document.getElementById('focus-loss-overlay');
-            if (overlay.style.display === 'flex') {
-                overlay.style.display = 'none';
-                window.focus(); // Regain focus
-            }
-        });
-
-        // 5. Prevent Image Dragging (if you add images later)
-        window.addEventListener('dragstart', function(e) {
-            if (e.target.nodeName.toUpperCase() == "IMG") {
-                e.preventDefault();
-            }
-        });
+        // 5. FIX: Clicking the overlay itself hides it
+        const overlayEl = document.getElementById('focus-loss-overlay');
+        if (overlayEl) {
+            overlayEl.addEventListener('click', function() {
+                this.style.display = 'none';
+                window.focus();
+            });
+        }
     </script>
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
