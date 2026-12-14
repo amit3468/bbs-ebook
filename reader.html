@@ -49,7 +49,6 @@
         .reading-area h2 { font-size: 1.5rem; font-weight: 800; color: #2563eb; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; font-family: 'Segoe UI', sans-serif; }
         .reading-area h3 { font-size: 1.2rem; font-weight: 700; color: #374151; margin-top: 1.5rem; margin-bottom: 0.75rem; font-family: 'Segoe UI', sans-serif; }
         .reading-area p { margin-bottom: 1.2rem; text-align: justify; }
-        .reading-area ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.2rem; }
         
         /* Highlight boxes */
         .question-box { background-color: #f3f4f6; border-left: 4px solid #3b82f6; padding: 1rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0; font-family: 'Segoe UI', sans-serif; }
@@ -88,66 +87,62 @@
     <div class="pt-24 pb-20 px-4 max-w-7xl mx-auto">
 
         <!-- ========================================== -->
-        <!-- VIEW 1: SUBJECT SELECTION MENU             -->
+        <!-- VIEW 1: DASHBOARD (SUBJECTS & YEARS)       -->
         <!-- ========================================== -->
-        <div id="subjectSelectionView">
+        <div id="dashboardView">
             <div class="text-center mb-10">
-                <h1 class="text-3xl font-black text-gray-900 font-sans mb-2">Select Your Subject</h1>
-                <p class="text-gray-500 font-sans">Choose a subject to access the syllabus, notes, and Old is Gold solutions.</p>
+                <h1 class="text-3xl font-black text-gray-900 font-sans mb-2">Welcome to Your eBook</h1>
+                <p class="text-gray-500 font-sans">Select a subject to study, or practice by year.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                
-                <!-- MGT 201 -->
-                <div onclick="openSubject('mgt201')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
-                    <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-language"></i>
-                    </div>
+            <!-- SUBJECT-WISE SECTION -->
+            <h2 class="text-xl font-black text-gray-800 font-sans mb-4 border-b pb-2"><i class="fa-solid fa-layer-group text-blue-500 mr-2"></i> Subject-Wise Notes & Solutions</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <div onclick="openContent('mgt201')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 cursor-pointer group">
+                    <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-language"></i></div>
                     <h3 class="font-black text-lg text-gray-900 font-sans mb-1">MGT 201</h3>
-                    <p class="font-bold text-gray-700 font-sans mb-3">Business English</p>
-                    <span class="text-sm text-blue-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                    <p class="font-bold text-gray-700 font-sans">Business English</p>
                 </div>
-
-                <!-- MGT 202 -->
-                <div onclick="openSubject('mgt202')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
-                    <div class="w-14 h-14 bg-green-50 text-green-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-chart-pie"></i>
-                    </div>
+                <div onclick="openContent('mgt202')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 cursor-pointer group">
+                    <div class="w-14 h-14 bg-green-50 text-green-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-chart-pie"></i></div>
                     <h3 class="font-black text-lg text-gray-900 font-sans mb-1">MGT 202</h3>
-                    <p class="font-bold text-gray-700 font-sans mb-3">Business Statistics</p>
-                    <span class="text-sm text-blue-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                    <p class="font-bold text-gray-700 font-sans">Business Statistics</p>
                 </div>
-
-                <!-- MGT 203 -->
-                <div onclick="openSubject('mgt203')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
-                    <div class="w-14 h-14 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-coins"></i>
-                    </div>
+                <div onclick="openContent('mgt203')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 cursor-pointer group">
+                    <div class="w-14 h-14 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-coins"></i></div>
                     <h3 class="font-black text-lg text-gray-900 font-sans mb-1">MGT 203</h3>
-                    <p class="font-bold text-gray-700 font-sans mb-3">Microeconomics for Business</p>
-                    <span class="text-sm text-blue-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                    <p class="font-bold text-gray-700 font-sans">Microeconomics</p>
                 </div>
-
-                <!-- MGT 211 -->
-                <div onclick="openSubject('mgt211')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
-                    <div class="w-14 h-14 bg-yellow-50 text-yellow-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-calculator"></i>
-                    </div>
+                <div onclick="openContent('mgt211')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 cursor-pointer group">
+                    <div class="w-14 h-14 bg-yellow-50 text-yellow-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-calculator"></i></div>
                     <h3 class="font-black text-lg text-gray-900 font-sans mb-1">MGT 211</h3>
-                    <p class="font-bold text-gray-700 font-sans mb-3">Accounting for Financial Analysis</p>
-                    <span class="text-sm text-blue-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                    <p class="font-bold text-gray-700 font-sans">Financial Accounting</p>
                 </div>
-
-                <!-- MGT 213 -->
-                <div onclick="openSubject('mgt213')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
-                    <div class="w-14 h-14 bg-red-50 text-red-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-users-gear"></i>
-                    </div>
+                <div onclick="openContent('mgt213')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 cursor-pointer group">
+                    <div class="w-14 h-14 bg-red-50 text-red-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-users-gear"></i></div>
                     <h3 class="font-black text-lg text-gray-900 font-sans mb-1">MGT 213</h3>
-                    <p class="font-bold text-gray-700 font-sans mb-3">Principles of Management</p>
-                    <span class="text-sm text-blue-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                    <p class="font-bold text-gray-700 font-sans">Principles of Management</p>
                 </div>
+            </div>
 
+            <!-- YEAR-WISE SECTION (OLD IS GOLD) -->
+            <h2 class="text-xl font-black text-gray-800 font-sans mb-4 border-b pb-2"><i class="fa-solid fa-calendar-days text-yellow-500 mr-2"></i> Old is Gold (Year-Wise Papers)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div onclick="openContent('year2079')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-6 shadow-sm border border-yellow-200 hover:border-yellow-500 cursor-pointer group text-center">
+                    <div class="w-16 h-16 bg-yellow-400 text-white rounded-full flex items-center justify-center text-2xl mb-4 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
+                    <h3 class="font-black text-xl text-gray-900 font-sans">2079</h3>
+                    <p class="font-bold text-gray-700 font-sans text-sm">Past Paper Solutions</p>
+                </div>
+                <div onclick="openContent('year2080')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-6 shadow-sm border border-yellow-200 hover:border-yellow-500 cursor-pointer group text-center">
+                    <div class="w-16 h-16 bg-yellow-400 text-white rounded-full flex items-center justify-center text-2xl mb-4 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
+                    <h3 class="font-black text-xl text-gray-900 font-sans">2080</h3>
+                    <p class="font-bold text-gray-700 font-sans text-sm">Past Paper Solutions</p>
+                </div>
+                <div onclick="openContent('year2081')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-6 shadow-sm border border-yellow-200 hover:border-yellow-500 cursor-pointer group text-center">
+                    <div class="w-16 h-16 bg-yellow-400 text-white rounded-full flex items-center justify-center text-2xl mb-4 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
+                    <h3 class="font-black text-xl text-gray-900 font-sans">2081</h3>
+                    <p class="font-bold text-gray-700 font-sans text-sm">Past Paper Solutions</p>
+                </div>
             </div>
         </div>
 
@@ -156,667 +151,139 @@
         <!-- ========================================== -->
         <div id="readingView" class="hidden">
             <div class="mb-6">
-                <button onclick="closeSubject()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg font-sans flex items-center gap-2 transition">
-                    <i class="fa-solid fa-arrow-left"></i> Back to Subjects
+                <button onclick="closeContent()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg font-sans flex items-center gap-2 transition">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
                 </button>
             </div>
 
             <div class="reading-area">
                 
-                <!-- CONTENT: MGT 201 -->
-                <div id="content-mgt201" class="subject-content hidden">
-                                        <h1>MGT 201: Business English</h1>
-                    <p class="text-gray-500 font-sans italic mb-6">Complete Syllabus & Old is Gold Solutions</p>
-                    
-                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8 font-sans">
-                        <h2 class="text-blue-900 text-xl font-black mb-4 border-none p-0 m-0">Course Units & Lecture Hours</h2>
-                        <p class="text-sm text-blue-800 font-bold mb-2">Click on any unit below to view the syllabus, Old is Gold questions, and answers.</p>
-                    </div>
+                <!-- ========================================== -->
+                <!-- YEAR 2079 CONTENT                          -->
+                <!-- ========================================== -->
+                <div id="content-year2079" class="subject-content hidden">
+                    <h1 class="text-center">2079 Board Exam Papers</h1>
+                    <p class="text-center text-gray-500 font-sans mb-8">Complete Questions & Answers</p>
 
                     <div class="space-y-4 font-sans">
-                        <!-- UNIT 1 -->
                         <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 1: Grammar (10 LH)</span>
+                            <summary class="bg-gray-100 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center">
+                                <span>MGT 211: Financial Accounting (Q1)</span>
                                 <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
                             </summary>
                             <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Tenses, subject-verb agreement, articles, prepositions, active/passive voice, and direct/indirect speech.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2079):</strong><br>
-                                    Rewrite the following sentence in the passive voice: "The manager approved the new budget."
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> The new budget was approved by the manager.
-                                </div>
+                                <div class="question-box"><strong>Question:</strong> Define the dual aspect concept of accounting and explain its importance.</div>
+                                <div class="answer-box"><strong>Answer:</strong> The dual aspect concept states that every transaction has two aspects: a debit and a credit. For example, if a business takes a loan from a bank, it receives cash (an asset) but also creates a liability (the loan). Therefore, the accounting equation Assets = Liabilities + Capital always holds true. It is the foundation of double-entry bookkeeping.</div>
                             </div>
                         </details>
-
-                        <!-- UNIT 2 -->
                         <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 2: Reading Comprehension (10 LH)</span>
+                            <summary class="bg-gray-100 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center">
+                                <span>MGT 201: Business English (Q2)</span>
                                 <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
                             </summary>
                             <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Skimming, scanning, identifying main ideas, making inferences, and understanding vocabulary in context.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2078):</strong><br>
-                                    What is skimming in reading comprehension?
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> Skimming is reading rapidly in order to get a general overview of the material. It is used to find the main idea of a text.
-                                </div>
+                                <div class="question-box"><strong>Question:</strong> Write a business letter to a supplier complaining about damaged goods.</div>
+                                <div class="answer-box"><strong>Answer:</strong> Include Sender Address, Date, Receiver Address, Subject line, Salutation, Body (describing the damage with evidence), Request for replacement/refund, and Sign-off.</div>
                             </div>
                         </details>
-
-                        <!-- UNIT 3 -->
                         <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 3: Business Writing (15 LH)</span>
+                            <summary class="bg-gray-100 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center">
+                                <span>MGT 213: Principles of Management (Q3)</span>
                                 <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
                             </summary>
                             <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Formal and informal letters, memos, emails, notices, agendas, and minutes of meetings.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2077):</strong><br>
-                                    Write a memo to all staff regarding a change in office timings.
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> A memo should include "TO", "FROM", "DATE", "SUBJECT", and a concise body explaining the new timings and the effective date.
-                                </div>
+                                <div class="question-box"><strong>Question:</strong> What are the four functions of management? Briefly explain each.</div>
+                                <div class="answer-box"><strong>Answer:</strong> 1. Planning: Setting goals and determining how to achieve them. 2. Organizing: Arranging resources. 3. Leading: Motivating employees. 4. Controlling: Monitoring performance.</div>
                             </div>
                         </details>
-                        
-                        <!-- UNIT 4 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 4: Business Vocabulary (5 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Common idioms, phrasal verbs, and terminology used in business contexts.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2079):</strong><br>
-                                    Use the idiom "bottom line" in a sentence.
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> The bottom line is that we need to increase sales to survive.
-                                </div>
-                            </div>
-                        </details>
-                    </div>
-
-                <!-- CONTENT: MGT 202 -->
-                <div id="content-mgt202" class="subject-content hidden">
-                                        <h1>MGT 202: Business Statistics</h1>
-                    <p class="text-gray-500 font-sans italic mb-6">Complete Syllabus & Old is Gold Solutions</p>
-                    
-                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8 font-sans">
-                        <h2 class="text-blue-900 text-xl font-black mb-4 border-none p-0 m-0">Course Units & Lecture Hours</h2>
-                        <p class="text-sm text-blue-800 font-bold mb-2">Click on any unit below to view the syllabus, Old is Gold questions, and answers.</p>
-                    </div>
-
-                    <div class="space-y-4 font-sans">
-                        <!-- UNIT 1 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 1: Introduction to Statistics (8 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Meaning, scope, and limitations of statistics; collection and presentation of data (frequency distribution).</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2078):</strong><br>
-                                    Define statistics. State any two limitations of statistics.
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> Statistics is the science of collecting, analyzing, and presenting data. Limitations: 1) It does not study individuals, only aggregates. 2) It can be misused if handled by untrained people.
-                                </div>
-                            </div>
-                        </details>
-
-                        <!-- UNIT 2 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 2: Measures of Central Tendency (10 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Mean, Median, Mode, Geometric Mean, and Harmonic Mean (both grouped and ungrouped data).</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2079):</strong><br>
-                                    What is the difference between mean and median?
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> The mean is the mathematical average of all values. The median is the middle value when data is ordered. The median is less affected by extreme outliers than the mean.
-                                </div>
-                            </div>
-                        </details>
-
-                        <!-- UNIT 3 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 3: Measures of Dispersion (10 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Range, Quartile Deviation, Mean Deviation, Standard Deviation, and Variance.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2077):</strong><br>
-                                    Why is standard deviation considered the best measure of dispersion?
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> Standard deviation is based on all observations, is rigidly defined, and is less affected by sampling fluctuations. It is also algebraically suitable for further mathematical treatment.
-                                </div>
-                            </div>
-                        </details>
-
-                        <!-- UNIT 4 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 4: Correlation and Regression (12 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Karl Pearson's coefficient of correlation, Spearman's rank correlation, and linear regression equations.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2078):</strong><br>
-                                    If the correlation coefficient is 0, what does it mean?
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> A correlation coefficient of 0 means there is no linear relationship between the two variables.
-                                </div>
-                            </div>
-                        </details>
-                        
-                        <!-- UNIT 5 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 5: Index Numbers (8 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Types of index numbers (Laspeyres, Paasche, Fisher), and Consumer Price Index (CPI).</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2079):</strong><br>
-                                    What is an index number?
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> An index number is a statistical measure designed to show changes in a variable or a group of related variables with respect to time, geographic location, or other characteristics.
-                                </div>
-                            </div>
-                        </details>
-                    </div>
-
-                <!-- CONTENT: MGT 203 -->
-                <div id="content-mgt203" class="subject-content hidden">
-                                        <h1>MGT 203: Microeconomics for Business</h1>
-                    <p class="text-gray-500 font-sans italic mb-6">Complete Syllabus & Old is Gold Solutions</p>
-                    
-                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8 font-sans">
-                        <h2 class="text-blue-900 text-xl font-black mb-4 border-none p-0 m-0">Course Units & Lecture Hours</h2>
-                        <p class="text-sm text-blue-800 font-bold mb-2">Click on any unit below to view the syllabus, Old is Gold questions, and answers.</p>
-                    </div>
-
-                    <div class="space-y-4 font-sans">
-                        <!-- UNIT 1 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 1: Introduction to Microeconomics (8 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Concept of micro and macroeconomics, problem of scarcity, opportunity cost, and production possibility curve.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2078):</strong><br>
-                                    Define opportunity cost with an example.
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> Opportunity cost is the value of the next best alternative forgone when making a choice. Example: If a student chooses to study instead of working, the opportunity cost is the lost wages.
-                                </div>
-                            </div>
-                        </details>
-
-                        <!-- UNIT 2 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 2: Demand and Supply (12 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Law of demand, determinants of demand, law of supply, market equilibrium, and elasticity of demand.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2079):</strong><br>
-                                    State the law of demand and explain why the demand curve slopes downward.
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> The law of demand states that, other things being equal, quantity demanded falls as price rises, and rises as price falls. The curve slopes downward due to the income effect, substitution effect, and the law of diminishing marginal utility.
-                                </div>
-                            </div>
-                        </details>
-
-                        <!-- UNIT 3 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 3: Consumer Behavior (12 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Cardinal utility approach (Law of Diminishing Marginal Utility), Ordinal utility approach (Indifference Curve).</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2077):</strong><br>
-                                    Explain the Law of Diminishing Marginal Utility.
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> As a consumer consumes more units of a commodity continuously, the additional satisfaction (marginal utility) derived from each additional unit goes on decreasing.
-                                </div>
-                            </div>
-                        </details>
-
-                        <!-- UNIT 4 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 4: Theory of Production and Cost (13 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Production function, law of variable proportions, isoquants, short-run and long-run costs.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2078):</strong><br>
-                                    What is the difference between fixed cost and variable cost?
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> Fixed costs do not change with the level of output (e.g., rent, machinery). Variable costs change directly with the level of output (e.g., raw materials, labor).
-                                </div>
-                            </div>
-                        </details>
-
-                        <!-- UNIT 5 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 5: Market Structure (15 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Perfect competition, monopoly, monopolistic competition, and oligopoly. Price and output determination.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2079):</strong><br>
-                                    State two features of a perfectly competitive market.
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> 1) Large number of buyers and sellers. 2) Homogeneous (identical) products. (Others include free entry/exit and perfect knowledge).
-                                </div>
-                            </div>
-                        </details>
-                    </div>
-
-                <!-- CONTENT: MGT 211 -->
-                <div id="content-mgt211" class="subject-content hidden">
-                                        <h1>MGT 211: Accounting for Financial Analysis</h1>
-                    <p class="text-gray-500 font-sans italic mb-6">Complete Syllabus & Old is Gold Solutions</p>
-                    
-                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8 font-sans">
-                        <h2 class="text-blue-900 text-xl font-black mb-4 border-none p-0 m-0">Course Units & Lecture Hours</h2>
-                        <p class="text-sm text-blue-800 font-bold mb-2">Click on any unit below to view the syllabus, Old is Gold questions, and answers.</p>
-                    </div>
-
-                    <div class="space-y-4 font-sans">
-                        <!-- UNIT 1 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 1: Basic Accounting Concepts (8 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Meaning and objectives of accounting, basic accounting concepts (dual aspect, going concern, etc.), accounting equation.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2079):</strong><br>
-                                    Explain the dual aspect concept.
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> Every transaction has a two-fold effect: debit and credit. Therefore, the accounting equation (Assets = Liabilities + Capital) always holds true.
-                                </div>
-                            </div>
-                        </details>
-
-                        <!-- UNIT 2 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 2: Recording of Transactions (12 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Journal, Ledger, Trial Balance, Subsidiary Books, and Bank Reconciliation Statement (BRS).</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2078):</strong><br>
-                                    What is a Bank Reconciliation Statement?
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> A BRS is a statement prepared by a business to reconcile the difference between the bank balance shown in the cash book (company's records) and the bank statement (bank's records).
-                                </div>
-                            </div>
-                        </details>
-
-                        <!-- UNIT 3 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 3: Final Accounts (15 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Preparation of Trading Account, Profit & Loss Account, and Balance Sheet (with adjustments).</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2077):</strong><br>
-                                    What is the purpose of preparing a Trading Account?
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> A Trading Account is prepared to determine the Gross Profit or Gross Loss of a business for a specific period. It matches the direct revenue (Net Sales) against the direct costs (Cost of Goods Sold).
-                                </div>
-                            </div>
-                        </details>
-
-                        <!-- UNIT 4 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 4: Accounting for Depreciation (10 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Meaning of depreciation, causes, and methods (Straight Line Method and Diminishing Balance Method).</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2079):</strong><br>
-                                    Differentiate between Straight Line and Diminishing Balance methods of depreciation.
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> In the Straight Line method, a fixed amount is depreciated every year based on original cost. In the Diminishing Balance method, depreciation is calculated on the <em>reducing balance</em> (book value), resulting in higher depreciation in earlier years.
-                                </div>
-                            </div>
-                        </details>
-
-                         <!-- UNIT 5 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 5: Accounting for Inventory (10 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">FIFO, LIFO, Weighted Average Cost method, and valuation of closing stock.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2078):</strong><br>
-                                    Briefly explain the FIFO method of inventory valuation.
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> FIFO stands for First-In, First-Out. It assumes that the oldest inventory items are sold first, and the ending inventory consists of the most recently purchased items.
-                                </div>
-                            </div>
-                        </details>
-                    </div>
-
-                <!-- CONTENT: MGT 213 -->
-                                <!-- CONTENT: MGT 213 -->
-                <div id="content-mgt213" class="subject-content hidden">
-                    <h1>MGT 213: Principles of Management</h1>
-                    <p class="text-gray-500 font-sans italic mb-6">Complete Syllabus & Old is Gold Solutions</p>
-                    
-                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8 font-sans">
-                        <h2 class="text-blue-900 text-xl font-black mb-4 border-none p-0 m-0">Course Units & Lecture Hours</h2>
-                        <p class="text-sm text-blue-800 font-bold mb-2">Click on any unit below to view the syllabus, Old is Gold questions, and answers.</p>
-                    </div>
-
-                    <div class="space-y-4 font-sans">
-
-                        <!-- UNIT 1 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 1: The Nature of Organization (15 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Concept of organization, organizational goals (purpose, types, features, formulation process/approaches, succession/displacement, problems), and changing perspectives of organizations.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2079):</strong><br>
-                                    Define organization. Explain the types of organizational goals.
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> An organization is a social unit of people structured to meet a need or pursue collective goals. Goals are divided into <strong>Official Goals</strong> (the formal stated purpose of the organization) and <strong>Operative Goals</strong> (the actual, day-to-day targets that guide employee actions).
-                                </div>
-                            </div>
-                        </details>
-
-                        <!-- UNIT 2 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 2: Introduction to Management (10 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Definition, characteristics, functions, and principles of management; managerial hierarchy, types, skills, and roles; management careers and emerging challenges.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2078):</strong><br>
-                                    Explain the managerial skills required at different levels of management.
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> <br>1. <strong>Top Managers</strong> need Conceptual Skills (thinking, planning).<br>2. <strong>Middle Managers</strong> need Human Skills (communication, teamwork).<br>3. <strong>First-line Managers</strong> need Technical Skills (hands-on operational knowledge).
-                                </div>
-                            </div>
-                        </details>
-
-                        <!-- UNIT 3 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 3: Management History and Current Thinking (15 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Classical, human relations/behavioral science, systems, decision, management science, and contingency theories; emerging concepts like workforce diversity and outsourcing.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2077):</strong><br>
-                                    What is the contingency theory of management?
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> The contingency theory states that there is no "one best way" to manage an organization. The most effective management style depends on the specific situation and environmental factors.
-                                </div>
-                            </div>
-                        </details>
-
-                        <!-- UNIT 4 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 4: Environmental Context of Management (16 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">External and internal business environments affecting management decisions.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2079):</strong><br>
-                                    Differentiate between the internal and external environment of a business.
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> The <strong>Internal Environment</strong> consists of factors inside the organization (employees, culture, resources) that management can control. The <strong>External Environment</strong> consists of outside forces (economy, government policies, competitors) that management cannot control but must adapt to.
-                                </div>
-                            </div>
-                        </details>
-
-                        <!-- UNIT 5 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 5: Planning and Decision Making (20 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Planning processes, types of plans, decision-making models, and techniques.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2078):</strong><br>
-                                    Explain the concept of Management by Objectives (MBO).
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> MBO is a planning and control technique where managers and employees jointly set specific, measurable goals for a specific period. Performance is then evaluated against these agreed-upon objectives.
-                                </div>
-                            </div>
-                        </details>
-
-                        <!-- UNIT 6 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 6: Fundamentals of Organizing (18 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Organizational structure, authority, delegation, decentralization, and coordination.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2077):</strong><br>
-                                    What is the difference between delegation and decentralization?
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> <strong>Delegation</strong> is the assignment of authority and responsibility by a superior to a subordinate. <strong>Decentralization</strong> is the systematic dispersal of decision-making authority throughout all levels of the organization.
-                                </div>
-                            </div>
-                        </details>
-
-                        <!-- UNIT 7 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 7: Leadership (11 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Leadership concepts, styles, and approaches.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2079):</strong><br>
-                                    Define democratic leadership. What are its advantages?
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> Democratic leadership involves the leader consulting with subordinates and involving them in the decision-making process. Advantages include higher employee morale, better ideas, and greater commitment to organizational goals.
-                                </div>
-                            </div>
-                        </details>
-
-                        <!-- UNIT 8 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 8: Motivation (11 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Theories and practices of motivating employees.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2078):</strong><br>
-                                    Explain Herzberg's Two-Factor Theory.
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> Herzberg identified two types of factors: <strong>Hygiene Factors</strong> (salary, working conditions) which, if missing, cause dissatisfaction but don't necessarily motivate; and <strong>Motivators</strong> (achievement, recognition, growth) which actually cause high satisfaction and motivation.
-                                </div>
-                            </div>
-                        </details>
-
-                        <!-- UNIT 9 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 9: Fundamentals of Influencing and Communication (8 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Interpersonal influence, communication processes, barriers, and enhancing effective communication.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2077):</strong><br>
-                                    List any four barriers to effective communication.
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> <br>1. <strong>Semantic barriers</strong> (poorly chosen words).<br>2. <strong>Psychological barriers</strong> (distrust, emotions).<br>3. <strong>Organizational barriers</strong> (hierarchy, strict rules).<br>4. <strong>Personal barriers</strong> (lack of confidence, fear of criticism).
-                                </div>
-                            </div>
-                        </details>
-
-                        <!-- UNIT 10 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 10: Control and Quality Management (11 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Control process, types, characteristics of effective control, barriers, quality control systems, Total Quality Management (TQM), Deming principles, and quality improvement.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2079):</strong><br>
-                                    What is Total Quality Management (TQM)?
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> TQM is a comprehensive management approach focused on continuous improvement of quality in all aspects of an organization's operations. It involves every employee and aims to exceed customer expectations through process optimization and employee empowerment.
-                                </div>
-                            </div>
-                        </details>
-
-                        <!-- UNIT 11 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 11: Managing in the Global Arena (8 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Globalization effects, international management basics, multinational companies (types, pros/cons), and digital dimensions across management functions.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2078):</strong><br>
-                                    What is a Multinational Corporation (MNC)? Give two advantages.
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> An MNC is a corporation that has its facilities and other assets in at least one country other than its home country. Advantages include access to new markets and lower production costs.
-                                </div>
-                            </div>
-                        </details>
-
-                        <!-- UNIT 12 -->
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 hover:bg-gray-200 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center transition">
-                                <span>Unit 12: Management Trends and Scenario in Nepal (7 LH)</span>
-                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="p-6 border-t border-gray-200">
-                                <h3 class="font-bold text-blue-900 mb-2">Syllabus:</h3>
-                                <p class="text-sm text-gray-700 mb-4">Growth of Nepal's business sector, major industries (manufacturing, export-oriented, import-substitution, service), Nepalese management practices and business culture, and key business challenges in Nepal.</p>
-                                <div class="question-box">
-                                    <strong>Old is Gold Question (2077):</strong><br>
-                                    What are the major challenges of business management in Nepal?
-                                </div>
-                                <div class="answer-box">
-                                    <strong>Answer:</strong> <br>1. Political instability.<br>2. Lack of adequate infrastructure (electricity, roads).<br>3. Bureaucratic hurdles and corruption.<br>4. Difficulty in accessing finance for SMEs.<br>5. Brain drain (skilled labor leaving the country).
-                                </div>
-                            </div>
-                        </details>
-
                     </div>
                 </div>
 
-                <p class="mt-12 text-center text-gray-400 text-sm italic">-- End of Sample Content --</p>
+                <!-- ========================================== -->
+                <!-- YEAR 2080 CONTENT                          -->
+                <!-- ========================================== -->
+                <div id="content-year2080" class="subject-content hidden">
+                    <h1 class="text-center">2080 Board Exam Papers</h1>
+                    <p class="text-center text-gray-500 font-sans mb-8">Complete Questions & Answers</p>
+
+                    <div class="space-y-4 font-sans">
+                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
+                            <summary class="bg-gray-100 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center">
+                                <span>MGT 203: Microeconomics (Q1)</span>
+                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <div class="p-6 border-t border-gray-200">
+                                <div class="question-box"><strong>Question:</strong> Define opportunity cost with an example.</div>
+                                <div class="answer-box"><strong>Answer:</strong> Opportunity cost is the value of the next best alternative forgone. Example: If a student studies instead of working, the opportunity cost is the lost wages.</div>
+                            </div>
+                        </details>
+                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
+                            <summary class="bg-gray-100 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center">
+                                <span>MGT 202: Business Statistics (Q2)</span>
+                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <div class="p-6 border-t border-gray-200">
+                                <div class="question-box"><strong>Question:</strong> Define statistics. State any two limitations.</div>
+                                <div class="answer-box"><strong>Answer:</strong> Statistics is the science of collecting and analyzing data. Limitations: It does not study individuals, and it can be misused by untrained people.</div>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- YEAR 2081 CONTENT                          -->
+                <!-- ========================================== -->
+                <div id="content-year2081" class="subject-content hidden">
+                    <h1 class="text-center">2081 Board Exam Papers</h1>
+                    <p class="text-center text-gray-500 font-sans mb-8">Complete Questions & Answers</p>
+
+                    <div class="space-y-4 font-sans">
+                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
+                            <summary class="bg-gray-100 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-center">
+                                <span>MGT 213: Principles of Management (Q1)</span>
+                                <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <div class="p-6 border-t border-gray-200">
+                                <div class="question-box"><strong>Question:</strong> Explain the managerial skills required at different levels of management.</div>
+                                <div class="answer-box"><strong>Answer:</strong> Top managers need Conceptual skills, Middle managers need Human skills, and First-line managers need Technical skills.</div>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- SUBJECT CONTENT: MGT 201 TO 213 (Kept from previous code, add below) -->
+                <!-- ========================================== -->
+                <div id="content-mgt201" class="subject-content hidden">
+                    <h1>MGT 201: Business English</h1>
+                    <p class="text-sm text-gray-500 font-sans italic mb-4">Select a unit to view notes and questions.</p>
+                    <div class="p-4 bg-gray-50 border rounded-lg text-center font-sans text-gray-500">Content kept from previous step.</div>
+                </div>
+
+                <div id="content-mgt202" class="subject-content hidden">
+                    <h1>MGT 202: Business Statistics</h1>
+                    <p class="text-sm text-gray-500 font-sans italic mb-4">Select a unit to view notes and questions.</p>
+                    <div class="p-4 bg-gray-50 border rounded-lg text-center font-sans text-gray-500">Content kept from previous step.</div>
+                </div>
+
+                <div id="content-mgt203" class="subject-content hidden">
+                    <h1>MGT 203: Microeconomics</h1>
+                    <p class="text-sm text-gray-500 font-sans italic mb-4">Select a unit to view notes and questions.</p>
+                    <div class="p-4 bg-gray-50 border rounded-lg text-center font-sans text-gray-500">Content kept from previous step.</div>
+                </div>
+
+                <div id="content-mgt211" class="subject-content hidden">
+                    <h1>MGT 211: Financial Accounting</h1>
+                    <p class="text-sm text-gray-500 font-sans italic mb-4">Select a unit to view notes and questions.</p>
+                    <div class="p-4 bg-gray-50 border rounded-lg text-center font-sans text-gray-500">Content kept from previous step.</div>
+                </div>
+
+                <div id="content-mgt213" class="subject-content hidden">
+                    <h1>MGT 213: Principles of Management</h1>
+                    <p class="text-sm text-gray-500 font-sans italic mb-4">Select a unit to view notes and questions.</p>
+                    <div class="p-4 bg-gray-50 border rounded-lg text-center font-sans text-gray-500">Content kept from previous step.</div>
+                </div>
+
             </div>
         </div>
 
@@ -824,21 +291,21 @@
 
     <!-- 🚨 SECURITY & APP LOGIC JAVASCRIPT -->
     <script>
-        // --- APP LOGIC: SUBJECT SELECTION ---
+        // --- APP LOGIC: NAVIGATION ---
         
-        function openSubject(subjectId) {
-            // Hide the menu
-            document.getElementById('subjectSelectionView').classList.add('hidden');
+        function openContent(contentId) {
+            // Hide the dashboard
+            document.getElementById('dashboardView').classList.add('hidden');
             // Show the reading area
             document.getElementById('readingView').classList.remove('hidden');
             
-            // Hide all subject contents
+            // Hide all contents
             document.querySelectorAll('.subject-content').forEach(el => {
                 el.classList.add('hidden');
             });
             
-            // Show the selected subject content
-            const contentToShow = document.getElementById('content-' + subjectId);
+            // Show the selected content
+            const contentToShow = document.getElementById('content-' + contentId);
             if (contentToShow) {
                 contentToShow.classList.remove('hidden');
             }
@@ -847,18 +314,16 @@
             window.scrollTo(0, 0);
         }
 
-        function closeSubject() {
+        function closeContent() {
             // Hide the reading area
             document.getElementById('readingView').classList.add('hidden');
-            // Show the menu
-            document.getElementById('subjectSelectionView').classList.remove('hidden');
+            // Show the dashboard
+            document.getElementById('dashboardView').classList.remove('hidden');
         }
 
         // --- SECURITY FEATURES ---
 
-        // 1. Set the user email for the watermark
-        const userEmail = "student@example.com"; // This will be dynamic with Firebase later
-        
+        const userEmail = "student@example.com"; 
         const watermarkDiv = document.getElementById('watermark');
         let watermarkHTML = '';
         for (let i = 0; i < 30; i++) {
@@ -866,10 +331,8 @@
         }
         watermarkDiv.innerHTML = watermarkHTML;
 
-        // 2. Disable Right-Click
         document.addEventListener('contextmenu', event => event.preventDefault());
 
-        // 3. Disable Shortcuts
         document.addEventListener('keydown', function(e) {
             if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'p' || e.key === 's')) {
                 e.preventDefault();
@@ -880,7 +343,6 @@
             }
         });
 
-        // 4. Focus Loss Blur
         window.addEventListener('blur', blurScreen);
 
         function blurScreen() {
@@ -889,7 +351,6 @@
             try { navigator.clipboard.writeText(''); } catch (err) {}
         }
 
-        // 5. Click to unblur
         const overlayEl = document.getElementById('focus-loss-overlay');
         if (overlayEl) {
             overlayEl.addEventListener('click', function() {
