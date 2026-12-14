@@ -3,9 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>eBook Admin Panel - Add Questions</title>
+    <title>eBook Admin Panel - Rich Text</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Quill.js CSS -->
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <style>
+        .ql-editor { min-height: 150px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; }
+    </style>
 </head>
 <body class="bg-gray-100 p-6 font-sans">
 
@@ -13,7 +18,7 @@
         <div class="flex justify-between items-center mb-8 bg-white p-6 rounded-xl shadow-sm border border-gray-200">
             <div>
                 <h1 class="text-2xl font-black text-gray-800">📚 Content Manager</h1>
-                <p class="text-gray-500 text-sm mt-1">Add and manage Questions</p>
+                <p class="text-gray-500 text-sm mt-1">Add Questions with Images & Tables</p>
             </div>
             <a href="reader.html" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition">
                 <i class="fa-solid fa-eye mr-2"></i> View eBook
@@ -24,7 +29,6 @@
             <h2 class="text-xl font-bold text-gray-800 mb-6 border-b pb-2">Add New Question</h2>
             <form id="addQuestionForm">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-                    
                     <!-- Class Select -->
                     <div>
                         <label class="block text-gray-700 font-bold mb-2">Class</label>
@@ -57,14 +61,16 @@
                     </div>
                 </div>
 
+                <!-- Question Editor -->
                 <div class="mb-6">
                     <label class="block text-gray-700 font-bold mb-2">Question</label>
-                    <textarea id="questionText" required rows="2" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500" placeholder="e.g., What is the dual aspect concept?"></textarea>
+                    <div id="questionEditor" class="bg-white"></div>
                 </div>
 
+                <!-- Answer Editor -->
                 <div class="mb-6">
                     <label class="block text-gray-700 font-bold mb-2">Answer</label>
-                    <textarea id="answerText" required rows="4" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500" placeholder="e.g., Every transaction has two aspects..."></textarea>
+                    <div id="answerEditor" class="bg-white"></div>
                 </div>
 
                 <button type="submit" id="saveBtn" class="w-full bg-green-600 hover:bg-green-700 text-white font-black py-4 rounded-lg transition shadow-md">
@@ -75,10 +81,13 @@
         </div>
     </div>
 
+    <!-- Quill.js Library -->
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+    
     <!-- Firebase Logic -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-        import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDydTDF5_DOC3BDH6YAbkcNu_NT0qmRcTc",
@@ -92,41 +101,64 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        const form = document.getElementById('addQuestionForm');
-        const saveBtn = document.getElementById('saveBtn');
-        const statusMsg = document.getElementById('statusMsg');
+        // --- INITIALIZE RICH TEXT EDITORS ---
+        const toolbarOptions = [
+            ['bold', 'italic', 'underline', 'strike'],
+            [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+            [{ 'align': [] }],
+            ['link', 'image'],
+            ['clean']
+        ];
 
-        // Smart Subjects Logic
+        const quillQuestion = new Quill('#questionEditor', {
+            theme: 'snow',
+            modules: { toolbar: toolbarOptions }
+        });
+
+        const quillAnswer = new Quill('#answerEditor', {
+            theme: 'snow',
+            modules: { toolbar: toolbarOptions }
+        });
+
+        // --- CUSTOM IMAGE HANDLER (Asks for URL instead of Base64 to save database space) ---
+        function imageHandler() {
+            const tooltip = this.quill.theme.tooltip;
+            const originalSave = tooltip.save;
+            const originalHide = tooltip.hide;
+            
+            tooltip.save = function () {
+                const range = this.quill.getSelection(true);
+                const url = this.textbox.value;
+                if (url) {
+                    this.quill.insertEmbed(range.index, 'image', url, 'user');
+                }
+            };
+            tooltip.hide = originalHide;
+            tooltip.edit('image'); // Opens the URL input box
+        }
+
+        // Attach custom image handler to both editors
+        quillQuestion.getModule('toolbar').addHandler('image', imageHandler);
+        quillAnswer.getModule('toolbar').addHandler('image', imageHandler);
+
+
+        // --- SMART SUBJECTS DATA ---
         const classSubjects = {
             'class10': [
-                { id: 'c10-math', name: 'Mathematics' },
-                { id: 'c10-science', name: 'Science' },
-                { id: 'c10-english', name: 'English' },
-                { id: 'c10-nepali', name: 'Nepali' },
-                { id: 'c10-social', name: 'Social Studies' }
+                { id: 'c10-math', name: 'Mathematics' }, { id: 'c10-science', name: 'Science' }, { id: 'c10-english', name: 'English' }, { id: 'c10-nepali', name: 'Nepali' }, { id: 'c10-social', name: 'Social Studies' }
             ],
             'class11_12': [
-                { id: 'c11-phy', name: 'Physics' },
-                { id: 'c11-chem', name: 'Chemistry' },
-                { id: 'c11-bio', name: 'Biology' },
-                { id: 'c11-acc', name: 'Accountancy' },
-                { id: 'c11-eco', name: 'Economics' }
+                { id: 'c11-phy', name: 'Physics' }, { id: 'c11-chem', name: 'Chemistry' }, { id: 'c11-bio', name: 'Biology' }, { id: 'c11-acc', name: 'Accountancy' }, { id: 'c11-eco', name: 'Economics' }
             ],
             'bbs1': [
-                { id: 'mgt201', name: 'Business English' },
-                { id: 'mgt202', name: 'Business Statistics' },
-                { id: 'mgt203', name: 'Microeconomics' },
-                { id: 'mgt211', name: 'Financial Accounting' },
-                { id: 'mgt213', name: 'Principles of Management' }
+                { id: 'mgt201', name: 'Business English' }, { id: 'mgt202', name: 'Business Statistics' }, { id: 'mgt203', name: 'Microeconomics' }, { id: 'mgt211', name: 'Financial Accounting' }, { id: 'mgt213', name: 'Principles of Management' }
             ]
         };
 
         window.updateSubjectsDropdown = function() {
             const classVal = document.getElementById('classLevel').value;
             const subSelect = document.getElementById('subject');
-            
             subSelect.innerHTML = '<option value="" disabled selected>-- Select Subject --</option>';
-            
             if (classVal && classSubjects[classVal]) {
                 classSubjects[classVal].forEach(sub => {
                     subSelect.innerHTML += `<option value="${sub.id}">${sub.name}</option>`;
@@ -134,8 +166,24 @@
             }
         };
 
+        const form = document.getElementById('addQuestionForm');
+        const saveBtn = document.getElementById('saveBtn');
+        const statusMsg = document.getElementById('statusMsg');
+
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
+            
+            // Get HTML content from Quill
+            const questionHTML = quillQuestion.root.innerHTML;
+            const answerHTML = quillAnswer.root.innerHTML;
+
+            // Basic validation to check if empty (Quill puts <p><br></p> when empty)
+            if (quillQuestion.getText().trim() === '' || quillAnswer.getText().trim() === '') {
+                statusMsg.textContent = "❌ Question and Answer cannot be empty.";
+                statusMsg.className = "mt-4 text-center font-bold text-red-600 block";
+                return;
+            }
+
             saveBtn.disabled = true;
             saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Saving...';
             statusMsg.classList.add('hidden');
@@ -143,23 +191,24 @@
             const classLevel = document.getElementById('classLevel').value;
             const subject = document.getElementById('subject').value;
             const year = document.getElementById('year').value;
-            const question = document.getElementById('questionText').value.trim();
-            const answer = document.getElementById('answerText').value.trim();
 
             try {
                 await addDoc(collection(db, "ebook_questions"), {
                     classLevel: classLevel,
                     subject: subject,
                     year: year,
-                    question: question,
-                    answer: answer,
+                    question: questionHTML,
+                    answer: answerHTML,
                     createdAt: serverTimestamp()
                 });
 
                 statusMsg.textContent = "✅ Question added successfully!";
                 statusMsg.className = "mt-4 text-center font-bold text-green-600 block";
-                document.getElementById('questionText').value = '';
-                document.getElementById('answerText').value = '';
+                
+                // Clear editors
+                quillQuestion.setContents([]);
+                quillAnswer.setContents([]);
+                
             } catch (error) {
                 statusMsg.textContent = "❌ Error: " + error.message;
                 statusMsg.className = "mt-4 text-center font-bold text-red-600 block";
