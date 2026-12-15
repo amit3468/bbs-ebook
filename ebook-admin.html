@@ -139,7 +139,7 @@
         </div>
     </div>
 
-    <!-- 1. Dropdown + Table Preset + Sample Loader Logic -->
+    <!-- 1. Dropdown + Table Preset + Sample Loader Logic (v3 API) -->
     <script>
         window.editors = { question: null, answer: null };
 
@@ -217,21 +217,14 @@
             const tableHTML = buildTableHTML(rows, cols);
 
             try {
-                // SunEditor 3.x correct method is on editor.core
-                if (editor.core && typeof editor.core.insertHTML === 'function') {
-                    editor.core.focus();
-                    editor.core.insertHTML(tableHTML);
-                } else if (typeof editor.appendContents === 'function') {
-                    editor.appendContents(tableHTML, true, true);
-                } else {
-                    const existing = editor.getContents(true) || '';
-                    editor.setContents(existing + tableHTML, true);
-                }
+                // SunEditor v3: use editor.$.html.insert()
+                editor.$.html.insert(tableHTML);
             } catch (err) {
                 console.error('Table insert error:', err);
+                // Fallback: append to existing content using v3 API
                 try {
-                    const existing = editor.getContents(true) || '';
-                    editor.setContents(existing + tableHTML, true);
+                    const existing = editor.$.html.get() || '';
+                    editor.$.html.set(existing + tableHTML);
                 } catch (e2) {
                     alert('Could not insert table: ' + e2.message);
                 }
@@ -245,7 +238,6 @@
                 return;
             }
 
-            // Auto-select BBS 1st Year -> Financial Accounting -> 2083
             classSelect.value = 'bbs1';
             populateSubjects();
             subjectSelect.value = 'mgt211';
@@ -311,8 +303,9 @@
                 <strong>2. Net Profit After Tax</strong> = Rs. 75,000</p>
             `;
 
-            window.editors.question.setContents(qHTML, true);
-            window.editors.answer.setContents(aHTML, true);
+            // SunEditor v3: use editor.$.html.set()
+            window.editors.question.$.html.set(qHTML);
+            window.editors.answer.$.html.set(aHTML);
         });
     </script>
 
@@ -419,7 +412,8 @@
 
         function hasContent(editor) {
             if (!editor) return false;
-            const html = editor.getContents(true) || '';
+            // SunEditor v3: use editor.$.html.get()
+            const html = editor.$.html.get() || '';
             return html.replace(/<[^>]*>/g, '').trim().length > 0 || /<img|<table/i.test(html);
         }
 
@@ -461,15 +455,17 @@
                     classLevel: classVal,
                     subject: subjectVal,
                     year: yearVal,
-                    question: window.editors.question.getContents(true),
-                    answer: window.editors.answer.getContents(true),
+                    // SunEditor v3: use editor.$.html.get()
+                    question: window.editors.question.$.html.get(),
+                    answer: window.editors.answer.$.html.get(),
                     createdAt: serverTimestamp()
                 });
 
                 showStatus('✅ Question added successfully!', 'text-green-600');
 
-                window.editors.question.setContents('', true);
-                window.editors.answer.setContents('', true);
+                // SunEditor v3: use editor.$.html.set()
+                window.editors.question.$.html.set('');
+                window.editors.answer.$.html.set('');
             } catch (error) {
                 console.error(error);
                 showStatus('❌ Error: ' + error.message, 'text-red-600');
