@@ -44,11 +44,21 @@
             border-radius: 12px; min-height: 80vh;
         }
         
-        .answer-box { background-color: #ecfdf5; border-left: 4px solid #10b981; padding: 1rem; margin: 1rem 0; border-radius: 0 8px 8px 0; font-family: 'Segoe UI', sans-serif; color: #065f46; }
-                /* 🚨 RICH TEXT STYLING (TABLES & IMAGES) */
+                .answer-box {
+            background-color: #ecfdf5;
+            border-left: 4px solid #10b981;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+            font-family: 'Segoe UI', sans-serif;
+            color: #065f46;
+        }
+
+        /* 🚨 RICH TEXT STYLING (TABLES & IMAGES) */
         .answer-box, summary {
             word-wrap: break-word;
         }
+
         .answer-box img, summary img {
             max-width: 100%;
             height: auto;
@@ -56,24 +66,54 @@
             margin: 10px 0;
             display: block;
         }
-        .answer-box table, summary table {
+
+        /* Wrapper around inserted tables */
+        .ql-table-wrapper {
+            margin: 12px 0;
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Exam-paper style table (matches your Accounting paper screenshot) */
+        .answer-box table,
+        summary table,
+        table.exam-table {
             width: 100%;
             border-collapse: collapse;
-            margin: 15px 0;
-            font-size: 0.9rem;
-            display: block;
-            overflow-x: auto; /* Makes tables scrollable on mobile */
+            margin: 12px 0;
+            background: #ffffff;
+            font-size: 0.95rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        .answer-box th, .answer-box td,
-        summary th, summary td {
-            border: 1px solid #cbd5e1;
+
+        .answer-box th,
+        .answer-box td,
+        summary th,
+        summary td,
+        table.exam-table th,
+        table.exam-table td {
+            border: 1px solid #1e293b;
             padding: 8px 12px;
             text-align: left;
-            min-width: 80px;
+            vertical-align: top;
+            min-width: 90px;
+            color: #111827;
         }
-        .answer-box th {
+
+        .answer-box th,
+        summary th,
+        table.exam-table th {
             background-color: #f1f5f9;
-            font-weight: bold;
+            font-weight: 700;
+        }
+
+        /* Keep images/tables inside question summary from overflowing */
+        summary table {
+            display: table;
         }
     </style>
 </head>
@@ -420,6 +460,13 @@
                 window.focus();
             });
         }
+                // Prevent clicking/tapping inside question tables or images from collapsing the accordion
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('summary table') || e.target.closest('summary img')) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+        });
     </script>
 </body>
 </html>
