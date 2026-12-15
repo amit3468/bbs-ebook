@@ -233,18 +233,15 @@
         window.tableBuilderTarget = 'question';
         window.IMGBB_API_KEY = "7fd594c1045e0bf68e3cc293c7edcb88";
 
-        let gridData = []; // 2D array of strings
+        let gridData = [];
 
-        // Safe helper to focus & insert HTML in SunEditor v3
         window.insertHtmlIntoEditor = function(editor, html) {
             if (!editor) return false;
             try {
                 if (editor.$.focusManager && typeof editor.$.focusManager.focus === 'function') {
                     editor.$.focusManager.focus();
                 }
-            } catch (e) {
-                // ignore focus issues
-            }
+            } catch (e) {}
             try {
                 if (editor.$ && editor.$.html && typeof editor.$.html.insert === 'function') {
                     editor.$.html.insert(html);
@@ -451,7 +448,7 @@
             closeTableBuilder();
         };
 
-        // --- DIRECT IMAGE UPLOAD VIA IMGBB ---
+        // --- DIRECT IMAGE UPLOAD VIA IMGBB (auto-adds paragraph below image) ---
         const directImageInput = document.getElementById('directImageInput');
 
         window.triggerImageUpload = function(which) {
@@ -482,8 +479,29 @@
                 if (!data.success) throw new Error(data.error?.message || 'ImgBB upload failed');
 
                 const imageUrl = data.data.url;
-                const imgHTML = `<p><img src="${imageUrl}" alt="Uploaded Image" style="max-width:100%;height:auto;border-radius:8px;margin:10px 0;"></p>`;
+
+                // Insert image + editable paragraph below it
+                const imgHTML = `<img src="${imageUrl}" alt="Uploaded Image" style="max-width:100%;height:auto;border-radius:8px;margin:10px 0;display:block;"><p><br></p>`;
                 insertHtmlIntoEditor(editor, imgHTML);
+
+                // Auto-focus cursor inside the new paragraph below the image
+                setTimeout(() => {
+                    try {
+                        editor.$.focusManager.focus();
+                        const wysiwyg = editor.$.core.context.element.wysiwyg;
+                        const lastEl = wysiwyg.lastElementChild;
+                        if (lastEl && lastEl.tagName === 'P') {
+                            const range = document.createRange();
+                            range.setStart(lastEl, 0);
+                            range.collapse(true);
+                            const sel = window.getSelection();
+                            sel.removeAllRanges();
+                            sel.addRange(range);
+                        }
+                    } catch (focusErr) {
+                        console.warn('Auto-focus below image failed:', focusErr);
+                    }
+                }, 100);
 
             } catch (err) {
                 console.error('Image upload error:', err);
