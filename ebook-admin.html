@@ -6,8 +6,10 @@
     <title>eBook Admin Panel - Rich Text & Tables</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <!-- SunEditor CSS (pinned version) -->
+
+    <!-- SunEditor CSS (pinned 3.4.3) -->
     <link href="https://cdn.jsdelivr.net/npm/suneditor@3.4.3/dist/suneditor.min.css" rel="stylesheet">
+
     <style>
         .se-wrapper-inner {
             min-height: 220px !important;
@@ -70,7 +72,7 @@
                         </select>
                     </div>
 
-                    <!-- Year Select (2083 added) -->
+                    <!-- Year Select (2083 included) -->
                     <div>
                         <label class="block text-gray-700 font-bold mb-2">Year</label>
                         <select id="year" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
@@ -104,7 +106,7 @@
         </div>
     </div>
 
-    <!-- SunEditor JS (pinned version) -->
+    <!-- SunEditor JS (pinned 3.4.3) -->
     <script src="https://cdn.jsdelivr.net/npm/suneditor@3.4.3/dist/suneditor.min.js"></script>
 
     <!-- Firebase Logic -->
@@ -158,13 +160,20 @@
             }
         }
 
-        // --- CREATE EDITORS AFTER DOM IS READY ---
+        // --- SUNEDITOR INITIALIZATION ---
         function initEditors() {
+            // CRITICAL: SunEditor 3.x requires "plugins" when using toolbar buttons
+            if (typeof SUNEDITOR === 'undefined') {
+                console.error('SunEditor script did not load. Check the CDN link.');
+                alert('Editor library failed to load. Please refresh the page.');
+                return;
+            }
+
             const editorConfig = {
                 width: '100%',
                 minHeight: '220px',
                 placeholder: 'Type or paste here...',
-                plugins: SUNEDITOR.plugins, // Critical: enable all built-in plugins
+                plugins: SUNEDITOR.plugins, // REQUIRED for image / table / link buttons
                 buttonList: [
                     ['undo', 'redo'],
                     ['bold', 'underline', 'italic', 'strike'],
@@ -185,12 +194,8 @@
                 }
             };
 
-            const questionEditor = SUNEDITOR.create('questionEditor', editorConfig);
-            const answerEditor = SUNEDITOR.create('answerEditor', editorConfig);
-
-            // Expose editors for form submission
-            window.questionEditor = questionEditor;
-            window.answerEditor = answerEditor;
+            window.questionEditor = SUNEDITOR.create('questionEditor', editorConfig);
+            window.answerEditor = SUNEDITOR.create('answerEditor', editorConfig);
         }
 
         // --- SMART SUBJECTS DATA ---
@@ -241,6 +246,7 @@
 
         // --- CONTENT CHECK ---
         function hasContent(editor) {
+            if (!editor) return false;
             const html = editor.getContents();
             const text = html.replace(/<[^>]*>/g, '').trim();
             return text.length > 0 || /<img|<table/i.test(html);
@@ -255,7 +261,7 @@
             e.preventDefault();
 
             if (!window.questionEditor || !window.answerEditor) {
-                statusMsg.textContent = "❌ Editors are not ready. Please wait a moment and try again.";
+                statusMsg.textContent = "❌ Editor is not ready yet. Please refresh the page.";
                 statusMsg.className = "mt-4 text-center font-bold text-red-600 block";
                 return;
             }
@@ -298,7 +304,7 @@
             }
         });
 
-        // --- INITIALIZE AFTER DOM IS LOADED ---
+        // --- START EDITORS AFTER DOM IS READY ---
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', initEditors);
         } else {
