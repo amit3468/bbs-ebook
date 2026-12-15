@@ -16,24 +16,37 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             font-size: 16px;
         }
+
+        /* FORCE proper table layout inside BOTH editors */
         .se-wrapper-inner table {
-            border-collapse: collapse !important;
+            display: table !important;
             width: 100% !important;
+            border-collapse: collapse !important;
+            table-layout: auto !important;
             margin: 10px 0 !important;
             background: #fff !important;
         }
+        .se-wrapper-inner tbody {
+            display: table-row-group !important;
+        }
+        .se-wrapper-inner tr {
+            display: table-row !important;
+        }
         .se-wrapper-inner td,
         .se-wrapper-inner th {
+            display: table-cell !important;
             border: 1px solid #1e293b !important;
             padding: 8px 10px !important;
-            min-width: 75px !important;
+            min-width: 65px !important;
             vertical-align: top !important;
             font-size: 15px !important;
+            height: auto !important;
         }
         .se-wrapper-inner img {
             max-width: 100%;
             height: auto;
         }
+
         #editor-error {
             display: none;
         }
@@ -55,17 +68,16 @@
         <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 mb-8">
             <h2 class="text-xl font-bold text-gray-800 mb-6 border-b pb-2">Add New Question</h2>
 
-            <!-- Error message if editor fails to load -->
             <div id="editor-error" class="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm font-sans">
-                <strong>编辑器初始化失败。</strong> 请刷新页面或检查网络连接。
+                <strong>Editor failed to initialize.</strong> Please refresh the page.
             </div>
 
-            <form id="addQuestionForm">
+            <!-- novalidate prevents silent HTML5 blocking; we validate manually in JS -->
+            <form id="addQuestionForm" novalidate>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-                    <!-- Class Select -->
                     <div>
                         <label class="block text-gray-700 font-bold mb-2">Class</label>
-                        <select id="classLevel" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
+                        <select id="classLevel" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
                             <option value="" disabled selected>-- Select Class --</option>
                             <option value="class10">Class 10 (SEE)</option>
                             <option value="class11_12">Class 11 & 12</option>
@@ -73,18 +85,16 @@
                         </select>
                     </div>
 
-                    <!-- Subject Select -->
                     <div>
                         <label class="block text-gray-700 font-bold mb-2">Subject</label>
-                        <select id="subject" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
+                        <select id="subject" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
                             <option value="" disabled selected>-- Select Class First --</option>
                         </select>
                     </div>
 
-                    <!-- Year Select (2083 included) -->
                     <div>
                         <label class="block text-gray-700 font-bold mb-2">Year</label>
-                        <select id="year" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
+                        <select id="year" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
                             <option value="" disabled selected>-- Select Year --</option>
                             <option value="2079">2079</option>
                             <option value="2080">2080</option>
@@ -97,13 +107,39 @@
 
                 <!-- Question Editor -->
                 <div class="mb-6">
-                    <label class="block text-gray-700 font-bold mb-2">Question</label>
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                        <label class="block text-gray-700 font-bold">Question</label>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="insertPreset('question', 'accounting4')" class="text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold px-3 py-1.5 rounded border border-indigo-200">
+                                + 4-Col Accounting Table
+                            </button>
+                            <button type="button" onclick="insertPreset('question', 'standard3')" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold px-3 py-1.5 rounded border border-gray-300">
+                                + 3-Col Table
+                            </button>
+                            <button type="button" onclick="insertPreset('question', 'kv2')" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold px-3 py-1.5 rounded border border-gray-300">
+                                + 2-Col Table
+                            </button>
+                        </div>
+                    </div>
                     <textarea id="questionEditor"></textarea>
                 </div>
 
                 <!-- Answer Editor -->
                 <div class="mb-6">
-                    <label class="block text-gray-700 font-bold mb-2">Answer</label>
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                        <label class="block text-gray-700 font-bold">Answer</label>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="insertPreset('answer', 'accounting4')" class="text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold px-3 py-1.5 rounded border border-indigo-200">
+                                + 4-Col Accounting Table
+                            </button>
+                            <button type="button" onclick="insertPreset('answer', 'standard3')" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold px-3 py-1.5 rounded border border-gray-300">
+                                + 3-Col Table
+                            </button>
+                            <button type="button" onclick="insertPreset('answer', 'kv2')" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold px-3 py-1.5 rounded border border-gray-300">
+                                + 2-Col Table
+                            </button>
+                        </div>
+                    </div>
                     <textarea id="answerEditor"></textarea>
                 </div>
 
@@ -115,7 +151,7 @@
         </div>
     </div>
 
-    <!-- 1. Dropdown logic in a normal script: runs immediately -->
+    <!-- 1. Dropdown logic in normal script -->
     <script>
         const classSubjects = {
             'class10': [
@@ -161,9 +197,37 @@
 
         classSelect.addEventListener('change', populateSubjects);
         if (classSelect.value) populateSubjects();
+
+        // --- TABLE PRESETS (inserts clean table into active editor) ---
+        function cellStyle() {
+            return 'border:1px solid #1e293b;padding:8px 10px;vertical-align:top;';
+        }
+
+        window.insertPreset = function(which, type) {
+            const editor = which === 'question' ? window.questionEditor : window.answerEditor;
+            if (!editor) return alert('Editor not ready');
+
+            let rows = 3, cols = 3;
+            if (type === 'accounting4') { rows = 4; cols = 4; }
+            if (type === 'standard3') { rows = 3; cols = 3; }
+            if (type === 'kv2') { rows = 3; cols = 2; }
+
+            let html = `<table style="width:100%;border-collapse:collapse;">`;
+            for (let r = 0; r < rows; r++) {
+                html += `<tr>`;
+                for (let c = 0; c < cols; c++) {
+                    html += `<td style="${cellStyle()}"><br></td>`;
+                }
+                html += `</tr>`;
+            }
+            html += `</table><p><br></p>`;
+
+            editor.insertHTML(html);
+            editor.core.focus();
+        };
     </script>
 
-    <!-- 2. Load SunEditor (with fallback CDN) -->
+    <!-- 2. Load SunEditor -->
     <script src="https://cdn.jsdelivr.net/npm/suneditor@3.4.3/dist/suneditor.min.js"
             onerror="this.onerror=null; this.src='https://unpkg.com/suneditor@3.4.3/dist/suneditor.min.js';"></script>
 
@@ -184,7 +248,6 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        // --- ImgBB upload ---
         const IMGBB_API_KEY = "7fd594c1045e0bf68e3cc293c7edcb88";
 
         async function uploadToImgBB(file, uploadHandler) {
@@ -198,9 +261,7 @@
                 );
 
                 const data = await response.json();
-                if (!data.success) {
-                    throw new Error(data.error?.message || 'ImgBB upload failed');
-                }
+                if (!data.success) throw new Error(data.error?.message || 'ImgBB upload failed');
 
                 uploadHandler({
                     result: [{
@@ -216,11 +277,9 @@
             }
         }
 
-        // --- Initialize editors ---
         function initEditors() {
             if (typeof SUNEDITOR === 'undefined') {
                 document.getElementById('editor-error').style.display = 'block';
-                console.error('SUNEDITOR is not defined. CDN blocked?');
                 return;
             }
 
@@ -228,10 +287,7 @@
                 width: '100%',
                 minHeight: '220px',
                 placeholder: 'Type or paste here...',
-
-                // IMPORTANT: plugins must be passed for image/table buttons
                 plugins: SUNEDITOR.plugins,
-
                 buttonList: [
                     ['undo', 'redo'],
                     ['bold', 'underline', 'italic', 'strike'],
@@ -240,12 +296,10 @@
                     ['table', 'image', 'link'],
                     ['removeFormat']
                 ],
-
                 tableStyle: {
                     border: '1px solid #1e293b',
                     width: '100%'
                 },
-
                 onImageUploadBefore: function (files, info, uploadHandler) {
                     const file = files[0];
                     if (!file) return false;
@@ -255,23 +309,16 @@
             };
 
             try {
-                // FIX: pass the actual DOM element, not the id string
                 const questionEl = document.getElementById('questionEditor');
                 const answerEl = document.getElementById('answerEditor');
 
-                if (!questionEl || !answerEl) {
-                    throw new Error('Textarea elements not found.');
-                }
-
                 window.questionEditor = SUNEDITOR.create(questionEl, editorConfig);
                 window.answerEditor = SUNEDITOR.create(answerEl, editorConfig);
-
-                console.log('SunEditor initialized successfully.');
             } catch (err) {
-                console.error('SunEditor initialization failed:', err);
-                const errorBox = document.getElementById('editor-error');
-                errorBox.style.display = 'block';
-                errorBox.innerHTML = `<strong>编辑器初始化失败：</strong> ${err.message}<br>请打开浏览器控制台（F12）查看详细错误。`;
+                console.error(err);
+                const box = document.getElementById('editor-error');
+                box.style.display = 'block';
+                box.innerHTML = `<strong>Editor init error:</strong> ${err.message}`;
             }
         }
 
@@ -285,43 +332,51 @@
         const saveBtn = document.getElementById('saveBtn');
         const statusMsg = document.getElementById('statusMsg');
 
+        function showStatus(text, colorClass) {
+            statusMsg.textContent = text;
+            statusMsg.className = `mt-4 text-center font-bold block ${colorClass}`;
+            statusMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
 
+            const classVal = document.getElementById('classLevel').value;
+            const subjectVal = document.getElementById('subject').value;
+            const yearVal = document.getElementById('year').value;
+
+            if (!classVal) return showStatus('❌ Please select a Class.', 'text-red-600');
+            if (!subjectVal) return showStatus('❌ Please select a Subject.', 'text-red-600');
+            if (!yearVal) return showStatus('❌ Please select a Year.', 'text-red-600');
+
             if (!window.questionEditor || !window.answerEditor) {
-                statusMsg.textContent = "❌ 编辑器尚未就绪，请刷新页面重试。";
-                statusMsg.className = "mt-4 text-center font-bold text-red-600 block";
-                return;
+                return showStatus('❌ Editor not ready. Refresh and try again.', 'text-red-600');
             }
 
             if (!hasContent(window.questionEditor) || !hasContent(window.answerEditor)) {
-                statusMsg.textContent = "❌ Question 和 Answer 不能为空。";
-                statusMsg.className = "mt-4 text-center font-bold text-red-600 block";
-                return;
+                return showStatus('❌ Question and Answer cannot be empty.', 'text-red-600');
             }
 
             saveBtn.disabled = true;
             saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Saving...';
-            statusMsg.classList.add('hidden');
+            showStatus('⏳ Saving to Firestore...', 'text-blue-600');
 
             try {
                 await addDoc(collection(db, "ebook_questions"), {
-                    classLevel: classSelect.value,
-                    subject: subjectSelect.value,
-                    year: document.getElementById('year').value,
+                    classLevel: classVal,
+                    subject: subjectVal,
+                    year: yearVal,
                     question: window.questionEditor.getContents(),
                     answer: window.answerEditor.getContents(),
                     createdAt: serverTimestamp()
                 });
 
-                statusMsg.textContent = "✅ Question added successfully!";
-                statusMsg.className = "mt-4 text-center font-bold text-green-600 block";
-
+                showStatus('✅ Question added successfully!', 'text-green-600');
                 window.questionEditor.setContents('');
                 window.answerEditor.setContents('');
             } catch (error) {
-                statusMsg.textContent = "❌ Error: " + error.message;
-                statusMsg.className = "mt-4 text-center font-bold text-red-600 block";
+                console.error(error);
+                showStatus('❌ Error: ' + error.message, 'text-red-600');
             } finally {
                 saveBtn.disabled = false;
                 saveBtn.innerHTML = '<i class="fa-solid fa-plus mr-2"></i> Save Question';
