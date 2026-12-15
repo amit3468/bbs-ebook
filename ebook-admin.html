@@ -96,21 +96,18 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
         import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-        // Import Firebase Storage
-        import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDydTDF5_DOC3BDH6YAbkcNu_NT0qmRcTc",
             authDomain: "nepplaygaming.firebaseapp.com",
             projectId: "nepplaygaming",
             storageBucket: "nepplaygaming.firebasestorage.app",
-            messagingSenderId: "893645645520", // Fixed typo here
+            messagingSenderId: "893645645520",
             appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5"
         };
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
-        const storage = getStorage(app);
 
         // --- INITIALIZE RICH TEXT EDITORS WITH TABLES ---
         const toolbarOptions = [
@@ -118,7 +115,7 @@
             [{ 'list': 'ordered'}, { 'list': 'bullet' }],
             [{ 'align': [] }],
             ['link', 'image'],
-            [{ 'table': 'insert' }], // Add Table Button
+            [{ 'table': 'insert' }],
             ['clean']
         ];
 
@@ -126,7 +123,7 @@
             theme: 'snow',
             modules: { 
                 toolbar: toolbarOptions,
-                table: true // Enable table module
+                table: true
             }
         });
 
@@ -134,11 +131,13 @@
             theme: 'snow',
             modules: { 
                 toolbar: toolbarOptions,
-                table: true // Enable table module
+                table: true
             }
         });
 
-        // --- CUSTOM IMAGE HANDLER (UPLOAD TO FIREBASE) ---
+        // --- FREE IMAGE UPLOAD VIA IMGBB ---
+        const IMGBB_API_KEY = "7fd594c1045e0bf68e3cc293c7edcb88";
+
         const imageInput = document.getElementById('imageUploadInput');
         let currentQuillInstance = null;
 
@@ -151,37 +150,46 @@
             const file = e.target.files[0];
             if (!file) return;
 
-            // Show a temporary loading text in the editor
             const range = currentQuillInstance.getSelection(true);
-            currentQuillInstance.insertText(range.index, '⏳ Uploading image...', 'user');
+            const loadingText = '⏳ Uploading image...';
+            currentQuillInstance.insertText(range.index, loadingText, 'user');
 
             try {
-                // Upload to Firebase Storage
-                const storageRef = ref(storage, 'ebook_images/' + Date.now() + '_' + file.name);
-                await uploadBytes(storageRef, file);
-                const downloadURL = await getDownloadURL(storageRef);
+                const formData = new FormData();
+                formData.append('image', file);
 
-                // Delete the "uploading" text
-                currentQuillInstance.deleteText(range.index, 22);
-                
-                // Insert the image URL
-                currentQuillInstance.insertEmbed(range.index, 'image', downloadURL, 'user');
-                
-                // Move cursor to end
+                const response = await fetch(
+                    `https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`,
+                    {
+                        method: 'POST',
+                        body: formData
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!data.success) {
+                    throw new Error(data.error?.message || 'ImgBB upload failed');
+                }
+
+                const imageUrl = data.data.url;
+
+                currentQuillInstance.deleteText(range.index, loadingText.length);
+                currentQuillInstance.insertEmbed(range.index, 'image', imageUrl, 'user');
                 currentQuillInstance.setSelection(range.index + 1);
-                
+
             } catch (error) {
                 console.error(error);
-                currentQuillInstance.deleteText(range.index, 22);
+                currentQuillInstance.deleteText(range.index, loadingText.length);
                 alert('Image upload failed: ' + error.message);
             }
-            imageInput.value = ''; // Reset input
+
+            imageInput.value = '';
         });
 
         // Attach custom image handler to both editors
         quillQuestion.getModule('toolbar').addHandler('image', imageHandler);
         quillAnswer.getModule('toolbar').addHandler('image', imageHandler);
-
 
         // --- SMART SUBJECTS DATA ---
         const classSubjects = {
