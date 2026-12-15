@@ -50,7 +50,12 @@
         </div>
 
         <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 mb-8">
-            <h2 class="text-xl font-bold text-gray-800 mb-6 border-b pb-2">Add New Question</h2>
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-6 border-b pb-2">
+                <h2 class="text-xl font-bold text-gray-800">Add New Question</h2>
+                <button type="button" id="loadSampleBtn" class="text-xs bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold px-3 py-2 rounded-lg border border-purple-300">
+                    🧪 Load Sample Accounting Q&A (Test)
+                </button>
+            </div>
 
             <div id="editor-error" class="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm font-sans">
                 <strong>Editor failed to initialize.</strong> Please refresh the page.
@@ -134,8 +139,10 @@
         </div>
     </div>
 
-    <!-- 1. Dropdown + Preset Table Logic -->
+    <!-- 1. Dropdown + Table Preset + Sample Loader Logic -->
     <script>
+        window.editors = { question: null, answer: null };
+
         const classSubjects = {
             'class10': [
                 { id: 'c10-math', name: 'Mathematics' },
@@ -181,21 +188,8 @@
         classSelect.addEventListener('change', populateSubjects);
         if (classSelect.value) populateSubjects();
 
-        // Preset table insert
-        window.insertPreset = function(which, type) {
-            const editor = which === 'question' ? window.questionEditor : window.answerEditor;
-            if (!editor) {
-                alert('Editor is still loading. Please wait 1 second and click again.');
-                return;
-            }
-
-            let rows = 3, cols = 3;
-            if (type === 'accounting4') { rows = 4; cols = 4; }
-            if (type === 'standard3')  { rows = 3; cols = 3; }
-            if (type === 'kv2')        { rows = 3; cols = 2; }
-
+        function buildTableHTML(rows, cols) {
             const cellStyle = 'border:1px solid #1e293b;padding:8px 10px;vertical-align:top;min-width:75px;';
-
             let html = `<table style="width:100%;border-collapse:collapse;"><tbody>`;
             for (let r = 0; r < rows; r++) {
                 html += `<tr>`;
@@ -205,25 +199,109 @@
                 html += `</tr>`;
             }
             html += `</tbody></table><p><br></p>`;
+            return html;
+        }
+
+        window.insertPreset = function(which, type) {
+            const editor = window.editors[which];
+            if (!editor || typeof editor.insertHTML !== 'function') {
+                alert('Editor is not ready yet. Please wait a moment and try again.');
+                return;
+            }
+
+            let rows = 3, cols = 3;
+            if (type === 'accounting4') { rows = 4; cols = 4; }
+            if (type === 'standard3')  { rows = 3; cols = 3; }
+            if (type === 'kv2')        { rows = 3; cols = 2; }
+
+            const tableHTML = buildTableHTML(rows, cols);
 
             try {
-                editor.focus();
-                if (typeof editor.insertHTML === 'function') {
-                    editor.insertHTML(html);
-                } else if (typeof editor.appendContents === 'function') {
-                    editor.appendContents(html, true, true);
-                } else {
-                    editor.setContents((editor.getContents() || '') + html, true);
-                }
+                editor.core.focus();
+                editor.insertHTML(tableHTML);
             } catch (err) {
-                console.error('Preset table insert failed:', err);
-                try {
-                    editor.appendContents(html, true, true);
-                } catch (e2) {
-                    editor.setContents((editor.getContents() || '') + html, true);
-                }
+                console.warn('insertHTML failed, falling back to appendContents:', err);
+                const existing = editor.getContents(true) || '';
+                editor.setContents(existing + tableHTML, true);
             }
         };
+
+        // 🧪 One-click sample loader for testing
+        document.getElementById('loadSampleBtn').addEventListener('click', () => {
+            if (!window.editors.question || !window.editors.answer) {
+                alert('Editors are still loading. Wait 1 second and try again.');
+                return;
+            }
+
+            // Auto-select BBS 1st Year -> Financial Accounting -> 2083
+            classSelect.value = 'bbs1';
+            populateSubjects();
+            subjectSelect.value = 'mgt211';
+            document.getElementById('year').value = '2083';
+
+            const cell = 'border:1px solid #1e293b;padding:8px 10px;vertical-align:top;';
+
+            const qHTML = `
+                <p><strong>Q.11 The following information is provided:</strong></p>
+                <table style="width:100%;border-collapse:collapse;"><tbody>
+                    <tr>
+                        <td style="${cell}">Current ratio</td>
+                        <td style="${cell}">2</td>
+                        <td style="${cell}">Current Liabilities</td>
+                        <td style="${cell}">Rs. 200,000</td>
+                    </tr>
+                    <tr>
+                        <td style="${cell}">Prepaid expenses</td>
+                        <td style="${cell}">Rs. 48,000</td>
+                        <td style="${cell}">Inventory</td>
+                        <td style="${cell}">Rs. 90,000</td>
+                    </tr>
+                    <tr>
+                        <td style="${cell}">Debentures</td>
+                        <td style="${cell}">Rs. 200,000</td>
+                        <td style="${cell}">Shareholder's Equity</td>
+                        <td style="${cell}">Rs. 600,000</td>
+                    </tr>
+                </tbody></table>
+                <p>Operating profit of the year Rs. 100,000 being 10% of Sales.<br>Income tax is 25%.<br><strong>Required:</strong> (a) Quick ratio (b) Net profit after tax.</p>
+            `;
+
+            const aHTML = `
+                <p><strong>Working Notes:</strong></p>
+                <table style="width:100%;border-collapse:collapse;"><tbody>
+                    <tr>
+                        <td style="${cell}">Particulars</td>
+                        <td style="${cell}">Rs.</td>
+                        <td style="${cell}">Working / Remarks</td>
+                    </tr>
+                    <tr>
+                        <td style="${cell}">Current Liabilities</td>
+                        <td style="${cell}">200,000</td>
+                        <td style="${cell}">Given</td>
+                    </tr>
+                    <tr>
+                        <td style="${cell}">Current Assets</td>
+                        <td style="${cell}">400,000</td>
+                        <td style="${cell}">Current ratio 2 × 200,000</td>
+                    </tr>
+                    <tr>
+                        <td style="${cell}">Quick Assets</td>
+                        <td style="${cell}">262,000</td>
+                        <td style="${cell}">400,000 − 90,000 − 48,000</td>
+                    </tr>
+                    <tr>
+                        <td style="${cell}">Net Profit After Tax</td>
+                        <td style="${cell}">75,000</td>
+                        <td style="${cell}">100,000 − 25% tax (25,000)</td>
+                    </tr>
+                </tbody></table>
+                <p><strong>1. Quick Ratio</strong> = Quick Assets / Current Liabilities = 262,000 / 200,000 = <strong>1.31 : 1</strong><br>
+                <strong>2. Net Profit After Tax</strong> = Rs. 75,000</p>
+            `;
+
+            window.editors.question.setContents(qHTML, true);
+            window.editors.answer.setContents(aHTML, true);
+        });
     </script>
 
     <!-- 2. Load SunEditor -->
@@ -279,6 +357,7 @@
         function initEditors() {
             if (typeof SUNEDITOR === 'undefined') {
                 document.getElementById('editor-error').style.display = 'block';
+                console.error('SUNEDITOR is not defined. CDN blocked?');
                 return;
             }
 
@@ -311,19 +390,26 @@
                 const questionEl = document.getElementById('questionEditor');
                 const answerEl = document.getElementById('answerEditor');
 
-                window.questionEditor = SUNEDITOR.create(questionEl, editorConfig);
-                window.answerEditor = SUNEDITOR.create(answerEl, editorConfig);
+                const qEditor = SUNEDITOR.create(questionEl, editorConfig);
+                const aEditor = SUNEDITOR.create(answerEl, editorConfig);
+
+                // IMPORTANT: store on window.editors, not window.questionEditor
+                window.editors.question = qEditor;
+                window.editors.answer = aEditor;
+
+                console.log('SunEditor initialized successfully.');
             } catch (err) {
-                console.error(err);
-                const box = document.getElementById('editor-error');
-                box.style.display = 'block';
-                box.innerHTML = `<strong>Editor init error:</strong> ${err.message}`;
+                console.error('SunEditor init failed:', err);
+                const errorBox = document.getElementById('editor-error');
+                errorBox.style.display = 'block';
+                errorBox.innerHTML = `<strong>Editor init error:</strong> ${err.message}`;
             }
         }
 
         function hasContent(editor) {
             if (!editor) return false;
-            const html = editor.getContents();
+            // CRITICAL: pass true to get HTML string
+            const html = editor.getContents(true) || '';
             return html.replace(/<[^>]*>/g, '').trim().length > 0 || /<img|<table/i.test(html);
         }
 
@@ -348,11 +434,11 @@
             if (!subjectVal) return showStatus('❌ Please select a Subject.', 'text-red-600');
             if (!yearVal) return showStatus('❌ Please select a Year.', 'text-red-600');
 
-            if (!window.questionEditor || !window.answerEditor) {
-                return showStatus('❌ Editor not ready. Refresh and try again.', 'text-red-600');
+            if (!window.editors.question || !window.editors.answer) {
+                return showStatus('❌ Editors not ready. Refresh and try again.', 'text-red-600');
             }
 
-            if (!hasContent(window.questionEditor) || !hasContent(window.answerEditor)) {
+            if (!hasContent(window.editors.question) || !hasContent(window.editors.answer)) {
                 return showStatus('❌ Question and Answer cannot be empty.', 'text-red-600');
             }
 
@@ -365,14 +451,16 @@
                     classLevel: classVal,
                     subject: subjectVal,
                     year: yearVal,
-                    question: window.questionEditor.getContents(),
-                    answer: window.answerEditor.getContents(),
+                    // CRITICAL: pass true to save HTML string
+                    question: window.editors.question.getContents(true),
+                    answer: window.editors.answer.getContents(true),
                     createdAt: serverTimestamp()
                 });
 
                 showStatus('✅ Question added successfully!', 'text-green-600');
-                window.questionEditor.setContents('');
-                window.answerEditor.setContents('');
+
+                window.editors.question.setContents('', true);
+                window.editors.answer.setContents('', true);
             } catch (error) {
                 console.error(error);
                 showStatus('❌ Error: ' + error.message, 'text-red-600');
