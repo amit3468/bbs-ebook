@@ -3,53 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>eBook Admin Panel - Add, Edit, Delete Questions</title>
+    <title>eBook Admin Panel - Questions & Paid Access</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/suneditor@3.4.3/dist/suneditor.min.css" rel="stylesheet">
     <style>
-        .se-wrapper-inner {
-            min-height: 220px !important;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 16px;
-        }
-        .se-wrapper-inner table {
-            display: table !important;
-            width: 100% !important;
-            border-collapse: collapse !important;
-            table-layout: auto !important;
-            margin: 10px 0 !important;
-            background: #fff !important;
-        }
+        .se-wrapper-inner { min-height: 220px !important; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; }
+        .se-wrapper-inner table { display: table !important; width: 100% !important; border-collapse: collapse !important; table-layout: auto !important; margin: 10px 0 !important; background: #fff !important; }
         .se-wrapper-inner tbody { display: table-row-group !important; }
         .se-wrapper-inner tr { display: table-row !important; }
-        .se-wrapper-inner td,
-        .se-wrapper-inner th {
-            display: table-cell !important;
-            border: 1px solid #1e293b !important;
-            padding: 8px 10px !important;
-            min-width: 75px !important;
-            vertical-align: top !important;
-            font-size: 15px !important;
-        }
-        .se-wrapper-inner img {
-            max-width: 100%;
-            height: auto;
-        }
+        .se-wrapper-inner td, .se-wrapper-inner th { display: table-cell !important; border: 1px solid #1e293b !important; padding: 8px 10px !important; min-width: 75px !important; vertical-align: top !important; font-size: 15px !important; }
+        .se-wrapper-inner img { max-width: 100%; height: auto; }
         #editor-error { display: none; }
-
-        .grid-input {
-            width: 100%;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            padding: 6px 8px;
-            font-size: 13px;
-            background: #fff;
-        }
-        .grid-input:focus {
-            outline: 2px solid #2563eb;
-            border-color: #2563eb;
-        }
+        .grid-input { width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 8px; font-size: 13px; background: #fff; }
+        .grid-input:focus { outline: 2px solid #2563eb; border-color: #2563eb; }
     </style>
 </head>
 <body class="bg-gray-100 p-6 font-sans">
@@ -58,7 +25,7 @@
         <div class="flex justify-between items-center mb-8 bg-white p-6 rounded-xl shadow-sm border border-gray-200">
             <div>
                 <h1 class="text-2xl font-black text-gray-800">📚 Content Manager</h1>
-                <p class="text-gray-500 text-sm mt-1">Visual Table Builder • Images • Add, Edit & Delete Questions</p>
+                <p class="text-gray-500 text-sm mt-1">Questions • Visual Tables • Images • Student Access</p>
             </div>
             <a href="reader.html" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition">
                 <i class="fa-solid fa-eye mr-2"></i> View eBook
@@ -74,7 +41,6 @@
                 </button>
             </div>
 
-            <!-- EDIT MODE BANNER -->
             <div id="editBanner" class="hidden mb-6 p-4 bg-amber-50 border border-amber-300 rounded-xl flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-2 text-amber-900 text-sm font-bold">
                     <i class="fa-solid fa-pen-to-square text-amber-600 text-lg"></i>
@@ -119,7 +85,6 @@
                     </div>
                 </div>
 
-                <!-- Question Section -->
                 <div class="mb-8 border border-gray-200 rounded-xl p-4 bg-gray-50">
                     <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
                         <label class="block text-gray-800 font-black">Question</label>
@@ -135,7 +100,6 @@
                     <textarea id="questionEditor"></textarea>
                 </div>
 
-                <!-- Answer Section -->
                 <div class="mb-8 border border-gray-200 rounded-xl p-4 bg-gray-50">
                     <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
                         <label class="block text-gray-800 font-black">Answer</label>
@@ -159,9 +123,9 @@
         </div>
 
         <!-- MANAGE / EDIT / DELETE QUESTIONS CARD -->
-        <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 mb-12">
+        <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 mb-8">
             <h2 class="text-xl font-bold text-gray-800 mb-2 border-b pb-2">🛠️ Manage, Edit & Delete Questions</h2>
-            <p class="text-sm text-gray-500 mb-4">Select Class, Subject, and Year to load saved questions. Click <strong>Edit</strong> to fix any mistake or <strong>Delete</strong> to remove it.</p>
+            <p class="text-sm text-gray-500 mb-4">Select Class, Subject, and Year to load saved questions. Click <strong>Edit</strong> to fix mistakes or <strong>Delete</strong> to remove.</p>
 
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
                 <select id="manageClass" class="border border-gray-300 rounded-lg px-3 py-2.5 text-sm">
@@ -191,6 +155,44 @@
             </div>
             <p id="manageStatus" class="mt-4 text-sm font-bold hidden"></p>
         </div>
+
+        <!-- PAID STUDENTS / ACCESS MANAGER CARD -->
+        <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 mb-12">
+            <h2 class="text-xl font-bold text-gray-800 mb-2 border-b pb-2">💳 Paid Students & Access Control</h2>
+            <p class="text-sm text-gray-500 mb-4">After a student pays via WhatsApp QR, add their <strong>email</strong> and select which <strong>class</strong> they bought. They will use that email to unlock <code>reader.html</code>.</p>
+
+            <form id="paidStudentForm" class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 bg-gray-50 p-4 rounded-xl border border-gray-200">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Student Email (Login ID)</label>
+                    <input type="email" id="paidEmail" required placeholder="student@example.com" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Student Name (Optional)</label>
+                    <input type="text" id="paidName" placeholder="Sita Sharma" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Purchased Class Access</label>
+                    <select id="paidClass" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                        <option value="" disabled selected>-- Select Class --</option>
+                        <option value="bbs1">BBS 1st Year Only</option>
+                        <option value="class10">Class 10 (SEE) Only</option>
+                        <option value="class11_12">Class 11 & 12 Only</option>
+                        <option value="all">All Classes (Full Access)</option>
+                    </select>
+                </div>
+                <div class="flex items-end">
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg px-4 py-2.5 text-sm">
+                        <i class="fa-solid fa-user-check mr-1"></i> Save / Activate Student
+                    </button>
+                </div>
+            </form>
+            <p id="paidStatusMsg" class="mb-4 text-sm font-bold hidden"></p>
+
+            <h3 class="text-sm font-bold text-gray-700 mb-2">Active Paid Students</h3>
+            <div id="paidStudentsList" class="space-y-2">
+                <div class="text-sm text-gray-400 italic">Loading paid students...</div>
+            </div>
+        </div>
     </div>
 
     <!-- VISUAL TABLE BUILDER MODAL -->
@@ -199,7 +201,7 @@
             <div class="flex justify-between items-center mb-4 border-b pb-3">
                 <div>
                     <h3 class="text-lg font-black text-gray-800" id="tableBuilderTitle">Visual Table Builder</h3>
-                    <p class="text-xs text-gray-500">Fill each labeled box (R1 C1 = Row 1, Column 1). Use buttons to add/remove rows or columns.</p>
+                    <p class="text-xs text-gray-500">Fill each labeled box (R1 C1 = Row 1, Column 1).</p>
                 </div>
                 <button type="button" onclick="closeTableBuilder()" class="text-gray-400 hover:text-red-600 text-2xl leading-none">&times;</button>
             </div>
@@ -233,7 +235,6 @@
         </div>
     </div>
 
-    <!-- Hidden file input for direct image upload -->
     <input type="file" id="directImageInput" accept="image/*" style="display: none;">
 
     <!-- 1. Dropdown + Visual Table Builder + Image Upload Logic -->
@@ -338,33 +339,25 @@
             }
         });
 
-        // --- EDIT MODE UI HELPERS ---
         window.enterEditMode = function(id, item) {
             window.editingQuestionId = id;
-
-            // Select class, subject, year
             classSelect.value = item.classLevel || '';
             populateSubjects();
             subjectSelect.value = item.subject || '';
             document.getElementById('year').value = item.year || '';
 
-            // Load HTML into editors
             if (window.editors.question && window.editors.answer) {
                 window.editors.question.$.html.set(item.question || '');
                 window.editors.answer.$.html.set(item.answer || '');
             }
 
-            // Update UI
             document.getElementById('formCardTitle').innerText = 'Edit Question';
             document.getElementById('saveBtn').innerHTML = '<i class="fa-solid fa-floppy-disk mr-2"></i> Update Question';
             document.getElementById('editBanner').classList.remove('hidden');
             document.getElementById('editBannerText').innerText = `Editing Question ID: ${id}`;
 
-            // Clear status
             const statusMsg = document.getElementById('statusMsg');
             statusMsg.classList.add('hidden');
-
-            // Scroll to form
             document.getElementById('formCard').scrollIntoView({ behavior: 'smooth' });
         };
 
@@ -387,16 +380,13 @@
             statusMsg.className = 'mt-4 text-center font-bold block text-gray-600';
         });
 
-        // --- VISUAL TABLE BUILDER ---
         window.openTableBuilder = function(which, initRows = 3, initCols = 3) {
             window.tableBuilderTarget = which;
             document.getElementById('tableBuilderTitle').innerText = `Visual Table Builder — ${which.toUpperCase()}`;
             document.getElementById('tbRows').value = initRows;
             document.getElementById('tbCols').value = initCols;
-
             gridData = Array.from({ length: initRows }, () => Array(initCols).fill(''));
             renderVisualGrid();
-
             const modal = document.getElementById('tableBuilderModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -508,9 +498,7 @@
             closeTableBuilder();
         };
 
-        // --- DIRECT IMAGE UPLOAD VIA IMGBB ---
         const directImageInput = document.getElementById('directImageInput');
-
         window.triggerImageUpload = function(which) {
             window.activeEditorForImage = which;
             directImageInput.click();
@@ -530,16 +518,11 @@
             try {
                 const formData = new FormData();
                 formData.append('image', file);
-
-                const response = await fetch(
-                    `https://api.imgbb.com/1/upload?key=${window.IMGBB_API_KEY}`,
-                    { method: 'POST', body: formData }
-                );
+                const response = await fetch(`https://api.imgbb.com/1/upload?key=${window.IMGBB_API_KEY}`, { method: 'POST', body: formData });
                 const data = await response.json();
                 if (!data.success) throw new Error(data.error?.message || 'ImgBB upload failed');
 
                 const imageUrl = data.data.url;
-
                 const imgHTML = `<img src="${imageUrl}" alt="Uploaded Image" style="max-width:100%;height:auto;border-radius:8px;margin:10px 0;display:block;"><p><br></p>`;
                 insertHtmlIntoEditor(editor, imgHTML);
 
@@ -556,9 +539,7 @@
                             sel.removeAllRanges();
                             sel.addRange(range);
                         }
-                    } catch (focusErr) {
-                        console.warn('Auto-focus below image failed:', focusErr);
-                    }
+                    } catch (focusErr) {}
                 }, 100);
 
             } catch (err) {
@@ -569,11 +550,8 @@
             }
         });
 
-        // --- Sample Loader ---
         document.getElementById('loadSampleBtn').addEventListener('click', () => {
-            if (!window.editors.question || !window.editors.answer) {
-                return alert('Editors are still loading.');
-            }
+            if (!window.editors.question || !window.editors.answer) return alert('Editors are still loading.');
             exitEditMode(false);
             classSelect.value = 'bbs1';
             populateSubjects();
@@ -610,10 +588,21 @@
     <script src="https://cdn.jsdelivr.net/npm/suneditor@3.4.3/dist/suneditor.min.js"
             onerror="this.onerror=null; this.src='https://unpkg.com/suneditor@3.4.3/dist/suneditor.min.js';"></script>
 
-    <!-- 3. Firebase + Editor + Edit/Delete Logic -->
+    <!-- 3. Firebase + Editor + Edit/Delete + Paid Students -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-        import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            updateDoc,
+            deleteDoc,
+            doc,
+            query,
+            where,
+            getDocs,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDydTDF5_DOC3BDH6YAbkcNu_NT0qmRcTc",
@@ -637,13 +626,7 @@
                 });
                 const data = await response.json();
                 if (!data.success) throw new Error(data.error?.message || 'ImgBB upload failed');
-                uploadHandler({
-                    result: [{
-                        url: data.data.url,
-                        name: file.name,
-                        size: file.size
-                    }]
-                });
+                uploadHandler({ result: [{ url: data.data.url, name: file.name, size: file.size }] });
             } catch (error) {
                 console.error(error);
                 alert('Image upload failed: ' + error.message);
@@ -654,7 +637,6 @@
         function initEditors() {
             if (typeof SUNEDITOR === 'undefined') {
                 document.getElementById('editor-error').style.display = 'block';
-                console.error('SUNEDITOR is not defined.');
                 return;
             }
             const editorConfig = {
@@ -740,7 +722,6 @@
                     });
                     showStatus('✅ Question updated successfully!', 'text-green-600');
                     exitEditMode(true);
-                    // Refresh manage list if loaded
                     document.getElementById('loadQuestionsBtn').click();
                 } else {
                     await addDoc(collection(db, "ebook_questions"), {
@@ -832,17 +813,14 @@
                     manageList.appendChild(row);
                 });
 
-                // Attach Edit handlers
                 manageList.querySelectorAll('.edit-q-btn').forEach(btn => {
                     btn.addEventListener('click', () => {
                         const id = btn.dataset.id;
                         const item = window.loadedQuestionsMap[id];
-                        if (!item) return alert('Question data not found.');
-                        window.enterEditMode(id, item);
+                        if (item) window.enterEditMode(id, item);
                     });
                 });
 
-                // Attach Delete handlers
                 manageList.querySelectorAll('.delete-q-btn').forEach(btn => {
                     btn.addEventListener('click', async () => {
                         const id = btn.dataset.id;
@@ -852,9 +830,7 @@
                         try {
                             await deleteDoc(doc(db, "ebook_questions", id));
                             btn.closest('div.flex').remove();
-                            if (window.editingQuestionId === id) {
-                                exitEditMode(true);
-                            }
+                            if (window.editingQuestionId === id) exitEditMode(true);
                             manageStatus.textContent = '✅ Question deleted.';
                             manageStatus.className = 'mt-4 text-sm font-bold text-green-600 block';
                         } catch (err) {
@@ -870,6 +846,107 @@
                 manageList.innerHTML = `<div class="text-sm text-red-600">Error loading questions: ${err.message}</div>`;
             }
         });
+
+        // --- PAID STUDENTS MANAGER (Email Whitelist) ---
+        const paidStudentForm = document.getElementById('paidStudentForm');
+        const paidStudentsList = document.getElementById('paidStudentsList');
+        const paidStatusMsg = document.getElementById('paidStatusMsg');
+
+        function showPaidStatus(text, colorClass) {
+            paidStatusMsg.textContent = text;
+            paidStatusMsg.className = `mb-4 text-sm font-bold block ${colorClass}`;
+        }
+
+        async function loadPaidStudents() {
+            paidStudentsList.innerHTML = '<div class="text-sm text-gray-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Loading...</div>';
+            try {
+                const snap = await getDocs(collection(db, "paid_students"));
+                if (snap.empty) {
+                    paidStudentsList.innerHTML = '<div class="text-sm text-gray-400 italic">No paid students added yet.</div>';
+                    return;
+                }
+
+                const list = [];
+                snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+                list.sort((a, b) => (b.paidAt?.seconds || 0) - (a.paidAt?.seconds || 0));
+
+                paidStudentsList.innerHTML = '';
+                list.forEach(stu => {
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center justify-between gap-3 p-3 bg-gray-50 border border-gray-200 rounded-lg text-sm';
+                    row.innerHTML = `
+                        <div>
+                            <span class="font-bold text-gray-800">${stu.email}</span>
+                            <span class="text-gray-500 ml-2">(${stu.name || 'No name'})</span>
+                            <span class="ml-2 text-xs font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">${stu.classLevel || 'N/A'}</span>
+                        </div>
+                        <button type="button" class="revoke-student-btn bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded" data-email="${stu.id}">
+                            <i class="fa-solid fa-ban mr-1"></i> Revoke
+                        </button>
+                    `;
+                    paidStudentsList.appendChild(row);
+                });
+
+                paidStudentsList.querySelectorAll('.revoke-student-btn').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        const emailId = btn.dataset.email;
+                        if (!confirm(`Revoke access for ${emailId}?`)) return;
+                        try {
+                            await deleteDoc(doc(db, "paid_students", emailId));
+                            loadPaidStudents();
+                            showPaidStatus('✅ Access revoked.', 'text-green-600');
+                        } catch (err) {
+                            alert('Revoke failed: ' + err.message);
+                        }
+                    });
+                });
+
+            } catch (err) {
+                paidStudentsList.innerHTML = `<div class="text-sm text-red-600">Error loading students: ${err.message}</div>`;
+            }
+        }
+
+        paidStudentForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const emailRaw = document.getElementById('paidEmail').value.trim().toLowerCase();
+            const nameVal = document.getElementById('paidName').value.trim();
+            const classVal = document.getElementById('paidClass').value;
+
+            if (!emailRaw || !classVal) {
+                return showPaidStatus('❌ Email and Class are required.', 'text-red-600');
+            }
+
+            try {
+                // Document ID = lowercased email
+                const stuRef = doc(db, "paid_students", emailRaw);
+                await updateDoc(stuRef, {
+                    email: emailRaw,
+                    name: nameVal || 'Student',
+                    classLevel: classVal,
+                    active: true,
+                    paidAt: serverTimestamp()
+                }).catch(async () => {
+                    // If doc doesn't exist, create it
+                    const { setDoc } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
+                    await setDoc(stuRef, {
+                        email: emailRaw,
+                        name: nameVal || 'Student',
+                        classLevel: classVal,
+                        active: true,
+                        paidAt: serverTimestamp()
+                    });
+                });
+
+                showPaidStatus(`✅ Access activated for ${emailRaw} (${classVal})`, 'text-green-600');
+                paidStudentForm.reset();
+                loadPaidStudents();
+            } catch (err) {
+                console.error(err);
+                showPaidStatus('❌ Error: ' + err.message, 'text-red-600');
+            }
+        });
+
+        loadPaidStudents();
 
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', initEditors);
