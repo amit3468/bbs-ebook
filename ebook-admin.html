@@ -6,38 +6,16 @@
     <title>eBook Admin Panel - Rich Text & Tables</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-
-    <!-- SunEditor CSS (pinned 3.4.3) -->
     <link href="https://cdn.jsdelivr.net/npm/suneditor@3.4.3/dist/suneditor.min.css" rel="stylesheet">
-
     <style>
-        .se-wrapper-inner {
-            min-height: 220px !important;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 16px;
-        }
-        .se-wrapper-inner table {
-            border-collapse: collapse !important;
-            width: 100% !important;
-            margin: 10px 0 !important;
-            background: #fff !important;
-        }
-        .se-wrapper-inner td,
-        .se-wrapper-inner th {
-            border: 1px solid #1e293b !important;
-            padding: 8px 10px !important;
-            min-width: 75px !important;
-            vertical-align: top !important;
-            font-size: 15px !important;
-        }
-        .se-wrapper-inner img {
-            max-width: 100%;
-            height: auto;
-        }
+        .se-wrapper-inner { min-height: 220px !important; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; }
+        .se-wrapper-inner table { border-collapse: collapse !important; width: 100% !important; margin: 10px 0 !important; background: #fff !important; }
+        .se-wrapper-inner td, .se-wrapper-inner th { border: 1px solid #1e293b !important; padding: 8px 10px !important; min-width: 75px !important; vertical-align: top !important; font-size: 15px !important; }
+        .se-wrapper-inner img { max-width: 100%; height: auto; }
+        #editor-error { display: none; }
     </style>
 </head>
 <body class="bg-gray-100 p-6 font-sans">
-
     <div class="max-w-4xl mx-auto">
         <div class="flex justify-between items-center mb-8 bg-white p-6 rounded-xl shadow-sm border border-gray-200">
             <div>
@@ -51,9 +29,14 @@
 
         <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 mb-8">
             <h2 class="text-xl font-bold text-gray-800 mb-6 border-b pb-2">Add New Question</h2>
+
+            <!-- 错误提示区：如果编辑器库加载失败会显示在这里 -->
+            <div id="editor-error" class="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm font-sans">
+                <strong>编辑器库加载失败。</strong> 请检查网络是否能访问 <code>cdn.jsdelivr.net</code>，或刷新页面重试。
+            </div>
+
             <form id="addQuestionForm">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-                    <!-- Class Select -->
                     <div>
                         <label class="block text-gray-700 font-bold mb-2">Class</label>
                         <select id="classLevel" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
@@ -63,16 +46,12 @@
                             <option value="bbs1">BBS 1st Year</option>
                         </select>
                     </div>
-
-                    <!-- Subject Select -->
                     <div>
                         <label class="block text-gray-700 font-bold mb-2">Subject</label>
                         <select id="subject" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
                             <option value="" disabled selected>-- Select Class First --</option>
                         </select>
                     </div>
-
-                    <!-- Year Select (2083 included) -->
                     <div>
                         <label class="block text-gray-700 font-bold mb-2">Year</label>
                         <select id="year" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
@@ -86,13 +65,11 @@
                     </div>
                 </div>
 
-                <!-- Question Editor -->
                 <div class="mb-6">
                     <label class="block text-gray-700 font-bold mb-2">Question</label>
                     <textarea id="questionEditor"></textarea>
                 </div>
 
-                <!-- Answer Editor -->
                 <div class="mb-6">
                     <label class="block text-gray-700 font-bold mb-2">Answer</label>
                     <textarea id="answerEditor"></textarea>
@@ -106,99 +83,8 @@
         </div>
     </div>
 
-    <!-- SunEditor JS (pinned 3.4.3) -->
-    <script src="https://cdn.jsdelivr.net/npm/suneditor@3.4.3/dist/suneditor.min.js"></script>
-
-    <!-- Firebase Logic -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyDydTDF5_DOC3BDH6YAbkcNu_NT0qmRcTc",
-            authDomain: "nepplaygaming.firebaseapp.com",
-            projectId: "nepplaygaming",
-            storageBucket: "nepplaygaming.firebasestorage.app",
-            messagingSenderId: "893645645520",
-            appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-
-        // --- IMGBB UPLOAD HANDLER ---
-        const IMGBB_API_KEY = "7fd594c1045e0bf68e3cc293c7edcb88";
-
-        async function uploadToImgBB(file, uploadHandler) {
-            try {
-                const formData = new FormData();
-                formData.append('image', file);
-
-                const response = await fetch(
-                    `https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`,
-                    { method: 'POST', body: formData }
-                );
-
-                const data = await response.json();
-                if (!data.success) {
-                    throw new Error(data.error?.message || 'ImgBB upload failed');
-                }
-
-                uploadHandler({
-                    result: [
-                        {
-                            url: data.data.url,
-                            name: file.name,
-                            size: file.size
-                        }
-                    ]
-                });
-            } catch (error) {
-                console.error(error);
-                alert('Image upload failed: ' + error.message);
-                uploadHandler({ errorMessage: error.message });
-            }
-        }
-
-        // --- SUNEDITOR INITIALIZATION ---
-        function initEditors() {
-            // CRITICAL: SunEditor 3.x requires "plugins" when using toolbar buttons
-            if (typeof SUNEDITOR === 'undefined') {
-                console.error('SunEditor script did not load. Check the CDN link.');
-                alert('Editor library failed to load. Please refresh the page.');
-                return;
-            }
-
-            const editorConfig = {
-                width: '100%',
-                minHeight: '220px',
-                placeholder: 'Type or paste here...',
-                plugins: SUNEDITOR.plugins, // REQUIRED for image / table / link buttons
-                buttonList: [
-                    ['undo', 'redo'],
-                    ['bold', 'underline', 'italic', 'strike'],
-                    ['list'],
-                    ['align'],
-                    ['table', 'image', 'link'],
-                    ['removeFormat']
-                ],
-                tableStyle: {
-                    border: '1px solid #1e293b',
-                    width: '100%'
-                },
-                onImageUploadBefore: function (files, info, uploadHandler) {
-                    const file = files[0];
-                    if (!file) return false;
-                    uploadToImgBB(file, uploadHandler);
-                    return false;
-                }
-            };
-
-            window.questionEditor = SUNEDITOR.create('questionEditor', editorConfig);
-            window.answerEditor = SUNEDITOR.create('answerEditor', editorConfig);
-        }
-
-        // --- SMART SUBJECTS DATA ---
+    <!-- 1. 下拉逻辑放在普通 script 中，确保始终可用 -->
+    <script>
         const classSubjects = {
             'class10': [
                 { id: 'c10-math', name: 'Mathematics' },
@@ -242,32 +128,114 @@
         }
 
         classSelect.addEventListener('change', populateSubjects);
-        window.updateSubjectsDropdown = populateSubjects;
+        // 如果页面刷新后 Class 已有选中值，立即填充
+        if (classSelect.value) populateSubjects();
+    </script>
 
-        // --- CONTENT CHECK ---
+    <!-- 2. 加载 SunEditor（使用 jsdelivr，失败时尝试 unpkg） -->
+    <script src="https://cdn.jsdelivr.net/npm/suneditor@3.4.3/dist/suneditor.min.js"
+            onerror="this.onerror=null; this.src='https://unpkg.com/suneditor@3.4.3/dist/suneditor.min.js';"></script>
+
+    <!-- 3. Firebase 与编辑器初始化 -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDydTDF5_DOC3BDH6YAbkcNu_NT0qmRcTc",
+            authDomain: "nepplaygaming.firebaseapp.com",
+            projectId: "nepplaygaming",
+            storageBucket: "nepplaygaming.firebasestorage.app",
+            messagingSenderId: "893645645520",
+            appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const IMGBB_API_KEY = "7fd594c1045e0bf68e3cc293c7edcb88";
+
+        async function uploadToImgBB(file, uploadHandler) {
+            try {
+                const formData = new FormData();
+                formData.append('image', file);
+                const response = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, { method: 'POST', body: formData });
+                const data = await response.json();
+                if (!data.success) throw new Error(data.error?.message || 'ImgBB upload failed');
+                uploadHandler({ result: [{ url: data.data.url, name: file.name, size: file.size }] });
+            } catch (error) {
+                console.error(error);
+                alert('Image upload failed: ' + error.message);
+                uploadHandler({ errorMessage: error.message });
+            }
+        }
+
+        function initEditors() {
+            if (typeof SUNEDITOR === 'undefined') {
+                document.getElementById('editor-error').style.display = 'block';
+                console.error('SUNEDITOR is not defined. CDN blocked?');
+                return;
+            }
+
+            // 关键：CDN 构建把全部插件放在 SUNEDITOR.plugins 里
+            const allPlugins = SUNEDITOR.plugins;
+            if (!allPlugins) {
+                console.warn('SUNEDITOR.plugins is undefined. 尝试不传 plugins，但 image/table 可能失效。');
+            }
+
+            const editorConfig = {
+                width: '100%',
+                minHeight: '220px',
+                placeholder: 'Type or paste here...',
+                plugins: allPlugins || [],   // 显式传入全部插件
+                buttonList: [
+                    ['undo', 'redo'],
+                    ['bold', 'underline', 'italic', 'strike'],
+                    ['list'],
+                    ['align'],
+                    ['table', 'image', 'link'],
+                    ['removeFormat']
+                ],
+                tableStyle: { border: '1px solid #1e293b', width: '100%' },
+                onImageUploadBefore: function (files, info, uploadHandler) {
+                    const file = files[0];
+                    if (!file) return false;
+                    uploadToImgBB(file, uploadHandler);
+                    return false;
+                }
+            };
+
+            try {
+                window.questionEditor = SUNEDITOR.create('questionEditor', editorConfig);
+                window.answerEditor = SUNEDITOR.create('answerEditor', editorConfig);
+                console.log('SunEditor 初始化成功');
+            } catch (err) {
+                console.error('SunEditor 初始化失败:', err);
+                document.getElementById('editor-error').style.display = 'block';
+                document.getElementById('editor-error').innerHTML =
+                    `<strong>编辑器初始化失败：</strong> ${err.message}<br>请打开浏览器控制台（F12）查看详细错误。`;
+            }
+        }
+
         function hasContent(editor) {
             if (!editor) return false;
             const html = editor.getContents();
-            const text = html.replace(/<[^>]*>/g, '').trim();
-            return text.length > 0 || /<img|<table/i.test(html);
+            return html.replace(/<[^>]*>/g, '').trim().length > 0 || /<img|<table/i.test(html);
         }
 
-        // --- SAVE TO FIRESTORE ---
         const form = document.getElementById('addQuestionForm');
         const saveBtn = document.getElementById('saveBtn');
         const statusMsg = document.getElementById('statusMsg');
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
-
             if (!window.questionEditor || !window.answerEditor) {
-                statusMsg.textContent = "❌ Editor is not ready yet. Please refresh the page.";
+                statusMsg.textContent = "❌ 编辑器尚未就绪，请刷新页面重试。";
                 statusMsg.className = "mt-4 text-center font-bold text-red-600 block";
                 return;
             }
-
             if (!hasContent(window.questionEditor) || !hasContent(window.answerEditor)) {
-                statusMsg.textContent = "❌ Question and Answer cannot be empty.";
+                statusMsg.textContent = "❌ Question 和 Answer 不能为空。";
                 statusMsg.className = "mt-4 text-center font-bold text-red-600 block";
                 return;
             }
@@ -276,23 +244,17 @@
             saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Saving...';
             statusMsg.classList.add('hidden');
 
-            const classLevel = classSelect.value;
-            const subject = subjectSelect.value;
-            const year = document.getElementById('year').value;
-
             try {
                 await addDoc(collection(db, "ebook_questions"), {
-                    classLevel,
-                    subject,
-                    year,
+                    classLevel: classSelect.value,
+                    subject: subjectSelect.value,
+                    year: document.getElementById('year').value,
                     question: window.questionEditor.getContents(),
                     answer: window.answerEditor.getContents(),
                     createdAt: serverTimestamp()
                 });
-
                 statusMsg.textContent = "✅ Question added successfully!";
                 statusMsg.className = "mt-4 text-center font-bold text-green-600 block";
-
                 window.questionEditor.setContents('');
                 window.answerEditor.setContents('');
             } catch (error) {
@@ -304,7 +266,6 @@
             }
         });
 
-        // --- START EDITORS AFTER DOM IS READY ---
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', initEditors);
         } else {
