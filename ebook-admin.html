@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>eBook Admin Panel - Visual Table Builder & Images</title>
+    <title>eBook Admin Panel - Add, Edit, Delete Questions</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/suneditor@3.4.3/dist/suneditor.min.css" rel="stylesheet">
@@ -58,19 +58,30 @@
         <div class="flex justify-between items-center mb-8 bg-white p-6 rounded-xl shadow-sm border border-gray-200">
             <div>
                 <h1 class="text-2xl font-black text-gray-800">📚 Content Manager</h1>
-                <p class="text-gray-500 text-sm mt-1">Visual Table Builder • Images • Add & Delete Questions</p>
+                <p class="text-gray-500 text-sm mt-1">Visual Table Builder • Images • Add, Edit & Delete Questions</p>
             </div>
             <a href="reader.html" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition">
                 <i class="fa-solid fa-eye mr-2"></i> View eBook
             </a>
         </div>
 
-        <!-- ADD QUESTION CARD -->
-        <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 mb-8">
-            <div class="flex flex-wrap justify-between items-center gap-2 mb-6 border-b pb-2">
-                <h2 class="text-xl font-bold text-gray-800">Add New Question</h2>
+        <!-- ADD / EDIT QUESTION CARD -->
+        <div id="formCard" class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 mb-8">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-4 border-b pb-2">
+                <h2 id="formCardTitle" class="text-xl font-bold text-gray-800">Add New Question</h2>
                 <button type="button" id="loadSampleBtn" class="text-xs bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold px-3 py-2 rounded-lg border border-purple-300">
                     🧪 Load Sample Accounting Q&A (Test)
+                </button>
+            </div>
+
+            <!-- EDIT MODE BANNER -->
+            <div id="editBanner" class="hidden mb-6 p-4 bg-amber-50 border border-amber-300 rounded-xl flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-amber-900 text-sm font-bold">
+                    <i class="fa-solid fa-pen-to-square text-amber-600 text-lg"></i>
+                    <span id="editBannerText">Editing existing question...</span>
+                </div>
+                <button type="button" id="cancelEditBtn" class="bg-white hover:bg-gray-100 text-amber-900 border border-amber-300 text-xs font-bold px-3 py-1.5 rounded-lg">
+                    <i class="fa-solid fa-xmark mr-1"></i> Cancel Edit
                 </button>
             </div>
 
@@ -147,10 +158,10 @@
             <p id="statusMsg" class="mt-4 text-center font-bold hidden"></p>
         </div>
 
-        <!-- MANAGE / DELETE QUESTIONS CARD -->
+        <!-- MANAGE / EDIT / DELETE QUESTIONS CARD -->
         <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 mb-12">
-            <h2 class="text-xl font-bold text-gray-800 mb-2 border-b pb-2">🗑️ Manage & Delete Questions</h2>
-            <p class="text-sm text-gray-500 mb-4">Select Class, Subject, and Year to load saved questions, then delete any unwanted question.</p>
+            <h2 class="text-xl font-bold text-gray-800 mb-2 border-b pb-2">🛠️ Manage, Edit & Delete Questions</h2>
+            <p class="text-sm text-gray-500 mb-4">Select Class, Subject, and Year to load saved questions. Click <strong>Edit</strong> to fix any mistake or <strong>Delete</strong> to remove it.</p>
 
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
                 <select id="manageClass" class="border border-gray-300 rounded-lg px-3 py-2.5 text-sm">
@@ -211,7 +222,6 @@
                 <button type="button" onclick="clearVisualGrid()" class="text-xs bg-gray-200 text-gray-700 font-bold px-2.5 py-1.5 rounded ml-auto">Clear All</button>
             </div>
 
-            <!-- Dynamic Grid of Inputs -->
             <div id="visualGridContainer" class="overflow-x-auto max-h-[50vh] overflow-y-auto border border-gray-200 rounded-xl p-3 bg-gray-50 mb-5"></div>
 
             <div class="flex justify-end gap-3">
@@ -232,6 +242,7 @@
         window.activeEditorForImage = 'question';
         window.tableBuilderTarget = 'question';
         window.IMGBB_API_KEY = "7fd594c1045e0bf68e3cc293c7edcb88";
+        window.editingQuestionId = null;
 
         let gridData = [];
 
@@ -325,6 +336,55 @@
                     manageSubject.appendChild(opt);
                 });
             }
+        });
+
+        // --- EDIT MODE UI HELPERS ---
+        window.enterEditMode = function(id, item) {
+            window.editingQuestionId = id;
+
+            // Select class, subject, year
+            classSelect.value = item.classLevel || '';
+            populateSubjects();
+            subjectSelect.value = item.subject || '';
+            document.getElementById('year').value = item.year || '';
+
+            // Load HTML into editors
+            if (window.editors.question && window.editors.answer) {
+                window.editors.question.$.html.set(item.question || '');
+                window.editors.answer.$.html.set(item.answer || '');
+            }
+
+            // Update UI
+            document.getElementById('formCardTitle').innerText = 'Edit Question';
+            document.getElementById('saveBtn').innerHTML = '<i class="fa-solid fa-floppy-disk mr-2"></i> Update Question';
+            document.getElementById('editBanner').classList.remove('hidden');
+            document.getElementById('editBannerText').innerText = `Editing Question ID: ${id}`;
+
+            // Clear status
+            const statusMsg = document.getElementById('statusMsg');
+            statusMsg.classList.add('hidden');
+
+            // Scroll to form
+            document.getElementById('formCard').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        window.exitEditMode = function(clearEditors = true) {
+            window.editingQuestionId = null;
+            document.getElementById('formCardTitle').innerText = 'Add New Question';
+            document.getElementById('saveBtn').innerHTML = '<i class="fa-solid fa-plus mr-2"></i> Save Question';
+            document.getElementById('editBanner').classList.add('hidden');
+
+            if (clearEditors && window.editors.question && window.editors.answer) {
+                window.editors.question.$.html.set('');
+                window.editors.answer.$.html.set('');
+            }
+        };
+
+        document.getElementById('cancelEditBtn').addEventListener('click', () => {
+            exitEditMode(true);
+            const statusMsg = document.getElementById('statusMsg');
+            statusMsg.textContent = 'Edit cancelled.';
+            statusMsg.className = 'mt-4 text-center font-bold block text-gray-600';
         });
 
         // --- VISUAL TABLE BUILDER ---
@@ -448,7 +508,7 @@
             closeTableBuilder();
         };
 
-        // --- DIRECT IMAGE UPLOAD VIA IMGBB (auto-adds paragraph below image) ---
+        // --- DIRECT IMAGE UPLOAD VIA IMGBB ---
         const directImageInput = document.getElementById('directImageInput');
 
         window.triggerImageUpload = function(which) {
@@ -480,11 +540,9 @@
 
                 const imageUrl = data.data.url;
 
-                // Insert image + editable paragraph below it
                 const imgHTML = `<img src="${imageUrl}" alt="Uploaded Image" style="max-width:100%;height:auto;border-radius:8px;margin:10px 0;display:block;"><p><br></p>`;
                 insertHtmlIntoEditor(editor, imgHTML);
 
-                // Auto-focus cursor inside the new paragraph below the image
                 setTimeout(() => {
                     try {
                         editor.$.focusManager.focus();
@@ -516,6 +574,7 @@
             if (!window.editors.question || !window.editors.answer) {
                 return alert('Editors are still loading.');
             }
+            exitEditMode(false);
             classSelect.value = 'bbs1';
             populateSubjects();
             subjectSelect.value = 'mgt211';
@@ -551,10 +610,10 @@
     <script src="https://cdn.jsdelivr.net/npm/suneditor@3.4.3/dist/suneditor.min.js"
             onerror="this.onerror=null; this.src='https://unpkg.com/suneditor@3.4.3/dist/suneditor.min.js';"></script>
 
-    <!-- 3. Firebase + Editor + Delete Logic -->
+    <!-- 3. Firebase + Editor + Edit/Delete Logic -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-        import { getFirestore, collection, addDoc, deleteDoc, doc, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDydTDF5_DOC3BDH6YAbkcNu_NT0qmRcTc",
@@ -661,34 +720,59 @@
             if (!hasContent(window.editors.question) || !hasContent(window.editors.answer)) return showStatus('❌ Question and Answer cannot be empty.', 'text-red-600');
 
             saveBtn.disabled = true;
-            saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Saving...';
-            showStatus('⏳ Saving to Firestore...', 'text-blue-600');
+            const isEditing = !!window.editingQuestionId;
+            saveBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-2"></i> ${isEditing ? 'Updating...' : 'Saving...'}`;
+            showStatus(isEditing ? '⏳ Updating question in Firestore...' : '⏳ Saving to Firestore...', 'text-blue-600');
+
+            const questionHTML = window.editors.question.$.html.get();
+            const answerHTML = window.editors.answer.$.html.get();
 
             try {
-                await addDoc(collection(db, "ebook_questions"), {
-                    classLevel: classVal,
-                    subject: subjectVal,
-                    year: yearVal,
-                    question: window.editors.question.$.html.get(),
-                    answer: window.editors.answer.$.html.get(),
-                    createdAt: serverTimestamp()
-                });
-                showStatus('✅ Question added successfully!', 'text-green-600');
-                window.editors.question.$.html.set('');
-                window.editors.answer.$.html.set('');
+                if (isEditing) {
+                    const qDocRef = doc(db, "ebook_questions", window.editingQuestionId);
+                    await updateDoc(qDocRef, {
+                        classLevel: classVal,
+                        subject: subjectVal,
+                        year: yearVal,
+                        question: questionHTML,
+                        answer: answerHTML,
+                        updatedAt: serverTimestamp()
+                    });
+                    showStatus('✅ Question updated successfully!', 'text-green-600');
+                    exitEditMode(true);
+                    // Refresh manage list if loaded
+                    document.getElementById('loadQuestionsBtn').click();
+                } else {
+                    await addDoc(collection(db, "ebook_questions"), {
+                        classLevel: classVal,
+                        subject: subjectVal,
+                        year: yearVal,
+                        question: questionHTML,
+                        answer: answerHTML,
+                        createdAt: serverTimestamp()
+                    });
+                    showStatus('✅ Question added successfully!', 'text-green-600');
+                    window.editors.question.$.html.set('');
+                    window.editors.answer.$.html.set('');
+                }
             } catch (error) {
                 console.error(error);
                 showStatus('❌ Error: ' + error.message, 'text-red-600');
             } finally {
                 saveBtn.disabled = false;
-                saveBtn.innerHTML = '<i class="fa-solid fa-plus mr-2"></i> Save Question';
+                if (!window.editingQuestionId) {
+                    saveBtn.innerHTML = '<i class="fa-solid fa-plus mr-2"></i> Save Question';
+                } else {
+                    saveBtn.innerHTML = '<i class="fa-solid fa-floppy-disk mr-2"></i> Update Question';
+                }
             }
         });
 
-        // --- MANAGE / DELETE QUESTIONS ---
+        // --- MANAGE / EDIT / DELETE QUESTIONS ---
         const loadQuestionsBtn = document.getElementById('loadQuestionsBtn');
         const manageList = document.getElementById('manageList');
         const manageStatus = document.getElementById('manageStatus');
+        window.loadedQuestionsMap = {};
 
         loadQuestionsBtn.addEventListener('click', async () => {
             const c = document.getElementById('manageClass').value;
@@ -719,8 +803,12 @@
                 snap.forEach(d => items.push({ id: d.id, ...d.data() }));
                 items.sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
 
+                window.loadedQuestionsMap = {};
                 manageList.innerHTML = '';
+
                 items.forEach((item, idx) => {
+                    window.loadedQuestionsMap[item.id] = item;
+
                     const temp = document.createElement('div');
                     temp.innerHTML = item.question || '';
                     const preview = (temp.textContent || '').trim().slice(0, 110);
@@ -728,17 +816,33 @@
                     const row = document.createElement('div');
                     row.className = 'flex items-center justify-between gap-4 p-4 bg-gray-50 border border-gray-200 rounded-lg';
                     row.innerHTML = `
-                        <div class="text-sm text-gray-800">
+                        <div class="text-sm text-gray-800 flex-1 min-w-0">
                             <span class="font-bold text-indigo-700 mr-2">Q${idx + 1}.</span>
                             <span>${preview || '(Table/Image question)'}${(temp.textContent || '').trim().length > 110 ? '...' : ''}</span>
                         </div>
-                        <button type="button" class="delete-q-btn shrink-0 bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-2 rounded-lg" data-id="${item.id}">
-                            <i class="fa-solid fa-trash mr-1"></i> Delete
-                        </button>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" class="edit-q-btn bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-3 py-2 rounded-lg" data-id="${item.id}">
+                                <i class="fa-solid fa-pen mr-1"></i> Edit
+                            </button>
+                            <button type="button" class="delete-q-btn bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-2 rounded-lg" data-id="${item.id}">
+                                <i class="fa-solid fa-trash mr-1"></i> Delete
+                            </button>
+                        </div>
                     `;
                     manageList.appendChild(row);
                 });
 
+                // Attach Edit handlers
+                manageList.querySelectorAll('.edit-q-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.dataset.id;
+                        const item = window.loadedQuestionsMap[id];
+                        if (!item) return alert('Question data not found.');
+                        window.enterEditMode(id, item);
+                    });
+                });
+
+                // Attach Delete handlers
                 manageList.querySelectorAll('.delete-q-btn').forEach(btn => {
                     btn.addEventListener('click', async () => {
                         const id = btn.dataset.id;
@@ -747,7 +851,10 @@
                         btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
                         try {
                             await deleteDoc(doc(db, "ebook_questions", id));
-                            btn.closest('div').remove();
+                            btn.closest('div.flex').remove();
+                            if (window.editingQuestionId === id) {
+                                exitEditMode(true);
+                            }
                             manageStatus.textContent = '✅ Question deleted.';
                             manageStatus.className = 'mt-4 text-sm font-bold text-green-600 block';
                         } catch (err) {
