@@ -7,7 +7,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        /* ANTI-COPY & DRAG */
         body {
             -webkit-user-select: none;
             -ms-user-select: none;
@@ -18,7 +17,6 @@
         }
         img { pointer-events: none; -webkit-user-drag: none; }
 
-        /* DYNAMIC WATERMARK */
         .watermark-overlay {
             position: fixed; inset: 0; width: 100%; height: 100%;
             pointer-events: none; z-index: 9999;
@@ -29,12 +27,8 @@
             font-family: Arial, sans-serif;
             overflow: hidden;
         }
-        .watermark-overlay span {
-            padding: 12px 18px;
-            white-space: nowrap;
-        }
+        .watermark-overlay span { padding: 12px 18px; white-space: nowrap; }
 
-        /* BLUR OVERLAY */
         #focus-loss-overlay {
             display: none; position: fixed; inset: 0;
             background: rgba(15, 23, 42, 0.97); z-index: 10000;
@@ -43,7 +37,6 @@
             text-align: center; padding: 20px; cursor: pointer;
         }
 
-        /* STUDENT LOGIN MODAL */
         #student-gate {
             position: fixed; inset: 0; z-index: 10001;
             background: rgba(15, 23, 42, 0.96);
@@ -51,12 +44,8 @@
             padding: 16px;
         }
 
-        .reading-area {
-            max-width: 920px; margin: 0 auto; background: transparent;
-            min-height: 80vh;
-        }
+        .reading-area { max-width: 920px; margin: 0 auto; background: transparent; min-height: 80vh; }
 
-        /* PROFESSIONAL Q&A CARDS */
         .q-card {
             background: #ffffff;
             border: 1px solid #e2e8f0;
@@ -66,20 +55,15 @@
             margin-bottom: 16px;
         }
 
-        .question-content,
-        .answer-box {
+        .question-content, .answer-box {
             word-break: normal !important;
             overflow-wrap: break-word !important;
             hyphens: none;
         }
-
         .question-content {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 1rem;
-            line-height: 1.65;
-            color: #0f172a;
+            font-size: 1rem; line-height: 1.65; color: #0f172a;
         }
-
         .answer-box {
             background-color: #f0fdf4;
             border: 1px solid #bbf7d0;
@@ -87,88 +71,46 @@
             padding: 1.25rem;
             border-radius: 0 12px 12px 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #064e3b;
-            line-height: 1.65;
+            color: #064e3b; line-height: 1.65;
         }
-
         .answer-header {
-            font-size: 0.8rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: #047857;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            font-size: 0.8rem; font-weight: 800; text-transform: uppercase;
+            letter-spacing: 0.06em; color: #047857; margin-bottom: 10px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .question-content img, .answer-box img {
+            max-width: 100%; height: auto; border-radius: 8px;
+            margin: 12px 0; display: block; border: 1px solid #cbd5e1;
         }
 
-        .question-content img,
-        .answer-box img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 8px;
-            margin: 12px 0;
-            display: block;
-            border: 1px solid #cbd5e1;
-        }
-
-        /* RESPONSIVE TABLE WRAPPER (Fixes mid-word breaking on mobile) */
         .table-responsive {
-            width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            margin: 14px 0;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            background: #ffffff;
+            width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+            margin: 14px 0; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff;
         }
-
-        .question-content table,
-        .answer-box table {
-            display: table !important;
-            width: 100% !important;
-            min-width: 500px; /* Ensures columns stay readable and scroll horizontally on phones */
-            border-collapse: collapse !important;
-            table-layout: auto !important;
-            background: #ffffff !important;
-            font-size: 0.93rem;
+        .question-content table, .answer-box table {
+            display: table !important; width: 100% !important; min-width: 500px;
+            border-collapse: collapse !important; table-layout: auto !important;
+            background: #fff !important; font-size: 0.93rem;
         }
-
-        .question-content tbody,
-        .answer-box tbody { display: table-row-group !important; }
-        .question-content tr,
-        .answer-box tr { display: table-row !important; }
-
-        .question-content td,
-        .question-content th,
-        .answer-box td,
-        .answer-box th {
-            display: table-cell !important;
-            border: 1px solid #cbd5e1 !important;
-            padding: 10px 12px !important;
-            text-align: left !important;
-            vertical-align: top !important;
-            min-width: 110px !important;
-            color: #0f172a !important;
-            white-space: normal !important;
-            word-break: normal !important;
-            overflow-wrap: break-word !important;
+        .question-content tbody, .answer-box tbody { display: table-row-group !important; }
+        .question-content tr, .answer-box tr { display: table-row !important; }
+        .question-content td, .question-content th,
+        .answer-box td, .answer-box th {
+            display: table-cell !important; border: 1px solid #cbd5e1 !important;
+            padding: 10px 12px !important; text-align: left !important;
+            vertical-align: top !important; min-width: 110px !important;
+            color: #0f172a !important; white-space: normal !important;
+            word-break: normal !important; overflow-wrap: break-word !important;
         }
-
-        .question-content th,
-        .answer-box th {
-            background-color: #f1f5f9 !important;
-            font-weight: 700 !important;
+        .question-content th, .answer-box th {
+            background-color: #f1f5f9 !important; font-weight: 700 !important;
         }
     </style>
 </head>
 <body class="bg-slate-100">
 
-    <!-- Dynamic Watermark -->
     <div class="watermark-overlay" id="watermark"></div>
 
-    <!-- Focus Loss Security Overlay -->
     <div id="focus-loss-overlay">
         <i class="fa-solid fa-eye-slash text-6xl mb-4 text-red-500"></i>
         <h1 class="text-3xl font-bold mb-2 font-sans">Screen Hidden for Security</h1>
@@ -183,7 +125,7 @@
                     <i class="fa-solid fa-user-shield"></i>
                 </div>
                 <h2 class="text-2xl font-black text-slate-900">Student Verification</h2>
-                <p class="text-slate-500 text-sm mt-1">Enter your name and email to access premium eBooks. Your email will be watermarked on all pages.</p>
+                <p class="text-slate-500 text-sm mt-1">Enter the <strong>email you paid with</strong> to unlock your purchased class. Your email will be watermarked on every page.</p>
             </div>
 
             <form id="studentLoginForm" class="space-y-4">
@@ -193,12 +135,13 @@
                            class="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Student Email</label>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Paid Student Email</label>
                     <input type="email" id="studentEmailInput" required placeholder="student@example.com"
                            class="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500">
                 </div>
-                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-3 rounded-lg transition shadow-md">
-                    <i class="fa-solid fa-unlock mr-2"></i> Continue to Library
+                <p id="loginErrorMsg" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-lg p-3"></p>
+                <button type="submit" id="loginSubmitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-3 rounded-lg transition shadow-md">
+                    <i class="fa-solid fa-unlock mr-2"></i> Verify & Continue
                 </button>
             </form>
         </div>
@@ -212,8 +155,8 @@
                 <span class="font-black text-slate-800 hidden sm:block">Premium Academy</span>
             </div>
             <div class="flex items-center gap-3">
-                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200 hidden md:inline-flex items-center">
-                    <i class="fa-solid fa-circle-check mr-1"></i> Premium Unlocked
+                <span id="accessBadge" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200 hidden md:inline-flex items-center">
+                    <i class="fa-solid fa-circle-check mr-1"></i> <span id="accessBadgeText">Premium Unlocked</span>
                 </span>
                 <div class="text-right">
                     <div id="navStudentName" class="text-xs font-bold text-slate-800 leading-tight">Student</div>
@@ -227,19 +170,21 @@
         </div>
     </nav>
 
-    <!-- MAIN CONTAINER -->
     <div class="pt-24 pb-20 px-4 max-w-7xl mx-auto">
 
         <!-- VIEW 1: CLASS SELECTION -->
         <div id="view-classes">
             <div class="text-center mb-10">
                 <h1 class="text-3xl font-black text-slate-900 font-sans mb-2">Welcome to Your Premium Library</h1>
-                <p class="text-slate-500 font-sans max-w-2xl mx-auto">Select your class below to access complete syllabus notes, year-wise Old is Gold solutions, and exam-focused materials.</p>
+                <p class="text-slate-500 font-sans max-w-2xl mx-auto">Select your unlocked class below to access complete syllabus notes and year-wise Old is Gold solutions.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <!-- Class 10 -->
-                <div onclick="openClass('class10', 'Class 10 (SEE)')" class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group text-center">
+                <div id="card-class10" onclick="openClass('class10', 'Class 10 (SEE)')" class="relative bg-white rounded-2xl p-8 shadow-sm border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group text-center">
+                    <div id="lock-class10" class="hidden absolute top-4 right-4 bg-slate-800 text-white text-xs font-bold px-2.5 py-1 rounded-full">
+                        <i class="fa-solid fa-lock mr-1"></i> Locked
+                    </div>
                     <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-full flex items-center justify-center text-3xl mb-6 mx-auto group-hover:scale-110 transition-transform shadow-lg"><i class="fa-solid fa-child"></i></div>
                     <h3 class="font-black text-2xl text-slate-900 font-sans mb-2">Class 10</h3>
                     <p class="font-bold text-blue-600 font-sans text-sm mb-4">SEE Preparation</p>
@@ -247,7 +192,10 @@
                 </div>
 
                 <!-- Class 11 & 12 -->
-                <div onclick="openClass('class11_12', 'Class 11 & 12')" class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 hover:border-emerald-500 hover:shadow-md cursor-pointer transition-all duration-200 group text-center">
+                <div id="card-class11_12" onclick="openClass('class11_12', 'Class 11 & 12')" class="relative bg-white rounded-2xl p-8 shadow-sm border border-slate-200 hover:border-emerald-500 hover:shadow-md cursor-pointer transition-all duration-200 group text-center">
+                    <div id="lock-class11_12" class="hidden absolute top-4 right-4 bg-slate-800 text-white text-xs font-bold px-2.5 py-1 rounded-full">
+                        <i class="fa-solid fa-lock mr-1"></i> Locked
+                    </div>
                     <div class="w-20 h-20 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white rounded-full flex items-center justify-center text-3xl mb-6 mx-auto group-hover:scale-110 transition-transform shadow-lg"><i class="fa-solid fa-user-graduate"></i></div>
                     <h3 class="font-black text-2xl text-slate-900 font-sans mb-2">Class 11 & 12</h3>
                     <p class="font-bold text-emerald-600 font-sans text-sm mb-4">Science & Management</p>
@@ -255,7 +203,10 @@
                 </div>
 
                 <!-- BBS 1st Year -->
-                <div onclick="openClass('bbs1', 'BBS 1st Year')" class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 hover:border-amber-500 hover:shadow-md cursor-pointer transition-all duration-200 group text-center">
+                <div id="card-bbs1" onclick="openClass('bbs1', 'BBS 1st Year')" class="relative bg-white rounded-2xl p-8 shadow-sm border border-slate-200 hover:border-amber-500 hover:shadow-md cursor-pointer transition-all duration-200 group text-center">
+                    <div id="lock-bbs1" class="hidden absolute top-4 right-4 bg-slate-800 text-white text-xs font-bold px-2.5 py-1 rounded-full">
+                        <i class="fa-solid fa-lock mr-1"></i> Locked
+                    </div>
                     <div class="w-20 h-20 bg-gradient-to-br from-amber-500 to-orange-500 text-white rounded-full flex items-center justify-center text-3xl mb-6 mx-auto group-hover:scale-110 transition-transform shadow-lg"><i class="fa-solid fa-building-columns"></i></div>
                     <h3 class="font-black text-2xl text-slate-900 font-sans mb-2">BBS 1st Year</h3>
                     <p class="font-bold text-amber-600 font-sans text-sm mb-4">Tribhuvan University</p>
@@ -361,7 +312,7 @@
     <!-- APP LOGIC -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-        import { getFirestore, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+        import { getFirestore, collection, query, where, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDydTDF5_DOC3BDH6YAbkcNu_NT0qmRcTc",
@@ -369,7 +320,7 @@
             projectId: "nepplaygaming",
             storageBucket: "nepplaygaming.firebasestorage.app",
             messagingSenderId: "893645645520",
-            appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5"
+            appId: "1:893645645520:web:09d4cb4069dae55d6ee4d5"
         };
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
@@ -400,8 +351,33 @@
 
         let currentClassId = '', currentClassName = '';
         let currentSubjectId = '', currentSubjectName = '';
+        let studentAllowedClass = ''; // 'bbs1', 'class10', 'class11_12', or 'all'
+
+        function isClassAllowed(classId) {
+            if (studentAllowedClass === 'all') return true;
+            return studentAllowedClass === classId;
+        }
+
+        function updateClassCardsLockState() {
+            ['class10', 'class11_12', 'bbs1'].forEach(id => {
+                const lockEl = document.getElementById(`lock-${id}`);
+                const cardEl = document.getElementById(`card-${id}`);
+                if (!lockEl || !cardEl) return;
+                if (isClassAllowed(id)) {
+                    lockEl.classList.add('hidden');
+                    cardEl.classList.remove('opacity-60');
+                } else {
+                    lockEl.classList.remove('hidden');
+                    cardEl.classList.add('opacity-60');
+                }
+            });
+        }
 
         window.openClass = function(id, name) {
+            if (!isClassAllowed(id)) {
+                alert('🔒 This class is locked. You have not purchased access for this class. Please contact admin on WhatsApp to unlock it.');
+                return;
+            }
             currentClassId = id; currentClassName = name;
             document.getElementById('view-classes').classList.add('hidden');
             document.getElementById('view-subjects').classList.remove('hidden');
@@ -432,7 +408,6 @@
             window.scrollTo(0, 0);
         };
 
-        // Wrap all tables inside responsive scroll wrappers & prevent mid-word breaks
         function wrapTablesResponsive(container) {
             container.querySelectorAll('table').forEach(table => {
                 if (!table.parentElement.classList.contains('table-responsive')) {
@@ -515,7 +490,6 @@
             window.scrollTo(0, 0);
         };
 
-        // Toggle single answer
         window.toggleAnswer = function(btn) {
             const card = btn.closest('.q-card');
             if (!card) return;
@@ -541,7 +515,6 @@
             }
         };
 
-        // Toggle all answers
         window.toggleAllAnswers = function(show) {
             document.querySelectorAll('.q-card').forEach(card => {
                 const wrapper = card.querySelector('.answer-wrapper');
@@ -585,16 +558,26 @@
             window.scrollTo(0, 0);
         };
 
-        // --- STUDENT IDENTITY & DYNAMIC WATERMARK ---
+        // --- STUDENT VERIFICATION & WATERMARK ---
         let studentName = localStorage.getItem('ebook_student_name') || '';
         let studentEmail = localStorage.getItem('ebook_student_email') || '';
         const studentGate = document.getElementById('student-gate');
         const watermarkDiv = document.getElementById('watermark');
+        const loginErrorMsg = document.getElementById('loginErrorMsg');
+        const loginSubmitBtn = document.getElementById('loginSubmitBtn');
 
         function updateWatermark() {
             if (!studentEmail) return;
             document.getElementById('navStudentName').innerText = studentName || 'Student';
             document.getElementById('navStudentEmail').innerText = studentEmail;
+
+            const badgeMap = {
+                'bbs1': 'BBS 1st Year Unlocked',
+                'class10': 'Class 10 Unlocked',
+                'class11_12': 'Class 11 & 12 Unlocked',
+                'all': 'All Classes Unlocked'
+            };
+            document.getElementById('accessBadgeText').innerText = badgeMap[studentAllowedClass] || 'Premium Unlocked';
 
             let watermarkHTML = '';
             const label = `${studentEmail} • ${studentName || 'Student'} • DO NOT COPY`;
@@ -604,31 +587,88 @@
             watermarkDiv.innerHTML = watermarkHTML;
         }
 
-        function checkStudentSession() {
-            if (studentName && studentEmail) {
-                studentGate.style.display = 'none';
-                updateWatermark();
-            } else {
-                studentGate.style.display = 'flex';
-                watermarkDiv.innerHTML = '';
+        async function verifyStudentWithFirestore(nameVal, emailVal) {
+            const emailLower = emailVal.trim().toLowerCase();
+            const stuRef = doc(db, "paid_students", emailLower);
+            const stuSnap = await getDoc(stuRef);
+
+            if (!stuSnap.exists()) {
+                return { ok: false, message: '❌ This email is not activated yet. Please pay via QR on WhatsApp and send your payment screenshot to get access.' };
             }
+
+            const data = stuSnap.data();
+            if (data.active === false) {
+                return { ok: false, message: '❌ Your access is currently inactive. Please contact admin on WhatsApp.' };
+            }
+
+            studentName = nameVal || data.name || 'Student';
+            studentEmail = emailLower;
+            studentAllowedClass = data.classLevel || 'bbs1';
+
+            localStorage.setItem('ebook_student_name', studentName);
+            localStorage.setItem('ebook_student_email', studentEmail);
+            localStorage.setItem('ebook_allowed_class', studentAllowedClass);
+
+            return { ok: true };
         }
 
-        document.getElementById('studentLoginForm').addEventListener('submit', (e) => {
+        async function checkStudentSession() {
+            if (studentName && studentEmail) {
+                // Re-verify with Firestore on every page load so revoked users are blocked
+                try {
+                    const res = await verifyStudentWithFirestore(studentName, studentEmail);
+                    if (res.ok) {
+                        studentGate.style.display = 'none';
+                        updateWatermark();
+                        updateClassCardsLockState();
+                        return;
+                    } else {
+                        localStorage.removeItem('ebook_student_name');
+                        localStorage.removeItem('ebook_student_email');
+                        localStorage.removeItem('ebook_allowed_class');
+                    }
+                } catch (err) {
+                    console.error('Verification error:', err);
+                }
+            }
+            studentGate.style.display = 'flex';
+            watermarkDiv.innerHTML = '';
+        }
+
+        document.getElementById('studentLoginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            loginErrorMsg.classList.add('hidden');
             const nameVal = document.getElementById('studentNameInput').value.trim();
             const emailVal = document.getElementById('studentEmailInput').value.trim();
             if (!nameVal || !emailVal) return;
-            studentName = nameVal;
-            studentEmail = emailVal;
-            localStorage.setItem('ebook_student_name', studentName);
-            localStorage.setItem('ebook_student_email', studentEmail);
-            checkStudentSession();
+
+            loginSubmitBtn.disabled = true;
+            loginSubmitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Verifying...';
+
+            try {
+                const res = await verifyStudentWithFirestore(nameVal, emailVal);
+                if (!res.ok) {
+                    loginErrorMsg.textContent = res.message;
+                    loginErrorMsg.classList.remove('hidden');
+                    return;
+                }
+                studentGate.style.display = 'none';
+                updateWatermark();
+                updateClassCardsLockState();
+            } catch (err) {
+                console.error(err);
+                loginErrorMsg.textContent = '❌ Verification failed: ' + err.message;
+                loginErrorMsg.classList.remove('hidden');
+            } finally {
+                loginSubmitBtn.disabled = false;
+                loginSubmitBtn.innerHTML = '<i class="fa-solid fa-unlock mr-2"></i> Verify & Continue';
+            }
         });
 
         window.switchStudent = function() {
             localStorage.removeItem('ebook_student_name');
             localStorage.removeItem('ebook_student_email');
+            localStorage.removeItem('ebook_allowed_class');
             document.getElementById('studentNameInput').value = '';
             document.getElementById('studentEmailInput').value = '';
             studentGate.style.display = 'flex';
