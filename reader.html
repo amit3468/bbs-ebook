@@ -7,171 +7,225 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        /* 🚨 ANTI-COPY & DRAG CSS */
+        /* ANTI-COPY & DRAG */
         body {
             -webkit-user-select: none;
             -ms-user-select: none;
             user-select: none;
             -webkit-touch-callout: none;
-            background-color: #f8f9fa;
-            font-family: 'Georgia', serif;
+            background-color: #f1f5f9;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
         }
         img { pointer-events: none; -webkit-user-drag: none; }
 
-        /* Hide default summary arrow */
         summary::-webkit-details-marker { display: none; }
         summary { list-style: none; }
 
-        /* 🚨 WATERMARK CSS */
+        /* DYNAMIC WATERMARK */
         .watermark-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            position: fixed; inset: 0; width: 100%; height: 100%;
             pointer-events: none; z-index: 9999;
             display: flex; flex-wrap: wrap;
             justify-content: space-around; align-content: space-around;
-            opacity: 0.06; transform: rotate(-30deg);
-            font-size: 24px; font-weight: bold; color: #000;
+            opacity: 0.08; transform: rotate(-25deg);
+            font-size: 18px; font-weight: 700; color: #0f172a;
             font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+        .watermark-overlay span {
+            padding: 12px 18px;
+            white-space: nowrap;
         }
 
-        /* 🚨 BLUR OVERLAY */
+        /* BLUR OVERLAY */
         #focus-loss-overlay {
             display: none; position: fixed; inset: 0;
-            background: rgba(0, 0, 0, 0.95); z-index: 10000;
+            background: rgba(15, 23, 42, 0.97); z-index: 10000;
             color: white; flex-direction: column;
             align-items: center; justify-content: center;
             text-align: center; padding: 20px; cursor: pointer;
         }
-        
-        .reading-area {
-            max-width: 900px; margin: 0 auto; background: white;
-            padding: 24px; sm:padding: 40px;
-            box-shadow: 0 0 20px rgba(0,0,0,0.05);
-            border-radius: 12px; min-height: 80vh;
-        }
-        
-        .answer-box {
-            background-color: #ecfdf5;
-            border-left: 4px solid #10b981;
-            padding: 1rem;
-            margin: 0;
-            border-radius: 0 8px 8px 0;
-            font-family: 'Segoe UI', sans-serif;
-            color: #065f46;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
+
+        /* STUDENT LOGIN MODAL */
+        #student-gate {
+            position: fixed; inset: 0; z-index: 10001;
+            background: rgba(15, 23, 42, 0.96);
+            display: flex; align-items: center; justify-content: center;
+            padding: 16px;
         }
 
-        /* 🚨 RICH TEXT STYLING (TABLES & IMAGES) */
+        .reading-area {
+            max-width: 920px; margin: 0 auto; background: transparent;
+            min-height: 80vh;
+        }
+
+        /* PROFESSIONAL Q&A CARDS */
+        .q-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
         .question-content,
-        .answer-box,
-        summary {
-            word-wrap: break-word;
-            overflow-wrap: anywhere;
+        .answer-box {
+            word-break: normal !important;
+            overflow-wrap: break-word !important;
+            hyphens: none;
         }
 
         .question-content {
-            min-width: 0;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-weight: 600;
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #0f172a;
         }
 
-        .answer-box img,
+        .answer-box {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-left: 5px solid #10b981;
+            padding: 1.25rem;
+            border-radius: 0 12px 12px 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #064e3b;
+            line-height: 1.65;
+        }
+
+        .answer-header {
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #047857;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
         .question-content img,
-        summary img {
+        .answer-box img {
             max-width: 100%;
             height: auto;
             border-radius: 8px;
-            margin: 10px 0;
-            display: block;
-        }
-
-        /* Wrapper around inserted tables (if present) */
-        .ql-table-wrapper {
             margin: 12px 0;
+            display: block;
+            border: 1px solid #cbd5e1;
         }
 
-        .table-scroll {
+        /* RESPONSIVE TABLE WRAPPER (Fixes mid-word breaking on mobile) */
+        .table-responsive {
             width: 100%;
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
+            margin: 14px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #ffffff;
         }
 
-        /* Exam-paper style table (Question + Answer) */
-        summary table,
         .question-content table,
-        .answer-box table,
-        table.exam-table {
+        .answer-box table {
             display: table !important;
             width: 100% !important;
+            min-width: 460px; /* Ensures columns stay readable and scroll horizontally on phones */
             border-collapse: collapse !important;
             table-layout: auto !important;
-            margin: 12px 0 !important;
             background: #ffffff !important;
-            font-size: 0.95rem;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 0.93rem;
         }
 
-        summary tbody,
         .question-content tbody,
         .answer-box tbody { display: table-row-group !important; }
-
-        summary tr,
         .question-content tr,
         .answer-box tr { display: table-row !important; }
 
-        summary td, summary th,
-        .question-content td, .question-content th,
-        .answer-box td, .answer-box th,
-        table.exam-table td, table.exam-table th {
+        .question-content td,
+        .question-content th,
+        .answer-box td,
+        .answer-box th {
             display: table-cell !important;
-            border: 1px solid #1e293b !important;
-            padding: 8px 10px !important;
+            border: 1px solid #cbd5e1 !important;
+            padding: 10px 12px !important;
             text-align: left !important;
             vertical-align: top !important;
-            min-width: 75px !important;
-            color: #111827 !important;
-            background-color: #ffffff;
+            min-width: 110px !important;
+            color: #0f172a !important;
+            white-space: normal !important;
+            word-break: normal !important;
+            overflow-wrap: break-word !important;
         }
 
-        summary th,
         .question-content th,
-        .answer-box th,
-        table.exam-table th {
+        .answer-box th {
             background-color: #f1f5f9 !important;
             font-weight: 700 !important;
         }
-
-        /* Paragraphs inside editors */
-        .question-content p,
-        .answer-box p {
-            margin: 6px 0;
-        }
     </style>
 </head>
-<body class="bg-gray-100">
+<body class="bg-slate-100">
 
+    <!-- Dynamic Watermark -->
     <div class="watermark-overlay" id="watermark"></div>
 
+    <!-- Focus Loss Security Overlay -->
     <div id="focus-loss-overlay">
         <i class="fa-solid fa-eye-slash text-6xl mb-4 text-red-500"></i>
         <h1 class="text-3xl font-bold mb-2 font-sans">Screen Hidden for Security</h1>
         <p class="text-gray-400 font-sans">Tap anywhere to continue reading.</p>
     </div>
 
+    <!-- STUDENT LOGIN GATE -->
+    <div id="student-gate">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-7 font-sans">
+            <div class="text-center mb-5">
+                <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-3">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <h2 class="text-2xl font-black text-slate-900">Student Verification</h2>
+                <p class="text-slate-500 text-sm mt-1">Enter your name and email to access premium eBooks. Your email will be watermarked on all pages.</p>
+            </div>
+
+            <form id="studentLoginForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+                    <input type="text" id="studentNameInput" required placeholder="e.g. Sita Sharma"
+                           class="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Student Email</label>
+                    <input type="email" id="studentEmailInput" required placeholder="student@example.com"
+                           class="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-3 rounded-lg transition shadow-md">
+                    <i class="fa-solid fa-unlock mr-2"></i> Continue to Library
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- Top Navigation -->
-    <nav class="bg-white border-b border-gray-200 fixed w-full top-0 z-50">
+    <nav class="bg-white border-b border-slate-200 fixed w-full top-0 z-50 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between font-sans">
             <div class="flex items-center gap-3">
                 <i class="fa-solid fa-graduation-cap text-blue-600 text-xl"></i>
-                <span class="font-bold text-gray-800 hidden sm:block">Premium Academy</span>
+                <span class="font-black text-slate-800 hidden sm:block">Premium Academy</span>
             </div>
-            <div class="flex items-center gap-4">
-                <span class="text-xs font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full border border-green-200 hidden sm:block">
+            <div class="flex items-center gap-3">
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200 hidden md:inline-flex items-center">
                     <i class="fa-solid fa-circle-check mr-1"></i> Premium Unlocked
                 </span>
-                <a href="index.html" class="text-gray-500 hover:text-red-500"><i class="fa-solid fa-right-from-bracket"></i></a>
+                <div class="text-right">
+                    <div id="navStudentName" class="text-xs font-bold text-slate-800 leading-tight">Student</div>
+                    <div id="navStudentEmail" class="text-[11px] text-blue-600 font-semibold leading-tight">student@example.com</div>
+                </div>
+                <button onclick="switchStudent()" title="Switch Student" class="text-slate-400 hover:text-blue-600 px-2">
+                    <i class="fa-solid fa-user-pen"></i>
+                </button>
+                <a href="index.html" class="text-slate-400 hover:text-red-500 px-1"><i class="fa-solid fa-right-from-bracket"></i></a>
             </div>
         </div>
     </nav>
@@ -179,120 +233,125 @@
     <!-- MAIN CONTAINER -->
     <div class="pt-24 pb-20 px-4 max-w-7xl mx-auto">
 
-        <!-- ========================================== -->
-        <!-- VIEW 1: CLASS SELECTION (LANDING PAGE)     -->
-        <!-- ========================================== -->
+        <!-- VIEW 1: CLASS SELECTION -->
         <div id="view-classes">
             <div class="text-center mb-10">
-                <h1 class="text-3xl font-black text-gray-900 font-sans mb-2">Welcome to Your Premium Library</h1>
-                <p class="text-gray-500 font-sans max-w-2xl mx-auto">Select your class below to access complete syllabus notes, year-wise Old is Gold solutions, and exam-focused materials.</p>
+                <h1 class="text-3xl font-black text-slate-900 font-sans mb-2">Welcome to Your Premium Library</h1>
+                <p class="text-slate-500 font-sans max-w-2xl mx-auto">Select your class below to access complete syllabus notes, year-wise Old is Gold solutions, and exam-focused materials.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <!-- Class 10 -->
-                <div onclick="openClass('class10', 'Class 10 (SEE)')" class="bg-white rounded-2xl p-8 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group text-center">
+                <div onclick="openClass('class10', 'Class 10 (SEE)')" class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group text-center">
                     <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-full flex items-center justify-center text-3xl mb-6 mx-auto group-hover:scale-110 transition-transform shadow-lg"><i class="fa-solid fa-child"></i></div>
-                    <h3 class="font-black text-2xl text-gray-900 font-sans mb-2">Class 10</h3>
+                    <h3 class="font-black text-2xl text-slate-900 font-sans mb-2">Class 10</h3>
                     <p class="font-bold text-blue-600 font-sans text-sm mb-4">SEE Preparation</p>
-                    <p class="text-sm text-gray-500 font-sans">Complete notes, solutions, and past papers for all SEE subjects.</p>
+                    <p class="text-sm text-slate-500 font-sans">Complete notes, solutions, and past papers for all SEE subjects.</p>
                 </div>
 
                 <!-- Class 11 & 12 -->
-                <div onclick="openClass('class11_12', 'Class 11 & 12')" class="bg-white rounded-2xl p-8 shadow-sm border border-gray-200 hover:border-green-500 hover:shadow-md cursor-pointer transition-all duration-200 group text-center">
-                    <div class="w-20 h-20 bg-gradient-to-br from-green-500 to-green-600 text-white rounded-full flex items-center justify-center text-3xl mb-6 mx-auto group-hover:scale-110 transition-transform shadow-lg"><i class="fa-solid fa-user-graduate"></i></div>
-                    <h3 class="font-black text-2xl text-gray-900 font-sans mb-2">Class 11 & 12</h3>
-                    <p class="font-bold text-green-600 font-sans text-sm mb-4">Science & Management</p>
-                    <p class="text-sm text-gray-500 font-sans">Comprehensive guides for Physics, Chemistry, Accounts, and more.</p>
+                <div onclick="openClass('class11_12', 'Class 11 & 12')" class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 hover:border-emerald-500 hover:shadow-md cursor-pointer transition-all duration-200 group text-center">
+                    <div class="w-20 h-20 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white rounded-full flex items-center justify-center text-3xl mb-6 mx-auto group-hover:scale-110 transition-transform shadow-lg"><i class="fa-solid fa-user-graduate"></i></div>
+                    <h3 class="font-black text-2xl text-slate-900 font-sans mb-2">Class 11 & 12</h3>
+                    <p class="font-bold text-emerald-600 font-sans text-sm mb-4">Science & Management</p>
+                    <p class="text-sm text-slate-500 font-sans">Comprehensive guides for Physics, Chemistry, Accounts, and more.</p>
                 </div>
 
                 <!-- BBS 1st Year -->
-                <div onclick="openClass('bbs1', 'BBS 1st Year')" class="bg-white rounded-2xl p-8 shadow-sm border border-gray-200 hover:border-yellow-500 hover:shadow-md cursor-pointer transition-all duration-200 group text-center">
-                    <div class="w-20 h-20 bg-gradient-to-br from-yellow-500 to-orange-500 text-white rounded-full flex items-center justify-center text-3xl mb-6 mx-auto group-hover:scale-110 transition-transform shadow-lg"><i class="fa-solid fa-building-columns"></i></div>
-                    <h3 class="font-black text-2xl text-gray-900 font-sans mb-2">BBS 1st Year</h3>
-                    <p class="font-bold text-yellow-600 font-sans text-sm mb-4">Tribhuvan University</p>
-                    <p class="text-sm text-gray-500 font-sans">Old is Gold solutions for MGT 201, 202, 203, 211, and 213.</p>
+                <div onclick="openClass('bbs1', 'BBS 1st Year')" class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 hover:border-amber-500 hover:shadow-md cursor-pointer transition-all duration-200 group text-center">
+                    <div class="w-20 h-20 bg-gradient-to-br from-amber-500 to-orange-500 text-white rounded-full flex items-center justify-center text-3xl mb-6 mx-auto group-hover:scale-110 transition-transform shadow-lg"><i class="fa-solid fa-building-columns"></i></div>
+                    <h3 class="font-black text-2xl text-slate-900 font-sans mb-2">BBS 1st Year</h3>
+                    <p class="font-bold text-amber-600 font-sans text-sm mb-4">Tribhuvan University</p>
+                    <p class="text-sm text-slate-500 font-sans">Old is Gold solutions for MGT 201, 202, 203, 211, and 213.</p>
                 </div>
             </div>
         </div>
 
-        <!-- ========================================== -->
-        <!-- VIEW 2: SUBJECT SELECTION                  -->
-        <!-- ========================================== -->
+        <!-- VIEW 2: SUBJECT SELECTION -->
         <div id="view-subjects" class="hidden">
             <div class="mb-6">
-                <button onclick="backToClasses()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg font-sans flex items-center gap-2 transition">
+                <button onclick="backToClasses()" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold py-2 px-4 rounded-lg font-sans flex items-center gap-2 transition">
                     <i class="fa-solid fa-arrow-left"></i> Back to Classes
                 </button>
             </div>
 
             <div class="text-center mb-10">
-                <h1 id="subjectViewTitle" class="text-3xl font-black text-gray-900 font-sans mb-2">Class Name</h1>
-                <p class="text-gray-500 font-sans">Select a subject to view the year-wise solutions.</p>
+                <h1 id="subjectViewTitle" class="text-3xl font-black text-slate-900 font-sans mb-2">Class Name</h1>
+                <p class="text-slate-500 font-sans">Select a subject to view the year-wise solutions.</p>
             </div>
 
-            <!-- Dynamic Subject Grid -->
-            <div id="subjectGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Subjects injected here via JS -->
-            </div>
+            <div id="subjectGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
 
-        <!-- ========================================== -->
-        <!-- VIEW 3: YEAR SELECTION                     -->
-        <!-- ========================================== -->
+        <!-- VIEW 3: YEAR SELECTION -->
         <div id="view-years" class="hidden">
             <div class="mb-6">
-                <button onclick="backToSubjects()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg font-sans flex items-center gap-2 transition">
+                <button onclick="backToSubjects()" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold py-2 px-4 rounded-lg font-sans flex items-center gap-2 transition">
                     <i class="fa-solid fa-arrow-left"></i> Back to Subjects
                 </button>
             </div>
 
             <div class="text-center mb-10">
-                <h1 id="yearViewTitle" class="text-3xl font-black text-gray-900 font-sans mb-2">Subject Name</h1>
-                <p class="text-gray-500 font-sans">Select a year to view the Old is Gold Questions & Answers.</p>
+                <h1 id="yearViewTitle" class="text-3xl font-black text-slate-900 font-sans mb-2">Subject Name</h1>
+                <p class="text-slate-500 font-sans">Select a year to view the Old is Gold Questions & Answers.</p>
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-5 gap-4 max-w-5xl mx-auto">
-                <div onclick="openYear('2079')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-8 shadow-sm border border-yellow-200 hover:border-yellow-500 cursor-pointer text-center group transition-all">
-                    <div class="w-16 h-16 bg-yellow-400 text-white rounded-full flex items-center justify-center text-2xl mb-4 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
-                    <h3 class="font-black text-2xl text-gray-900 font-sans">2079</h3>
+                <div onclick="openYear('2079')" class="bg-white rounded-2xl p-6 shadow-sm border border-amber-200 hover:border-amber-500 cursor-pointer text-center group transition-all">
+                    <div class="w-14 h-14 bg-amber-400 text-white rounded-full flex items-center justify-center text-2xl mb-3 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
+                    <h3 class="font-black text-2xl text-slate-900 font-sans">2079</h3>
                 </div>
-                <div onclick="openYear('2080')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-8 shadow-sm border border-yellow-200 hover:border-yellow-500 cursor-pointer text-center group transition-all">
-                    <div class="w-16 h-16 bg-yellow-400 text-white rounded-full flex items-center justify-center text-2xl mb-4 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
-                    <h3 class="font-black text-2xl text-gray-900 font-sans">2080</h3>
+                <div onclick="openYear('2080')" class="bg-white rounded-2xl p-6 shadow-sm border border-amber-200 hover:border-amber-500 cursor-pointer text-center group transition-all">
+                    <div class="w-14 h-14 bg-amber-400 text-white rounded-full flex items-center justify-center text-2xl mb-3 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
+                    <h3 class="font-black text-2xl text-slate-900 font-sans">2080</h3>
                 </div>
-                <div onclick="openYear('2081')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-8 shadow-sm border border-yellow-200 hover:border-yellow-500 cursor-pointer text-center group transition-all">
-                    <div class="w-16 h-16 bg-yellow-400 text-white rounded-full flex items-center justify-center text-2xl mb-4 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
-                    <h3 class="font-black text-2xl text-gray-900 font-sans">2081</h3>
+                <div onclick="openYear('2081')" class="bg-white rounded-2xl p-6 shadow-sm border border-amber-200 hover:border-amber-500 cursor-pointer text-center group transition-all">
+                    <div class="w-14 h-14 bg-amber-400 text-white rounded-full flex items-center justify-center text-2xl mb-3 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
+                    <h3 class="font-black text-2xl text-slate-900 font-sans">2081</h3>
                 </div>
-                <div onclick="openYear('2082')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-8 shadow-sm border border-yellow-200 hover:border-yellow-500 cursor-pointer text-center group transition-all">
-                    <div class="w-16 h-16 bg-yellow-400 text-white rounded-full flex items-center justify-center text-2xl mb-4 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
-                    <h3 class="font-black text-2xl text-gray-900 font-sans">2082</h3>
+                <div onclick="openYear('2082')" class="bg-white rounded-2xl p-6 shadow-sm border border-amber-200 hover:border-amber-500 cursor-pointer text-center group transition-all">
+                    <div class="w-14 h-14 bg-amber-400 text-white rounded-full flex items-center justify-center text-2xl mb-3 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
+                    <h3 class="font-black text-2xl text-slate-900 font-sans">2082</h3>
                 </div>
-                <div onclick="openYear('2083')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-8 shadow-sm border border-yellow-200 hover:border-yellow-500 cursor-pointer text-center group transition-all">
-                    <div class="w-16 h-16 bg-yellow-400 text-white rounded-full flex items-center justify-center text-2xl mb-4 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
-                    <h3 class="font-black text-2xl text-gray-900 font-sans">2083</h3>
+                <div onclick="openYear('2083')" class="bg-white rounded-2xl p-6 shadow-sm border border-amber-200 hover:border-amber-500 cursor-pointer text-center group transition-all">
+                    <div class="w-14 h-14 bg-amber-400 text-white rounded-full flex items-center justify-center text-2xl mb-3 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
+                    <h3 class="font-black text-2xl text-slate-900 font-sans">2083</h3>
                 </div>
             </div>
         </div>
 
-        <!-- ========================================== -->
-        <!-- VIEW 4: READING AREA (Q&A)                 -->
-        <!-- ========================================== -->
+        <!-- VIEW 4: READING AREA (Q&A) -->
         <div id="view-content" class="hidden">
-            <div class="mb-6 flex items-center justify-between flex-wrap gap-2 font-sans">
-                <button onclick="backToYears()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg flex items-center gap-2 transition">
+            <div class="mb-6 flex items-center justify-between flex-wrap gap-3 font-sans">
+                <button onclick="backToYears()" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold py-2 px-4 rounded-lg flex items-center gap-2 transition">
                     <i class="fa-solid fa-arrow-left"></i> Back to Years
                 </button>
-                <div class="text-sm font-bold text-gray-500">
-                    <span id="breadcrumbClass">Class</span> <i class="fa-solid fa-chevron-right mx-1 text-xs"></i> <span id="breadcrumbSubject">Subject</span> <i class="fa-solid fa-chevron-right mx-1 text-xs"></i> <span id="breadcrumbYear" class="text-blue-600">Year</span>
+                <div class="text-xs sm:text-sm font-bold text-slate-500">
+                    <span id="breadcrumbClass">Class</span>
+                    <i class="fa-solid fa-chevron-right mx-1 text-[10px]"></i>
+                    <span id="breadcrumbSubject">Subject</span>
+                    <i class="fa-solid fa-chevron-right mx-1 text-[10px]"></i>
+                    <span id="breadcrumbYear" class="text-blue-600">Year</span>
                 </div>
             </div>
 
             <div class="reading-area">
-                <h1 id="contentTitle" class="text-center text-3xl font-black mb-8 text-blue-900 font-sans">Questions & Answers</h1>
-                
-                <div id="dynamicQuestionsContainer" class="space-y-4 font-sans">
-                    <div class="text-center py-10 text-gray-500">
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 mb-6 text-center">
+                    <h1 id="contentTitle" class="text-2xl sm:text-3xl font-black text-blue-950 font-sans">Questions & Answers</h1>
+                    <p id="questionCountText" class="text-sm text-slate-500 mt-1 font-sans">0 Questions</p>
+
+                    <div class="flex justify-center gap-3 mt-4 font-sans">
+                        <button type="button" onclick="toggleAllDetails(true)" class="text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-700 px-3 py-2 rounded-lg border border-blue-200">
+                            <i class="fa-solid fa-angles-down mr-1"></i> Expand All
+                        </button>
+                        <button type="button" onclick="toggleAllDetails(false)" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-lg border border-slate-300">
+                            <i class="fa-solid fa-angles-up mr-1"></i> Collapse All
+                        </button>
+                    </div>
+                </div>
+
+                <div id="dynamicQuestionsContainer" class="space-y-4">
+                    <div class="text-center py-10 text-slate-500 font-sans">
                         <i class="fa-solid fa-spinner fa-spin text-3xl mb-3 text-blue-500"></i>
                         <p>Loading questions from database...</p>
                     </div>
@@ -302,24 +361,22 @@
 
     </div>
 
-    <!-- 🚨 SECURITY & APP LOGIC JAVASCRIPT -->
+    <!-- APP LOGIC -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
         import { getFirestore, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-        // --- FIREBASE SETUP ---
         const firebaseConfig = {
             apiKey: "AIzaSyDydTDF5_DOC3BDH6YAbkcNu_NT0qmRcTc",
             authDomain: "nepplaygaming.firebaseapp.com",
             projectId: "nepplaygaming",
             storageBucket: "nepplaygaming.firebasestorage.app",
-            messagingSenderId: "893565645520",
+            messagingSenderId: "893645645520",
             appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5"
         };
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        // --- SMART SUBJECT DATA ---
         const classSubjects = {
             'class10': [
                 { id: 'c10-math', name: 'Mathematics', icon: 'fa-calculator', color: 'blue' },
@@ -344,139 +401,190 @@
             ]
         };
 
-        // --- APP LOGIC: MULTI-LEVEL NAVIGATION ---
-        let currentClassId = '';
-        let currentClassName = '';
-        let currentSubjectId = '';
-        let currentSubjectName = '';
+        let currentClassId = '', currentClassName = '';
+        let currentSubjectId = '', currentSubjectName = '';
 
         window.openClass = function(id, name) {
-            currentClassId = id;
-            currentClassName = name;
-            
+            currentClassId = id; currentClassName = name;
             document.getElementById('view-classes').classList.add('hidden');
             document.getElementById('view-subjects').classList.remove('hidden');
             document.getElementById('view-years').classList.add('hidden');
             document.getElementById('view-content').classList.add('hidden');
-            
             document.getElementById('subjectViewTitle').innerText = name;
 
             const grid = document.getElementById('subjectGrid');
             grid.innerHTML = '';
-            
             classSubjects[id].forEach(sub => {
                 grid.innerHTML += `
-                    <div onclick="openSubject('${sub.id}', '${sub.name}')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-${sub.color}-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
+                    <div onclick="openSubject('${sub.id}', '${sub.name}')" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-${sub.color}-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
                         <div class="w-14 h-14 bg-${sub.color}-50 text-${sub.color}-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid ${sub.icon}"></i></div>
-                        <h3 class="font-black text-lg text-gray-900 font-sans mb-1">${sub.name}</h3>
+                        <h3 class="font-black text-lg text-slate-900 font-sans mb-1">${sub.name}</h3>
                         <span class="text-sm text-${sub.color}-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
                     </div>
                 `;
             });
-            
             window.scrollTo(0, 0);
-        }
+        };
 
         window.openSubject = function(id, name) {
-            currentSubjectId = id;
-            currentSubjectName = name;
-            
+            currentSubjectId = id; currentSubjectName = name;
             document.getElementById('view-subjects').classList.add('hidden');
             document.getElementById('view-years').classList.remove('hidden');
             document.getElementById('view-content').classList.add('hidden');
-            
             document.getElementById('yearViewTitle').innerText = name;
             window.scrollTo(0, 0);
+        };
+
+        // Wrap all tables inside responsive scroll wrappers & prevent mid-word breaks
+        function wrapTablesResponsive(container) {
+            container.querySelectorAll('table').forEach(table => {
+                if (!table.parentElement.classList.contains('table-responsive')) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'table-responsive';
+                    table.parentNode.insertBefore(wrapper, table);
+                    wrapper.appendChild(table);
+                }
+            });
         }
 
         window.openYear = async function(year) {
             document.getElementById('view-years').classList.add('hidden');
             document.getElementById('view-content').classList.remove('hidden');
-            
             document.getElementById('breadcrumbClass').innerText = currentClassName;
             document.getElementById('breadcrumbSubject').innerText = currentSubjectName;
             document.getElementById('breadcrumbYear').innerText = year;
-            document.getElementById('contentTitle').innerText = `${currentSubjectName} - ${year}`;
+            document.getElementById('contentTitle').innerText = `${currentSubjectName} — ${year}`;
 
             const container = document.getElementById('dynamicQuestionsContainer');
-            container.innerHTML = '<div class="text-center py-10 text-gray-500"><i class="fa-solid fa-spinner fa-spin text-3xl mb-3 text-blue-500"></i><p>Loading questions...</p></div>';
+            container.innerHTML = '<div class="text-center py-10 text-slate-500 font-sans"><i class="fa-solid fa-spinner fa-spin text-3xl mb-3 text-blue-500"></i><p>Loading questions...</p></div>';
 
             try {
                 const q = query(
-                    collection(db, "ebook_questions"), 
+                    collection(db, "ebook_questions"),
                     where("subject", "==", currentSubjectId),
                     where("year", "==", year)
                 );
                 const snap = await getDocs(q);
 
                 if (snap.empty) {
-                    container.innerHTML = '<div class="p-6 bg-gray-50 rounded-lg text-center text-gray-500 font-sans">No questions have been added for this year yet. Check back soon!</div>';
+                    document.getElementById('questionCountText').innerText = '0 Questions';
+                    container.innerHTML = '<div class="p-8 bg-white border border-slate-200 rounded-2xl text-center text-slate-500 font-sans">No questions have been added for this year yet.</div>';
                     return;
                 }
 
-                // Collect docs and sort by creation time (oldest first)
                 const items = [];
-                snap.forEach(doc => items.push(doc.data()));
-                items.sort((a, b) => {
-                    const ta = a.createdAt?.seconds || 0;
-                    const tb = b.createdAt?.seconds || 0;
-                    return ta - tb;
-                });
+                snap.forEach(d => items.push(d.data()));
+                items.sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
+                document.getElementById('questionCountText').innerText = `${items.length} Question${items.length > 1 ? 's' : ''} Available`;
 
                 let html = '';
-                items.forEach(data => {
+                items.forEach((data, index) => {
                     html += `
-                        <details class="bg-white border border-gray-200 rounded-xl overflow-hidden group">
-                            <summary class="bg-gray-100 p-4 cursor-pointer font-bold text-lg text-gray-900 flex justify-between items-start gap-4">
-                                <div class="question-content flex-1 min-w-0 overflow-x-auto text-left">${data.question || ''}</div>
-                                <i class="fa-solid fa-chevron-down group-open:rotate-180 transition-transform mt-1 flex-shrink-0"></i>
+                        <details class="q-card group" ${index === 0 ? 'open' : ''}>
+                            <summary class="bg-slate-50 hover:bg-slate-100 p-4 sm:p-5 cursor-pointer flex justify-between items-start gap-3 transition border-b border-slate-200">
+                                <div class="flex items-start gap-3 min-w-0 flex-1">
+                                    <span class="shrink-0 bg-blue-600 text-white text-xs font-black px-2.5 py-1 rounded-md font-sans mt-0.5">Q${index + 1}</span>
+                                    <div class="question-content flex-1 min-w-0 text-left">${data.question || ''}</div>
+                                </div>
+                                <i class="fa-solid fa-chevron-down text-slate-500 group-open:rotate-180 transition-transform mt-1 shrink-0"></i>
                             </summary>
-                            <div class="p-4 sm:p-6 border-t border-gray-200">
+                            <div class="p-4 sm:p-6 bg-white">
                                 <div class="answer-box">
-                                    <strong class="block mb-2">Answer:</strong>
-                                    <div class="overflow-x-auto">${data.answer || ''}</div>
+                                    <div class="answer-header">
+                                        <i class="fa-solid fa-circle-check"></i> Model Answer / Solution
+                                    </div>
+                                    <div>${data.answer || ''}</div>
                                 </div>
                             </div>
                         </details>
                     `;
                 });
+
                 container.innerHTML = html;
+                wrapTablesResponsive(container);
 
             } catch (error) {
                 console.error(error);
-                container.innerHTML = `<div class="p-6 bg-red-50 text-red-600 rounded-lg text-center font-sans">Error loading questions: ${error.message}</div>`;
+                container.innerHTML = `<div class="p-6 bg-red-50 text-red-600 rounded-xl text-center font-sans">Error loading questions: ${error.message}</div>`;
             }
-            
             window.scrollTo(0, 0);
-        }
+        };
+
+        window.toggleAllDetails = function(open) {
+            document.querySelectorAll('#dynamicQuestionsContainer details').forEach(d => {
+                d.open = open;
+            });
+        };
 
         window.backToClasses = function() {
             document.getElementById('view-subjects').classList.add('hidden');
             document.getElementById('view-classes').classList.remove('hidden');
             window.scrollTo(0, 0);
-        }
-
+        };
         window.backToSubjects = function() {
             document.getElementById('view-years').classList.add('hidden');
             document.getElementById('view-subjects').classList.remove('hidden');
             window.scrollTo(0, 0);
-        }
-
+        };
         window.backToYears = function() {
             document.getElementById('view-content').classList.add('hidden');
             document.getElementById('view-years').classList.remove('hidden');
             window.scrollTo(0, 0);
-        }
+        };
 
-        // --- SECURITY FEATURES ---
-        const userEmail = "student@example.com"; 
+        // --- STUDENT IDENTITY & DYNAMIC WATERMARK ---
+        let studentName = localStorage.getItem('ebook_student_name') || '';
+        let studentEmail = localStorage.getItem('ebook_student_email') || '';
+        const studentGate = document.getElementById('student-gate');
         const watermarkDiv = document.getElementById('watermark');
-        let watermarkHTML = '';
-        for (let i = 0; i < 30; i++) {
-            watermarkHTML += `<span>${userEmail}</span>`;
-        }
-        watermarkDiv.innerHTML = watermarkHTML;
 
+        function updateWatermark() {
+            if (!studentEmail) return;
+            document.getElementById('navStudentName').innerText = studentName || 'Student';
+            document.getElementById('navStudentEmail').innerText = studentEmail;
+
+            let watermarkHTML = '';
+            const label = `${studentEmail} • ${studentName || 'Student'} • DO NOT COPY`;
+            for (let i = 0; i < 36; i++) {
+                watermarkHTML += `<span>${label}</span>`;
+            }
+            watermarkDiv.innerHTML = watermarkHTML;
+        }
+
+        function checkStudentSession() {
+            if (studentName && studentEmail) {
+                studentGate.style.display = 'none';
+                updateWatermark();
+            } else {
+                studentGate.style.display = 'flex';
+                watermarkDiv.innerHTML = '';
+            }
+        }
+
+        document.getElementById('studentLoginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameVal = document.getElementById('studentNameInput').value.trim();
+            const emailVal = document.getElementById('studentEmailInput').value.trim();
+            if (!nameVal || !emailVal) return;
+            studentName = nameVal;
+            studentEmail = emailVal;
+            localStorage.setItem('ebook_student_name', studentName);
+            localStorage.setItem('ebook_student_email', studentEmail);
+            checkStudentSession();
+        });
+
+        window.switchStudent = function() {
+            localStorage.removeItem('ebook_student_name');
+            localStorage.removeItem('ebook_student_email');
+            document.getElementById('studentNameInput').value = '';
+            document.getElementById('studentEmailInput').value = '';
+            studentGate.style.display = 'flex';
+            watermarkDiv.innerHTML = '';
+        };
+
+        checkStudentSession();
+
+        // --- SECURITY ---
         document.addEventListener('contextmenu', event => event.preventDefault());
 
         document.addEventListener('keydown', function(e) {
@@ -505,7 +613,7 @@
             });
         }
 
-        // Prevent clicking/tapping inside question tables or images from collapsing the accordion
+        // Prevent tapping inside question tables/images from toggling accordion
         document.addEventListener('click', function(e) {
             if (e.target.closest('summary table') || e.target.closest('summary img')) {
                 e.preventDefault();
