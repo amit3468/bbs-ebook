@@ -204,8 +204,8 @@
 
         window.insertPreset = function(which, type) {
             const editor = window.editors[which];
-            if (!editor || typeof editor.insertHTML !== 'function') {
-                alert('Editor is not ready yet. Please wait a moment and try again.');
+            if (!editor) {
+                alert('Editor is still loading. Please wait 1 second and try again.');
                 return;
             }
 
@@ -217,12 +217,24 @@
             const tableHTML = buildTableHTML(rows, cols);
 
             try {
-                editor.core.focus();
-                editor.insertHTML(tableHTML);
+                // SunEditor 3.x correct method is on editor.core
+                if (editor.core && typeof editor.core.insertHTML === 'function') {
+                    editor.core.focus();
+                    editor.core.insertHTML(tableHTML);
+                } else if (typeof editor.appendContents === 'function') {
+                    editor.appendContents(tableHTML, true, true);
+                } else {
+                    const existing = editor.getContents(true) || '';
+                    editor.setContents(existing + tableHTML, true);
+                }
             } catch (err) {
-                console.warn('insertHTML failed, falling back to appendContents:', err);
-                const existing = editor.getContents(true) || '';
-                editor.setContents(existing + tableHTML, true);
+                console.error('Table insert error:', err);
+                try {
+                    const existing = editor.getContents(true) || '';
+                    editor.setContents(existing + tableHTML, true);
+                } catch (e2) {
+                    alert('Could not insert table: ' + e2.message);
+                }
             }
         };
 
@@ -393,7 +405,6 @@
                 const qEditor = SUNEDITOR.create(questionEl, editorConfig);
                 const aEditor = SUNEDITOR.create(answerEl, editorConfig);
 
-                // IMPORTANT: store on window.editors, not window.questionEditor
                 window.editors.question = qEditor;
                 window.editors.answer = aEditor;
 
@@ -408,7 +419,6 @@
 
         function hasContent(editor) {
             if (!editor) return false;
-            // CRITICAL: pass true to get HTML string
             const html = editor.getContents(true) || '';
             return html.replace(/<[^>]*>/g, '').trim().length > 0 || /<img|<table/i.test(html);
         }
@@ -451,7 +461,6 @@
                     classLevel: classVal,
                     subject: subjectVal,
                     year: yearVal,
-                    // CRITICAL: pass true to save HTML string
                     question: window.editors.question.getContents(true),
                     answer: window.editors.answer.getContents(true),
                     createdAt: serverTimestamp()
