@@ -80,36 +80,32 @@
 
         /* Exam-paper style table (matches your Accounting paper screenshot) */
         .answer-box table,
-        summary table,
-        table.exam-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 12px 0;
-            background: #ffffff;
-            font-size: 0.95rem;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+summary table,
+table.exam-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    background: #ffffff;
+    font-size: 0.95rem;
+    display: table;
+    overflow-x: auto;
+}
 
-        .answer-box th,
-        .answer-box td,
-        summary th,
-        summary td,
-        table.exam-table th,
-        table.exam-table td {
-            border: 1px solid #1e293b;
-            padding: 8px 12px;
-            text-align: left;
-            vertical-align: top;
-            min-width: 90px;
-            color: #111827;
-        }
+.answer-box th, .answer-box td,
+summary th, summary td,
+table.exam-table th, table.exam-table td {
+    border: 1px solid #1e293b;
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+    min-width: 90px;
+    color: #111827;
+}
 
-        .answer-box th,
-        summary th,
-        table.exam-table th {
-            background-color: #f1f5f9;
-            font-weight: 700;
-        }
+.answer-box th, summary th {
+    background-color: #f1f5f9;
+    font-weight: 700;
+}
 
         /* Keep images/tables inside question summary from overflowing */
         summary table {
@@ -218,7 +214,7 @@
                 <p class="text-gray-500 font-sans">Select a year to view the Old is Gold Questions & Answers.</p>
             </div>
 
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 max-w-5xl mx-auto">
                 <div onclick="openYear('2079')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-8 shadow-sm border border-yellow-200 hover:border-yellow-500 cursor-pointer text-center group transition-all">
                     <div class="w-16 h-16 bg-yellow-400 text-white rounded-full flex items-center justify-center text-2xl mb-4 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
                     <h3 class="font-black text-2xl text-gray-900 font-sans">2079</h3>
@@ -235,6 +231,10 @@
                     <div class="w-16 h-16 bg-yellow-400 text-white rounded-full flex items-center justify-center text-2xl mb-4 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
                     <h3 class="font-black text-2xl text-gray-900 font-sans">2082</h3>
                 </div>
+                <div onclick="openYear('2083')" class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-8 shadow-sm border border-yellow-200 hover:border-yellow-500 cursor-pointer text-center group transition-all">
+    <div class="w-16 h-16 bg-yellow-400 text-white rounded-full flex items-center justify-center text-2xl mb-4 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
+    <h3 class="font-black text-2xl text-gray-900 font-sans">2083</h3>
+</div>
             </div>
         </div>
 
