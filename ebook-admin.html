@@ -6,10 +6,9 @@
     <title>eBook Admin Panel - Rich Text & Tables</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <!-- SunEditor CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/suneditor@latest/dist/css/suneditor.min.css" rel="stylesheet">
+    <!-- SunEditor CSS (pinned version) -->
+    <link href="https://cdn.jsdelivr.net/npm/suneditor@3.4.3/dist/suneditor.min.css" rel="stylesheet">
     <style>
-        /* Dark exam-style borders inside editor */
         .se-wrapper-inner {
             min-height: 220px !important;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -105,8 +104,8 @@
         </div>
     </div>
 
-    <!-- SunEditor JS -->
-    <script src="https://cdn.jsdelivr.net/npm/suneditor@latest/dist/suneditor.min.js"></script>
+    <!-- SunEditor JS (pinned version) -->
+    <script src="https://cdn.jsdelivr.net/npm/suneditor@3.4.3/dist/suneditor.min.js"></script>
 
     <!-- Firebase Logic -->
     <script type="module">
@@ -159,33 +158,40 @@
             }
         }
 
-        // --- SUNEDITOR CONFIG ---
-        const editorConfig = {
-            width: '100%',
-            minHeight: '220px',
-            placeholder: 'Type or paste here...',
-            buttonList: [
-                ['undo', 'redo'],
-                ['bold', 'underline', 'italic', 'strike'],
-                ['list'],
-                ['align'],
-                ['table', 'image', 'link'],
-                ['removeFormat']
-            ],
-            tableStyle: {
-                border: '1px solid #1e293b',
-                width: '100%'
-            },
-            onImageUploadBefore: function (files, info, uploadHandler) {
-                const file = files[0];
-                if (!file) return false;
-                uploadToImgBB(file, uploadHandler);
-                return false;
-            }
-        };
+        // --- CREATE EDITORS AFTER DOM IS READY ---
+        function initEditors() {
+            const editorConfig = {
+                width: '100%',
+                minHeight: '220px',
+                placeholder: 'Type or paste here...',
+                plugins: SUNEDITOR.plugins, // Critical: enable all built-in plugins
+                buttonList: [
+                    ['undo', 'redo'],
+                    ['bold', 'underline', 'italic', 'strike'],
+                    ['list'],
+                    ['align'],
+                    ['table', 'image', 'link'],
+                    ['removeFormat']
+                ],
+                tableStyle: {
+                    border: '1px solid #1e293b',
+                    width: '100%'
+                },
+                onImageUploadBefore: function (files, info, uploadHandler) {
+                    const file = files[0];
+                    if (!file) return false;
+                    uploadToImgBB(file, uploadHandler);
+                    return false;
+                }
+            };
 
-        const questionEditor = SUNEDITOR.create('questionEditor', editorConfig);
-        const answerEditor = SUNEDITOR.create('answerEditor', editorConfig);
+            const questionEditor = SUNEDITOR.create('questionEditor', editorConfig);
+            const answerEditor = SUNEDITOR.create('answerEditor', editorConfig);
+
+            // Expose editors for form submission
+            window.questionEditor = questionEditor;
+            window.answerEditor = answerEditor;
+        }
 
         // --- SMART SUBJECTS DATA ---
         const classSubjects = {
@@ -248,7 +254,13 @@
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            if (!hasContent(questionEditor) || !hasContent(answerEditor)) {
+            if (!window.questionEditor || !window.answerEditor) {
+                statusMsg.textContent = "❌ Editors are not ready. Please wait a moment and try again.";
+                statusMsg.className = "mt-4 text-center font-bold text-red-600 block";
+                return;
+            }
+
+            if (!hasContent(window.questionEditor) || !hasContent(window.answerEditor)) {
                 statusMsg.textContent = "❌ Question and Answer cannot be empty.";
                 statusMsg.className = "mt-4 text-center font-bold text-red-600 block";
                 return;
@@ -267,16 +279,16 @@
                     classLevel,
                     subject,
                     year,
-                    question: questionEditor.getContents(),
-                    answer: answerEditor.getContents(),
+                    question: window.questionEditor.getContents(),
+                    answer: window.answerEditor.getContents(),
                     createdAt: serverTimestamp()
                 });
 
                 statusMsg.textContent = "✅ Question added successfully!";
                 statusMsg.className = "mt-4 text-center font-bold text-green-600 block";
 
-                questionEditor.setContents('');
-                answerEditor.setContents('');
+                window.questionEditor.setContents('');
+                window.answerEditor.setContents('');
             } catch (error) {
                 statusMsg.textContent = "❌ Error: " + error.message;
                 statusMsg.className = "mt-4 text-center font-bold text-red-600 block";
@@ -285,6 +297,13 @@
                 saveBtn.innerHTML = '<i class="fa-solid fa-plus mr-2"></i> Save Question';
             }
         });
+
+        // --- INITIALIZE AFTER DOM IS LOADED ---
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initEditors);
+        } else {
+            initEditors();
+        }
     </script>
 </body>
 </html>
