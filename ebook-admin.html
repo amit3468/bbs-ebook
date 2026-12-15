@@ -6,18 +6,13 @@
     <title>eBook Admin Panel - Rich Text & Tables</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-
-    <!-- SunEditor CSS -->
     <link href="https://cdn.jsdelivr.net/npm/suneditor@3.4.3/dist/suneditor.min.css" rel="stylesheet">
-
     <style>
         .se-wrapper-inner {
             min-height: 220px !important;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             font-size: 16px;
         }
-
-        /* FORCE proper table layout inside BOTH editors */
         .se-wrapper-inner table {
             display: table !important;
             width: 100% !important;
@@ -26,30 +21,19 @@
             margin: 10px 0 !important;
             background: #fff !important;
         }
-        .se-wrapper-inner tbody {
-            display: table-row-group !important;
-        }
-        .se-wrapper-inner tr {
-            display: table-row !important;
-        }
+        .se-wrapper-inner tbody { display: table-row-group !important; }
+        .se-wrapper-inner tr { display: table-row !important; }
         .se-wrapper-inner td,
         .se-wrapper-inner th {
             display: table-cell !important;
             border: 1px solid #1e293b !important;
             padding: 8px 10px !important;
-            min-width: 65px !important;
+            min-width: 75px !important;
             vertical-align: top !important;
             font-size: 15px !important;
-            height: auto !important;
         }
-        .se-wrapper-inner img {
-            max-width: 100%;
-            height: auto;
-        }
-
-        #editor-error {
-            display: none;
-        }
+        .se-wrapper-inner img { max-width: 100%; height: auto; }
+        #editor-error { display: none; }
     </style>
 </head>
 <body class="bg-gray-100 p-6 font-sans">
@@ -72,7 +56,6 @@
                 <strong>Editor failed to initialize.</strong> Please refresh the page.
             </div>
 
-            <!-- novalidate prevents silent HTML5 blocking; we validate manually in JS -->
             <form id="addQuestionForm" novalidate>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                     <div>
@@ -110,13 +93,13 @@
                     <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
                         <label class="block text-gray-700 font-bold">Question</label>
                         <div class="flex flex-wrap gap-2">
-                            <button type="button" onclick="insertPreset('question', 'accounting4')" class="text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold px-3 py-1.5 rounded border border-indigo-200">
+                            <button type="button" onmousedown="event.preventDefault()" onclick="insertPreset('question', 'accounting4')" class="text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold px-3 py-1.5 rounded border border-indigo-200">
                                 + 4-Col Accounting Table
                             </button>
-                            <button type="button" onclick="insertPreset('question', 'standard3')" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold px-3 py-1.5 rounded border border-gray-300">
+                            <button type="button" onmousedown="event.preventDefault()" onclick="insertPreset('question', 'standard3')" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold px-3 py-1.5 rounded border border-gray-300">
                                 + 3-Col Table
                             </button>
-                            <button type="button" onclick="insertPreset('question', 'kv2')" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold px-3 py-1.5 rounded border border-gray-300">
+                            <button type="button" onmousedown="event.preventDefault()" onclick="insertPreset('question', 'kv2')" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold px-3 py-1.5 rounded border border-gray-300">
                                 + 2-Col Table
                             </button>
                         </div>
@@ -129,13 +112,13 @@
                     <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
                         <label class="block text-gray-700 font-bold">Answer</label>
                         <div class="flex flex-wrap gap-2">
-                            <button type="button" onclick="insertPreset('answer', 'accounting4')" class="text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold px-3 py-1.5 rounded border border-indigo-200">
+                            <button type="button" onmousedown="event.preventDefault()" onclick="insertPreset('answer', 'accounting4')" class="text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold px-3 py-1.5 rounded border border-indigo-200">
                                 + 4-Col Accounting Table
                             </button>
-                            <button type="button" onclick="insertPreset('answer', 'standard3')" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold px-3 py-1.5 rounded border border-gray-300">
+                            <button type="button" onmousedown="event.preventDefault()" onclick="insertPreset('answer', 'standard3')" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold px-3 py-1.5 rounded border border-gray-300">
                                 + 3-Col Table
                             </button>
-                            <button type="button" onclick="insertPreset('answer', 'kv2')" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold px-3 py-1.5 rounded border border-gray-300">
+                            <button type="button" onmousedown="event.preventDefault()" onclick="insertPreset('answer', 'kv2')" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold px-3 py-1.5 rounded border border-gray-300">
                                 + 2-Col Table
                             </button>
                         </div>
@@ -151,7 +134,7 @@
         </div>
     </div>
 
-    <!-- 1. Dropdown logic in normal script -->
+    <!-- 1. Dropdown + Preset Table Logic -->
     <script>
         const classSubjects = {
             'class10': [
@@ -198,32 +181,48 @@
         classSelect.addEventListener('change', populateSubjects);
         if (classSelect.value) populateSubjects();
 
-        // --- TABLE PRESETS (inserts clean table into active editor) ---
-        function cellStyle() {
-            return 'border:1px solid #1e293b;padding:8px 10px;vertical-align:top;';
-        }
-
+        // Preset table insert
         window.insertPreset = function(which, type) {
             const editor = which === 'question' ? window.questionEditor : window.answerEditor;
-            if (!editor) return alert('Editor not ready');
+            if (!editor) {
+                alert('Editor is still loading. Please wait 1 second and click again.');
+                return;
+            }
 
             let rows = 3, cols = 3;
             if (type === 'accounting4') { rows = 4; cols = 4; }
-            if (type === 'standard3') { rows = 3; cols = 3; }
-            if (type === 'kv2') { rows = 3; cols = 2; }
+            if (type === 'standard3')  { rows = 3; cols = 3; }
+            if (type === 'kv2')        { rows = 3; cols = 2; }
 
-            let html = `<table style="width:100%;border-collapse:collapse;">`;
+            const cellStyle = 'border:1px solid #1e293b;padding:8px 10px;vertical-align:top;min-width:75px;';
+
+            let html = `<table style="width:100%;border-collapse:collapse;"><tbody>`;
             for (let r = 0; r < rows; r++) {
                 html += `<tr>`;
                 for (let c = 0; c < cols; c++) {
-                    html += `<td style="${cellStyle()}"><br></td>`;
+                    html += `<td style="${cellStyle}"><p><br></p></td>`;
                 }
                 html += `</tr>`;
             }
-            html += `</table><p><br></p>`;
+            html += `</tbody></table><p><br></p>`;
 
-            editor.insertHTML(html);
-            editor.core.focus();
+            try {
+                editor.focus();
+                if (typeof editor.insertHTML === 'function') {
+                    editor.insertHTML(html);
+                } else if (typeof editor.appendContents === 'function') {
+                    editor.appendContents(html, true, true);
+                } else {
+                    editor.setContents((editor.getContents() || '') + html, true);
+                }
+            } catch (err) {
+                console.error('Preset table insert failed:', err);
+                try {
+                    editor.appendContents(html, true, true);
+                } catch (e2) {
+                    editor.setContents((editor.getContents() || '') + html, true);
+                }
+            }
         };
     </script>
 
