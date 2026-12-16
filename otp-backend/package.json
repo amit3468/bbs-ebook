@@ -1,0 +1,15 @@
+
+{
+  "name": "concept-gate-nepal-otp",
+  "version": "1.0.0",
+  "description": "Secure email OTP backend for Concept Gate Nepal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "firebase-admin": "^13.5.0",
+    "express-rate-limit": "^8.1.0"
+  }
+}
