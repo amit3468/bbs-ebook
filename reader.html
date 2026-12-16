@@ -997,26 +997,6 @@ window.switchStudent = async function() {
 };
 
 
-            if (studentName && studentEmail) {
-                try {
-                    const res = await verifyStudentWithFirestore(studentName, studentEmail);
-                    if (res.ok) {
-                        studentGate.style.display = 'none';
-                        updateWatermark();
-                        updateClassCardsLockState();
-                        return;
-                    } else {
-                        localStorage.removeItem('ebook_student_name');
-                        localStorage.removeItem('ebook_student_email');
-                        localStorage.removeItem('ebook_allowed_class');
-                    }
-                } catch (err) {
-                    console.error('Verification error:', err);
-                }
-            }
-            studentGate.style.display = 'flex';
-            watermarkDiv.innerHTML = '';
-        }
 
         document.getElementById('studentLoginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
