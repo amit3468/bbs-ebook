@@ -3,11 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>eBook Admin Panel - Questions & Paid Access</title>
+    <title>Concept Gate Nepal - Admin Control Center</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/suneditor@3.4.3/dist/suneditor.min.css" rel="stylesheet">
     <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f1f5f9;
+        }
+        .admin-hero-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .admin-hero-bg::before {
+            content: '';
+            position: absolute;
+            top: -40%; right: -10%;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(250,204,21,0.22) 0%, transparent 70%);
+            border-radius: 50%;
+        }
         .se-wrapper-inner { min-height: 220px !important; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; }
         .se-wrapper-inner table { display: table !important; width: 100% !important; border-collapse: collapse !important; table-layout: auto !important; margin: 10px 0 !important; background: #fff !important; }
         .se-wrapper-inner tbody { display: table-row-group !important; }
@@ -19,184 +36,286 @@
         .grid-input:focus { outline: 2px solid #2563eb; border-color: #2563eb; }
     </style>
 </head>
-<body class="bg-gray-100 p-6 font-sans">
+<body class="text-slate-800 antialiased">
 
-    <div class="max-w-5xl mx-auto">
-        <div class="flex justify-between items-center mb-8 bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-            <div>
-                <h1 class="text-2xl font-black text-gray-800">📚 Content Manager</h1>
-                <p class="text-gray-500 text-sm mt-1">Questions • Visual Tables • Images • Student Access</p>
-            </div>
-            <a href="reader.html" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition">
-                <i class="fa-solid fa-eye mr-2"></i> View eBook
-            </a>
-        </div>
-
-        <!-- ADD / EDIT QUESTION CARD -->
-        <div id="formCard" class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 mb-8">
-            <div class="flex flex-wrap justify-between items-center gap-2 mb-4 border-b pb-2">
-                <h2 id="formCardTitle" class="text-xl font-bold text-gray-800">Add New Question</h2>
-                <button type="button" id="loadSampleBtn" class="text-xs bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold px-3 py-2 rounded-lg border border-purple-300">
-                    🧪 Load Sample Accounting Q&A (Test)
-                </button>
-            </div>
-
-            <div id="editBanner" class="hidden mb-6 p-4 bg-amber-50 border border-amber-300 rounded-xl flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2 text-amber-900 text-sm font-bold">
-                    <i class="fa-solid fa-pen-to-square text-amber-600 text-lg"></i>
-                    <span id="editBannerText">Editing existing question...</span>
+    <!-- ========================================== -->
+    <!-- ADMIN LOGIN GATE (Blocks access until login) -->
+    <!-- ========================================== -->
+    <div id="adminLoginGate" class="fixed inset-0 z-[200] admin-hero-bg flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 relative z-10 border border-white/20">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center font-black text-2xl mx-auto mb-3 shadow-lg">
+                    CG
                 </div>
-                <button type="button" id="cancelEditBtn" class="bg-white hover:bg-gray-100 text-amber-900 border border-amber-300 text-xs font-bold px-3 py-1.5 rounded-lg">
-                    <i class="fa-solid fa-xmark mr-1"></i> Cancel Edit
-                </button>
+                <span class="text-xs font-black uppercase tracking-widest text-blue-600">Concept Gate Nepal</span>
+                <h1 class="text-2xl font-black text-slate-900 mt-1">Admin Control Center</h1>
+                <p class="text-slate-500 text-xs mt-1">Restricted area — Admin login required</p>
             </div>
 
-            <div id="editor-error" class="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm font-sans">
-                <strong>Editor failed to initialize.</strong> Please refresh the page.
-            </div>
+            <p id="adminLoginError" class="hidden mb-4 text-xs font-bold text-red-700 bg-red-50 border border-red-200 rounded-lg p-3 text-center"></p>
 
-            <form id="addQuestionForm" novalidate>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-                    <div>
-                        <label class="block text-gray-700 font-bold mb-2">Class</label>
-                        <select id="classLevel" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
-                            <option value="" disabled selected>-- Select Class --</option>
-                            <option value="class10">Class 10 (SEE)</option>
-                            <option value="class11_12">Class 11 & 12</option>
-                            <option value="bbs1">BBS 1st Year</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-gray-700 font-bold mb-2">Subject</label>
-                        <select id="subject" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
-                            <option value="" disabled selected>-- Select Class First --</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-gray-700 font-bold mb-2">Year</label>
-                        <select id="year" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
-                            <option value="" disabled selected>-- Select Year --</option>
-                            <option value="2079">2079</option>
-                            <option value="2080">2080</option>
-                            <option value="2081">2081</option>
-                            <option value="2082">2082</option>
-                            <option value="2083">2083</option>
-                        </select>
+            <form id="adminLoginForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Admin Username</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+                        <input type="text" id="adminUsernameInput" required autocomplete="username"
+                               placeholder="Enter admin username"
+                               class="w-full border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none focus:border-blue-500">
                     </div>
                 </div>
 
-                <div class="mb-8 border border-gray-200 rounded-xl p-4 bg-gray-50">
-                    <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
-                        <label class="block text-gray-800 font-black">Question</label>
-                        <div class="flex flex-wrap gap-2">
-                            <button type="button" onclick="openTableBuilder('question', 3, 3)" class="text-xs bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3 py-1.5 rounded-lg">
-                                <i class="fa-solid fa-table mr-1"></i> Build Table (Visual)
-                            </button>
-                            <button type="button" onclick="triggerImageUpload('question')" class="text-xs bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-1.5 rounded-lg">
-                                <i class="fa-solid fa-image mr-1"></i> Insert Image
-                            </button>
-                        </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Admin Password</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-lock absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+                        <input type="password" id="adminPasswordInput" required autocomplete="current-password"
+                               placeholder="Enter admin password"
+                               class="w-full border border-slate-300 rounded-xl pl-10 pr-10 py-3 text-sm focus:outline-none focus:border-blue-500">
+                        <button type="button" onclick="toggleAdminPassVisibility()" class="absolute right-3 top-3 text-slate-400 hover:text-blue-600">
+                            <i id="adminPassEyeIcon" class="fa-solid fa-eye text-sm"></i>
+                        </button>
                     </div>
-                    <textarea id="questionEditor"></textarea>
                 </div>
 
-                <div class="mb-8 border border-gray-200 rounded-xl p-4 bg-gray-50">
-                    <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
-                        <label class="block text-gray-800 font-black">Answer</label>
-                        <div class="flex flex-wrap gap-2">
-                            <button type="button" onclick="openTableBuilder('answer', 3, 3)" class="text-xs bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3 py-1.5 rounded-lg">
-                                <i class="fa-solid fa-table mr-1"></i> Build Table (Visual)
-                            </button>
-                            <button type="button" onclick="triggerImageUpload('answer')" class="text-xs bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-1.5 rounded-lg">
-                                <i class="fa-solid fa-image mr-1"></i> Insert Image
-                            </button>
-                        </div>
-                    </div>
-                    <textarea id="answerEditor"></textarea>
-                </div>
-
-                <button type="submit" id="saveBtn" class="w-full bg-green-600 hover:bg-green-700 text-white font-black py-4 rounded-lg transition shadow-md">
-                    <i class="fa-solid fa-plus mr-2"></i> Save Question
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-3.5 rounded-xl transition shadow-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-shield-halved"></i> Unlock Admin Panel
                 </button>
             </form>
-            <p id="statusMsg" class="mt-4 text-center font-bold hidden"></p>
-        </div>
 
-        <!-- MANAGE / EDIT / DELETE QUESTIONS CARD -->
-        <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 mb-8">
-            <h2 class="text-xl font-bold text-gray-800 mb-2 border-b pb-2">🛠️ Manage, Edit & Delete Questions</h2>
-            <p class="text-sm text-gray-500 mb-4">Select Class, Subject, and Year to load saved questions. Click <strong>Edit</strong> to fix mistakes or <strong>Delete</strong> to remove.</p>
-
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
-                <select id="manageClass" class="border border-gray-300 rounded-lg px-3 py-2.5 text-sm">
-                    <option value="" disabled selected>-- Class --</option>
-                    <option value="class10">Class 10 (SEE)</option>
-                    <option value="class11_12">Class 11 & 12</option>
-                    <option value="bbs1">BBS 1st Year</option>
-                </select>
-                <select id="manageSubject" class="border border-gray-300 rounded-lg px-3 py-2.5 text-sm">
-                    <option value="" disabled selected>-- Subject --</option>
-                </select>
-                <select id="manageYear" class="border border-gray-300 rounded-lg px-3 py-2.5 text-sm">
-                    <option value="" disabled selected>-- Year --</option>
-                    <option value="2079">2079</option>
-                    <option value="2080">2080</option>
-                    <option value="2081">2081</option>
-                    <option value="2082">2082</option>
-                    <option value="2083">2083</option>
-                </select>
-                <button type="button" id="loadQuestionsBtn" class="bg-gray-800 hover:bg-gray-900 text-white font-bold rounded-lg px-4 py-2.5 text-sm">
-                    <i class="fa-solid fa-rotate mr-1"></i> Load Questions
-                </button>
-            </div>
-
-            <div id="manageList" class="space-y-3">
-                <div class="text-sm text-gray-400 italic">No questions loaded yet.</div>
-            </div>
-            <p id="manageStatus" class="mt-4 text-sm font-bold hidden"></p>
-        </div>
-
-        <!-- PAID STUDENTS / ACCESS MANAGER CARD -->
-        <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 mb-12">
-            <h2 class="text-xl font-bold text-gray-800 mb-2 border-b pb-2">💳 Paid Students & Access Control</h2>
-            <p class="text-sm text-gray-500 mb-4">After a student pays via WhatsApp QR, add their <strong>email</strong> and select which <strong>class</strong> they bought. They will use that email to unlock <code>reader.html</code>.</p>
-
-            <form id="paidStudentForm" class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 bg-gray-50 p-4 rounded-xl border border-gray-200">
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">Student Email (Login ID)</label>
-                    <input type="email" id="paidEmail" required placeholder="student@example.com" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">Student Name (Optional)</label>
-                    <input type="text" id="paidName" placeholder="Sita Sharma" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">Purchased Class Access</label>
-                    <select id="paidClass" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
-                        <option value="" disabled selected>-- Select Class --</option>
-                        <option value="bbs1">BBS 1st Year Only</option>
-                        <option value="class10">Class 10 (SEE) Only</option>
-                        <option value="class11_12">Class 11 & 12 Only</option>
-                        <option value="all">All Classes (Full Access)</option>
-                    </select>
-                </div>
-                <div class="flex items-end">
-                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg px-4 py-2.5 text-sm">
-                        <i class="fa-solid fa-user-check mr-1"></i> Save / Activate Student
-                    </button>
-                </div>
-            </form>
-            <p id="paidStatusMsg" class="mb-4 text-sm font-bold hidden"></p>
-
-            <h3 class="text-sm font-bold text-gray-700 mb-2">Active Paid Students</h3>
-            <div id="paidStudentsList" class="space-y-2">
-                <div class="text-sm text-gray-400 italic">Loading paid students...</div>
+            <div class="mt-5 text-center">
+                <a href="index.html" class="text-xs font-bold text-slate-400 hover:text-blue-600">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Back to Website
+                </a>
             </div>
         </div>
     </div>
 
+    <!-- ========================================== -->
+    <!-- ADMIN APP (Hidden until logged in)         -->
+    <!-- ========================================== -->
+    <div id="adminApp" class="hidden min-h-screen flex flex-col">
+
+        <!-- Top Branded Navbar -->
+        <nav class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-50 shadow-md">
+            <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-black text-sm shadow">
+                        CG
+                    </div>
+                    <div>
+                        <span class="font-black text-base leading-none block">Concept Gate Nepal</span>
+                        <span class="text-[10px] font-bold text-blue-400 uppercase tracking-wider">Admin Control Center</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <span class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold px-3 py-1.5 rounded-full">
+                        <i class="fa-solid fa-circle-check"></i> Admin Active
+                    </span>
+                    <a href="reader.html" target="_blank" class="bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold px-3 sm:px-4 py-2 rounded-lg transition shadow flex items-center gap-1.5">
+                        <i class="fa-solid fa-eye"></i> <span class="hidden sm:inline">View eBook</span>
+                    </a>
+                    <button type="button" onclick="logoutAdmin()" class="bg-slate-800 hover:bg-red-600 text-slate-200 text-xs sm:text-sm font-bold px-3 sm:px-4 py-2 rounded-lg border border-slate-700 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-right-from-bracket"></i> <span class="hidden sm:inline">Logout</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="max-w-6xl mx-auto w-full px-4 py-8 flex-1">
+
+            <!-- Page Header -->
+            <div class="bg-gradient-to-r from-slate-900 via-blue-900 to-blue-800 text-white rounded-2xl p-6 sm:p-8 mb-8 shadow-lg relative overflow-hidden">
+                <div class="relative z-10 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-black uppercase tracking-widest text-yellow-300">Concept Gate Nepal</span>
+                        <h1 class="text-2xl sm:text-3xl font-black mt-1">📚 Content & Access Manager</h1>
+                        <p class="text-blue-100 text-sm mt-1">Manage questions, visual tables, images, and paid student email access from one dashboard.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="#addSection" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold px-3 py-2 rounded-lg transition">Add / Edit Question</a>
+                        <a href="#manageSection" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold px-3 py-2 rounded-lg transition">Manage Questions</a>
+                        <a href="#paidSection" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold px-3 py-2 rounded-lg transition">Paid Students</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADD / EDIT QUESTION CARD -->
+            <div id="addSection" class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 mb-8">
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-5 border-b border-slate-200 pb-3">
+                    <div>
+                        <h2 id="formCardTitle" class="text-xl font-black text-slate-900">Add New Question</h2>
+                        <p class="text-xs text-slate-500">Use the visual table builder or image buttons for exam-style content.</p>
+                    </div>
+                    <button type="button" id="loadSampleBtn" class="text-xs bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold px-3 py-2 rounded-lg border border-purple-300">
+                        🧪 Load Sample Accounting Q&A (Test)
+                    </button>
+                </div>
+
+                <div id="editBanner" class="hidden mb-6 p-4 bg-amber-50 border border-amber-300 rounded-xl flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2 text-amber-900 text-sm font-bold">
+                        <i class="fa-solid fa-pen-to-square text-amber-600 text-lg"></i>
+                        <span id="editBannerText">Editing existing question...</span>
+                    </div>
+                    <button type="button" id="cancelEditBtn" class="bg-white hover:bg-gray-100 text-amber-900 border border-amber-300 text-xs font-bold px-3 py-1.5 rounded-lg">
+                        <i class="fa-solid fa-xmark mr-1"></i> Cancel Edit
+                    </button>
+                </div>
+
+                <div id="editor-error" class="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm font-sans">
+                    <strong>Editor failed to initialize.</strong> Please refresh the page.
+                </div>
+
+                <form id="addQuestionForm" novalidate>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2 text-sm">Class</label>
+                            <select id="classLevel" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
+                                <option value="" disabled selected>-- Select Class --</option>
+                                <option value="class10">Class 10 (SEE)</option>
+                                <option value="class11_12">Class 11 & 12</option>
+                                <option value="bbs1">BBS 1st Year</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2 text-sm">Subject</label>
+                            <select id="subject" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
+                                <option value="" disabled selected>-- Select Class First --</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2 text-sm">Year</label>
+                            <select id="year" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
+                                <option value="" disabled selected>-- Select Year --</option>
+                                <option value="2079">2079</option>
+                                <option value="2080">2080</option>
+                                <option value="2081">2081</option>
+                                <option value="2082">2082</option>
+                                <option value="2083">2083</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-8 border border-slate-200 rounded-xl p-4 bg-slate-50">
+                        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                            <label class="block text-slate-900 font-black">Question</label>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="openTableBuilder('question', 3, 3)" class="text-xs bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3 py-1.5 rounded-lg">
+                                    <i class="fa-solid fa-table mr-1"></i> Build Table (Visual)
+                                </button>
+                                <button type="button" onclick="triggerImageUpload('question')" class="text-xs bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-1.5 rounded-lg">
+                                    <i class="fa-solid fa-image mr-1"></i> Insert Image
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="questionEditor"></textarea>
+                    </div>
+
+                    <div class="mb-8 border border-slate-200 rounded-xl p-4 bg-slate-50">
+                        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                            <label class="block text-slate-900 font-black">Answer / Solution</label>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="openTableBuilder('answer', 3, 3)" class="text-xs bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3 py-1.5 rounded-lg">
+                                    <i class="fa-solid fa-table mr-1"></i> Build Table (Visual)
+                                </button>
+                                <button type="button" onclick="triggerImageUpload('answer')" class="text-xs bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-1.5 rounded-lg">
+                                    <i class="fa-solid fa-image mr-1"></i> Insert Image
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="answerEditor"></textarea>
+                    </div>
+
+                    <button type="submit" id="saveBtn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-4 rounded-xl transition shadow-md text-base">
+                        <i class="fa-solid fa-plus mr-2"></i> Save Question
+                    </button>
+                </form>
+                <p id="statusMsg" class="mt-4 text-center font-bold hidden"></p>
+            </div>
+
+            <!-- MANAGE / EDIT / DELETE QUESTIONS CARD -->
+            <div id="manageSection" class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 mb-8">
+                <h2 class="text-xl font-black text-slate-900 mb-1 border-b border-slate-200 pb-2">🛠️ Manage, Edit & Delete Questions</h2>
+                <p class="text-sm text-slate-500 mb-4">Select Class, Subject, and Year to load saved questions. Click <strong>Edit</strong> to fix mistakes or <strong>Delete</strong> to remove.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                    <select id="manageClass" class="border border-gray-300 rounded-lg px-3 py-2.5 text-sm bg-white">
+                        <option value="" disabled selected>-- Class --</option>
+                        <option value="class10">Class 10 (SEE)</option>
+                        <option value="class11_12">Class 11 & 12</option>
+                        <option value="bbs1">BBS 1st Year</option>
+                    </select>
+                    <select id="manageSubject" class="border border-gray-300 rounded-lg px-3 py-2.5 text-sm bg-white">
+                        <option value="" disabled selected>-- Subject --</option>
+                    </select>
+                    <select id="manageYear" class="border border-gray-300 rounded-lg px-3 py-2.5 text-sm bg-white">
+                        <option value="" disabled selected>-- Year --</option>
+                        <option value="2079">2079</option>
+                        <option value="2080">2080</option>
+                        <option value="2081">2081</option>
+                        <option value="2082">2082</option>
+                        <option value="2083">2083</option>
+                    </select>
+                    <button type="button" id="loadQuestionsBtn" class="bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-lg px-4 py-2.5 text-sm shadow">
+                        <i class="fa-solid fa-rotate mr-1"></i> Load Questions
+                    </button>
+                </div>
+
+                <div id="manageList" class="space-y-3">
+                    <div class="text-sm text-gray-400 italic">No questions loaded yet.</div>
+                </div>
+                <p id="manageStatus" class="mt-4 text-sm font-bold hidden"></p>
+            </div>
+
+            <!-- PAID STUDENTS / ACCESS MANAGER CARD -->
+            <div id="paidSection" class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 mb-12">
+                <h2 class="text-xl font-black text-slate-900 mb-1 border-b border-slate-200 pb-2">💳 Paid Students & Access Control</h2>
+                <p class="text-sm text-slate-500 mb-4">After a student pays <strong>Rs. 250</strong> via WhatsApp QR, add their <strong>email</strong> and select which <strong>class</strong> they bought. They will use that email to unlock <code>reader.html</code>.</p>
+
+                <form id="paidStudentForm" class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Student Email (Login ID)</label>
+                        <input type="email" id="paidEmail" required placeholder="student@example.com" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Student Name (Optional)</label>
+                        <input type="text" id="paidName" placeholder="Sita Sharma" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Purchased Class Access</label>
+                        <select id="paidClass" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                            <option value="" disabled selected>-- Select Class --</option>
+                            <option value="bbs1">BBS 1st Year Only</option>
+                            <option value="class10">Class 10 (SEE) Only</option>
+                            <option value="class11_12">Class 11 & 12 Only</option>
+                            <option value="all">All Classes (Full Access)</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg px-4 py-2.5 text-sm shadow">
+                            <i class="fa-solid fa-user-check mr-1"></i> Save / Activate Student
+                        </button>
+                    </div>
+                </form>
+                <p id="paidStatusMsg" class="mb-4 text-sm font-bold hidden"></p>
+
+                <h3 class="text-sm font-bold text-gray-700 mb-2">Active Paid Students</h3>
+                <div id="paidStudentsList" class="space-y-2">
+                    <div class="text-sm text-gray-400 italic">Loading paid students...</div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs">
+            <p class="font-bold text-slate-200">Concept Gate Nepal — Admin Control Center</p>
+            <p class="mt-1">&copy; 2026 Concept Gate Nepal. Authorized personnel only.</p>
+        </footer>
+    </div>
+
     <!-- VISUAL TABLE BUILDER MODAL -->
-    <div id="tableBuilderModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4 overflow-y-auto">
+    <div id="tableBuilderModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-[150] p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full p-6 my-8">
             <div class="flex justify-between items-center mb-4 border-b pb-3">
                 <div>
@@ -237,8 +356,15 @@
 
     <input type="file" id="directImageInput" accept="image/*" style="display: none;">
 
-    <!-- 1. Dropdown + Visual Table Builder + Image Upload Logic -->
+    <!-- 1. Admin Login + Dropdown + Visual Table Builder + Image Upload Logic -->
     <script>
+        // =====================================================
+        // CHANGE ADMIN USERNAME & PASSWORD HERE
+        // =====================================================
+        const ADMIN_USERNAME = "concept";
+        const ADMIN_PASSWORD = "concept@20$";
+
+        window.isAdminAuthenticated = false;
         window.editors = { question: null, answer: null };
         window.activeEditorForImage = 'question';
         window.tableBuilderTarget = 'question';
@@ -246,6 +372,56 @@
         window.editingQuestionId = null;
 
         let gridData = [];
+
+        window.toggleAdminPassVisibility = function() {
+            const inp = document.getElementById('adminPasswordInput');
+            const icon = document.getElementById('adminPassEyeIcon');
+            if (inp.type === 'password') {
+                inp.type = 'text';
+                icon.className = 'fa-solid fa-eye-slash text-sm';
+            } else {
+                inp.type = 'password';
+                icon.className = 'fa-solid fa-eye text-sm';
+            }
+        };
+
+        window.logoutAdmin = function() {
+            sessionStorage.removeItem('cg_admin_auth');
+            window.isAdminAuthenticated = false;
+            window.location.reload();
+        };
+
+        function unlockAdminUI() {
+            window.isAdminAuthenticated = true;
+            document.getElementById('adminLoginGate').classList.add('hidden');
+            document.getElementById('adminApp').classList.remove('hidden');
+            if (typeof window.startAdminEditors === 'function' && !window.editors.question) {
+                window.startAdminEditors();
+            }
+        }
+
+        // Check sessionStorage on load
+        if (sessionStorage.getItem('cg_admin_auth') === 'true') {
+            window.isAdminAuthenticated = true;
+            document.getElementById('adminLoginGate').classList.add('hidden');
+            document.getElementById('adminApp').classList.remove('hidden');
+        }
+
+        document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const u = document.getElementById('adminUsernameInput').value.trim();
+            const p = document.getElementById('adminPasswordInput').value;
+            const err = document.getElementById('adminLoginError');
+
+            if (u === ADMIN_USERNAME && p === ADMIN_PASSWORD) {
+                err.classList.add('hidden');
+                sessionStorage.setItem('cg_admin_auth', 'true');
+                unlockAdminUI();
+            } else {
+                err.textContent = '❌ Invalid admin username or password.';
+                err.classList.remove('hidden');
+            }
+        });
 
         window.insertHtmlIntoEditor = function(editor, html) {
             if (!editor) return false;
@@ -358,7 +534,8 @@
 
             const statusMsg = document.getElementById('statusMsg');
             statusMsg.classList.add('hidden');
-            document.getElementById('formCard').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('formCard')?.scrollIntoView?.({ behavior: 'smooth' });
+            document.getElementById('addSection').scrollIntoView({ behavior: 'smooth' });
         };
 
         window.exitEditMode = function(clearEditors = true) {
@@ -596,6 +773,7 @@
             collection,
             addDoc,
             updateDoc,
+            setDoc,
             deleteDoc,
             doc,
             query,
@@ -635,6 +813,9 @@
         }
 
         function initEditors() {
+            if (!window.isAdminAuthenticated) return;
+            if (window.editors.question && window.editors.answer) return;
+
             if (typeof SUNEDITOR === 'undefined') {
                 document.getElementById('editor-error').style.display = 'block';
                 return;
@@ -673,6 +854,8 @@
                 errorBox.innerHTML = `<strong>Editor init error:</strong> ${err.message}`;
             }
         }
+
+        window.startAdminEditors = initEditors;
 
         function hasContent(editor) {
             if (!editor) return false;
@@ -795,7 +978,7 @@
                     const preview = (temp.textContent || '').trim().slice(0, 110);
 
                     const row = document.createElement('div');
-                    row.className = 'flex items-center justify-between gap-4 p-4 bg-gray-50 border border-gray-200 rounded-lg';
+                    row.className = 'flex items-center justify-between gap-4 p-4 bg-slate-50 border border-slate-200 rounded-xl';
                     row.innerHTML = `
                         <div class="text-sm text-gray-800 flex-1 min-w-0">
                             <span class="font-bold text-indigo-700 mr-2">Q${idx + 1}.</span>
@@ -873,7 +1056,7 @@
                 paidStudentsList.innerHTML = '';
                 list.forEach(stu => {
                     const row = document.createElement('div');
-                    row.className = 'flex items-center justify-between gap-3 p-3 bg-gray-50 border border-gray-200 rounded-lg text-sm';
+                    row.className = 'flex items-center justify-between gap-3 p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm';
                     row.innerHTML = `
                         <div>
                             <span class="font-bold text-gray-800">${stu.email}</span>
@@ -917,25 +1100,14 @@
             }
 
             try {
-                // Document ID = lowercased email
                 const stuRef = doc(db, "paid_students", emailRaw);
-                await updateDoc(stuRef, {
+                await setDoc(stuRef, {
                     email: emailRaw,
                     name: nameVal || 'Student',
                     classLevel: classVal,
                     active: true,
                     paidAt: serverTimestamp()
-                }).catch(async () => {
-                    // If doc doesn't exist, create it
-                    const { setDoc } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
-                    await setDoc(stuRef, {
-                        email: emailRaw,
-                        name: nameVal || 'Student',
-                        classLevel: classVal,
-                        active: true,
-                        paidAt: serverTimestamp()
-                    });
-                });
+                }, { merge: true });
 
                 showPaidStatus(`✅ Access activated for ${emailRaw} (${classVal})`, 'text-green-600');
                 paidStudentForm.reset();
@@ -949,9 +1121,11 @@
         loadPaidStudents();
 
         if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initEditors);
+            document.addEventListener('DOMContentLoaded', () => {
+                if (window.isAdminAuthenticated) initEditors();
+            });
         } else {
-            initEditors();
+            if (window.isAdminAuthenticated) initEditors();
         }
     </script>
 </body>
