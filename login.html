@@ -13,7 +13,7 @@
             <div class="w-14 h-14 bg-blue-600 text-white rounded-2xl flex items-center justify-center font-black text-xl mx-auto mb-3 shadow">
                 CG
             </div>
-            <h1 class="text-3xl font-black text-blue-950">Concept Gate Nepal</h1>
+            <h1 id="pageTitle" class="text-3xl font-black text-blue-950">Concept Gate Nepal</h1>
             <p id="subtitleText" class="text-slate-500 mt-1 text-sm">Login to access your premium eBook portal</p>
         </div>
 
@@ -44,9 +44,21 @@
             <div class="font-black text-slate-900 mb-1 flex items-center gap-1.5">
                 <i class="fa-solid fa-circle-info text-blue-600"></i> About Concept Gate Nepal
             </div>
-            Concept Gate Nepal provides digital exam preparation materials for Class 10 (SEE), Class 11 & 12, and BBS 1st Year (TU). After payment via WhatsApp QR, your email is activated for the eBook reader.
-            <div class="mt-2 font-bold text-slate-800">
-                <i class="fa-brands fa-whatsapp text-green-600 mr-1"></i> WhatsApp: +977 9766258368
+            Concept Gate Nepal provides digital exam preparation materials for Class 10 (SEE), Class 11 & 12, and BBS 1st Year (TU) for <strong>Rs. 250</strong>. After payment via WhatsApp QR, your email is activated for the eBook reader.
+            
+            <div class="mt-3 pt-3 border-t border-slate-200">
+                <div class="font-bold text-slate-800 mb-1.5">Contact Us on WhatsApp:</div>
+                <div class="flex flex-wrap gap-1.5">
+                    <a href="https://wa.me/9779766258368" target="_blank" class="bg-green-100 hover:bg-green-200 text-green-800 font-bold px-2.5 py-1 rounded-lg inline-flex items-center gap-1">
+                        <i class="fa-brands fa-whatsapp"></i> +977 9766258368
+                    </a>
+                    <a href="https://wa.me/9779768836587" target="_blank" class="bg-green-100 hover:bg-green-200 text-green-800 font-bold px-2.5 py-1 rounded-lg inline-flex items-center gap-1">
+                        <i class="fa-brands fa-whatsapp"></i> +977 9768836587
+                    </a>
+                    <a href="https://wa.me/9779717397381" target="_blank" class="bg-green-100 hover:bg-green-200 text-green-800 font-bold px-2.5 py-1 rounded-lg inline-flex items-center gap-1">
+                        <i class="fa-brands fa-whatsapp"></i> +977 9717397381
+                    </a>
+                </div>
             </div>
         </div>
 
@@ -67,7 +79,7 @@
             projectId: "nepplaygaming",
             storageBucket: "nepplaygaming.firebasestorage.app",
             messagingSenderId: "893645645520",
-            appId: "1:893645645520:web:09d4cb4069dae55d6ee4d5"
+            appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5"
         };
 
         const app = initializeApp(firebaseConfig);
@@ -83,8 +95,8 @@
         toggleBtn.addEventListener('click', (e) => {
             e.preventDefault();
             isLoginMode = !isLoginMode;
-            document.querySelector('h1').textContent = isLoginMode ? 'Concept Gate Nepal' : 'Join Concept Gate Nepal';
-            document.getElementById('subtitleText').textContent = isLoginMode ? 'Login to access your premium eBook portal' : 'Register first, then pay on WhatsApp to activate';
+            document.getElementById('pageTitle').textContent = isLoginMode ? 'Concept Gate Nepal' : 'Join Concept Gate Nepal';
+            document.getElementById('subtitleText').textContent = isLoginMode ? 'Login to access your premium eBook portal' : 'Register first, then pay Rs. 250 on WhatsApp to activate';
             submitBtn.textContent = isLoginMode ? 'Login' : 'Register';
             toggleBtn.textContent = isLoginMode ? 'Register here' : 'Login here';
             errorMsg.classList.add('hidden');
@@ -113,7 +125,7 @@
                         createdAt: new Date()
                     });
 
-                    alert("Account created! Please contact Concept Gate Nepal on WhatsApp (+977 9766258368) to pay via QR and unlock your class.");
+                    alert("Account created! Please contact Concept Gate Nepal on WhatsApp (+977 9766258368 / +977 9768836587 / +977 9717397381) to pay Rs. 250 via QR and unlock your class.");
                     window.location.href = 'index.html';
                 }
             } catch (error) {
