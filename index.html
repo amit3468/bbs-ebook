@@ -3,153 +3,262 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BBS 1st Year Premium eBook - Old is Gold</title>
+    <title>Concept Gate Nepal - Premium Digital eBooks & Old is Gold Solutions</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; }
         .hero-bg {
-            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
             position: relative;
             overflow: hidden;
         }
         .hero-bg::before {
             content: '';
             position: absolute;
-            top: -50%; right: -20%;
-            width: 600px; height: 600px;
-            background: radial-gradient(circle, rgba(59,130,246,0.3) 0%, transparent 70%);
+            top: -30%; right: -15%;
+            width: 650px; height: 650px;
+            background: radial-gradient(circle, rgba(250,204,21,0.25) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            bottom: -40%; left: -10%;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(59,130,246,0.35) 0%, transparent 70%);
             border-radius: 50%;
         }
         .glass-card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .course-card:hover {
+            transform: translateY(-6px);
         }
     </style>
 </head>
 <body class="text-gray-800 antialiased">
 
-    <!-- HERO SECTION -->
-    <header class="hero-bg text-white pt-16 pb-24 px-4 relative">
-        <div class="max-w-4xl mx-auto text-center relative z-10">
-            <span class="bg-yellow-500 text-black text-xs font-black px-4 py-1.5 rounded-full uppercase tracking-wider mb-6 inline-block shadow-lg">
-                🔥 New Curriculum (2080) Updated
-            </span>
-            <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight">
-                BBS 1st Year <br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-500">Premium Old is Gold</span> eBook
-            </h1>
-            <p class="text-lg md:text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
-                Get 5 Years of Past Paper Solutions + Complete New Curriculum Notes for Accounts, Economics, and Business Math. Stop carrying heavy books—study directly on your phone!
-            </p>
-            
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="https://wa.me/9779766258368?text=Hi%20Admin,%20I%20want%20to%20buy%20the%20BBS%201st%20Year%20Premium%20eBook%20for%20Rs%20250.%20My%20name%20is:%20" target="_blank" class="w-full sm:w-auto bg-green-500 hover:bg-green-400 text-white font-black py-4 px-10 rounded-xl text-xl transition shadow-[0_0_20px_rgba(34,197,94,0.4)] flex items-center justify-center gap-3">
-                    <i class="fa-brands fa-whatsapp text-2xl"></i> Unlock for Rs. 250
+    <!-- TOP NAV -->
+    <nav class="bg-white/90 backdrop-blur border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-black text-lg shadow">
+                    CG
+                </div>
+                <div>
+                    <span class="font-black text-lg text-gray-900 leading-none block">Concept Gate Nepal</span>
+                    <span class="text-[11px] font-bold text-blue-600 uppercase tracking-wider">Learn • Practice • Excel</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="login.html" class="text-sm font-bold text-gray-700 hover:text-blue-600 px-3 py-2 rounded-lg transition">
+                    <i class="fa-solid fa-right-to-bracket mr-1"></i> Login
+                </a>
+                <a href="reader.html" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold px-4 py-2 rounded-lg transition shadow">
+                    <i class="fa-solid fa-book-open mr-1"></i> My eBook
                 </a>
             </div>
-            <p class="text-sm text-blue-200 mt-4"><i class="fa-solid fa-lock mr-1"></i> 100% Safe Payment via eSewa / Khalti</p>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero-bg text-white pt-16 pb-24 px-4 relative">
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <span class="bg-yellow-400 text-slate-900 text-xs font-black px-4 py-1.5 rounded-full uppercase tracking-wider mb-6 inline-block shadow-lg">
+                🔥 Updated 2080–2083 Curriculum & Old is Gold Solutions
+            </span>
+            <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight">
+                Concept Gate Nepal <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-amber-400 to-orange-500">
+                    Premium Exam eBooks
+                </span>
+            </h1>
+            <p class="text-lg md:text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
+                Complete digital library for <strong>Class 10 (SEE)</strong>, <strong>Class 11 & 12</strong>, and <strong>BBS 1st Year (TU)</strong>. Solved past papers, accounting tables, diagrams, and chapter-wise notes — right on your phone.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#courses" class="w-full sm:w-auto bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-black py-4 px-10 rounded-xl text-lg transition shadow-xl">
+                    <i class="fa-solid fa-layer-group mr-2"></i> Explore All Classes
+                </a>
+                <a href="https://wa.me/9779766258368?text=Hi%20Concept%20Gate%20Nepal,%20I%20want%20to%20buy%20an%20eBook.%20My%20name%20is:%20" target="_blank" class="w-full sm:w-auto bg-green-500 hover:bg-green-400 text-white font-black py-4 px-10 rounded-xl text-lg transition shadow-[0_0_20px_rgba(34,197,94,0.45)] flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i> Chat on WhatsApp
+                </a>
+            </div>
+            <p class="text-sm text-blue-200 mt-4">
+                <i class="fa-solid fa-lock mr-1"></i> Safe Payment via eSewa / Khalti QR • Instant Email Activation
+            </p>
         </div>
     </header>
 
-    <!-- WHAT'S INSIDE SECTION -->
-    <section class="max-w-5xl mx-auto px-4 -mt-12 relative z-20">
+    <!-- COURSES / PRICING SECTION -->
+    <section id="courses" class="max-w-6xl mx-auto px-4 -mt-12 relative z-20 pb-16">
         <div class="glass-card rounded-2xl shadow-2xl p-6 md:p-10">
-            <h2 class="text-2xl md:text-3xl font-black text-center text-gray-900 mb-8">📚 What's Inside the eBook?</h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Feature 1 -->
-                <div class="flex items-start gap-4 p-4 rounded-xl bg-blue-50 border border-blue-100">
-                    <div class="w-12 h-12 bg-blue-600 text-white rounded-lg flex items-center justify-center text-xl flex-shrink-0 shadow-md">
-                        <i class="fa-solid fa-file-invoice"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-lg text-gray-900">5 Years "Old is Gold"</h3>
-                        <p class="text-sm text-gray-600 mt-1">Solved past papers from 2075 to 2079. Perfect for understanding exam patterns.</p>
-                    </div>
-                </div>
-
-                <!-- Feature 2 -->
-                <div class="flex items-start gap-4 p-4 rounded-xl bg-green-50 border border-green-100">
-                    <div class="w-12 h-12 bg-green-600 text-white rounded-lg flex items-center justify-center text-xl flex-shrink-0 shadow-md">
-                        <i class="fa-solid fa-book-open-reader"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-lg text-gray-900">New Curriculum (2080)</h3>
-                        <p class="text-sm text-gray-600 mt-1">Complete notes and exercises based on the latest TU syllabus.</p>
-                    </div>
-                </div>
-
-                <!-- Feature 3 -->
-                <div class="flex items-start gap-4 p-4 rounded-xl bg-purple-50 border border-purple-100">
-                    <div class="w-12 h-12 bg-purple-600 text-white rounded-lg flex items-center justify-center text-xl flex-shrink-0 shadow-md">
-                        <i class="fa-solid fa-mobile-screen"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-lg text-gray-900">Mobile Friendly</h3>
-                        <p class="text-sm text-gray-600 mt-1">Read anytime, anywhere. No need to carry heavy guides.</p>
-                    </div>
-                </div>
-
-                <!-- Feature 4 -->
-                <div class="flex items-start gap-4 p-4 rounded-xl bg-yellow-50 border border-yellow-100">
-                    <div class="w-12 h-12 bg-yellow-500 text-white rounded-lg flex items-center justify-center text-xl flex-shrink-0 shadow-md">
-                        <i class="fa-solid fa-shield-halved"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-lg text-gray-900">Highly Secure</h3>
-                        <p class="text-sm text-gray-600 mt-1">Protected against copying and screenshots. Personalized for your account.</p>
-                    </div>
-                </div>
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-black text-gray-900 mb-2">🎓 Choose Your Class eBook</h2>
+                <p class="text-gray-500 max-w-2xl mx-auto">Pay via WhatsApp QR code and get access to the single student portal (<code>reader.html</code>) unlocked for your purchased class.</p>
             </div>
 
-            <!-- Subjects List -->
-            <div class="mt-8 bg-gray-50 rounded-xl p-6 border border-gray-200">
-                <h3 class="font-black text-gray-900 mb-4"><i class="fa-solid fa-check-circle text-green-500 mr-2"></i> Subjects Covered:</h3>
-                <div class="flex flex-wrap gap-3">
-                    <span class="bg-white border border-gray-300 px-4 py-2 rounded-full text-sm font-bold shadow-sm">Financial Accounting</span>
-                    <span class="bg-white border border-gray-300 px-4 py-2 rounded-full text-sm font-bold shadow-sm">Business Economics</span>
-                    <span class="bg-white border border-gray-300 px-4 py-2 rounded-full text-sm font-bold shadow-sm">Business Mathematics</span>
-                    <span class="bg-white border border-gray-300 px-4 py-2 rounded-full text-sm font-bold shadow-sm">Business English</span>
-                    <span class="bg-white border border-gray-300 px-4 py-2 rounded-full text-sm font-bold shadow-sm">Microeconomics</span>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- CLASS 10 (SEE) -->
+                <div class="course-card bg-white rounded-2xl p-6 border-2 border-blue-100 hover:border-blue-500 shadow-md transition-all duration-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-blue-100 text-blue-700 text-xs font-black px-3 py-1 rounded-full uppercase">SEE Preparation</span>
+                            <span class="text-2xl font-black text-blue-600">Rs. 200</span>
+                        </div>
+                        <h3 class="text-2xl font-black text-gray-900 mb-1">Class 10 (SEE)</h3>
+                        <p class="text-sm text-gray-500 mb-4">Complete notes, solved Old is Gold papers, and important model sets for all SEE subjects.</p>
+
+                        <ul class="space-y-2 text-sm text-gray-700 mb-6">
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Mathematics, Science & English</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Nepali & Social Studies</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Year-wise solutions (2079–2083)</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Mobile-friendly rich tables & diagrams</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/9779766258368?text=Hi%20Concept%20Gate%20Nepal,%20I%20want%20to%20buy%20Class%2010%20(SEE)%20eBook%20for%20Rs.%20200.%20My%20name%20is:%20" target="_blank" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-3 rounded-xl text-center transition shadow flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Buy Class 10 eBook
+                    </a>
+                </div>
+
+                <!-- CLASS 11 & 12 -->
+                <div class="course-card bg-white rounded-2xl p-6 border-2 border-emerald-100 hover:border-emerald-500 shadow-md transition-all duration-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-emerald-100 text-emerald-700 text-xs font-black px-3 py-1 rounded-full uppercase">+2 Science & Mgmt</span>
+                            <span class="text-2xl font-black text-emerald-600">Rs. 300</span>
+                        </div>
+                        <h3 class="text-2xl font-black text-gray-900 mb-1">Class 11 & 12</h3>
+                        <p class="text-sm text-gray-500 mb-4">Exam-focused guides, past question solutions, and formula tables for Science and Management streams.</p>
+
+                        <ul class="space-y-2 text-sm text-gray-700 mb-6">
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Physics, Chemistry & Biology</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Accountancy & Economics</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i> NEB exam style solutions & tables</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Updated syllabus notes</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/9779766258368?text=Hi%20Concept%20Gate%20Nepal,%20I%20want%20to%20buy%20Class%2011%20%26%2012%20eBook%20for%20Rs.%20300.%20My%20name%20is:%20" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl text-center transition shadow flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Buy Class 11 & 12
+                    </a>
+                </div>
+
+                <!-- BBS 1ST YEAR -->
+                <div class="course-card bg-white rounded-2xl p-6 border-2 border-amber-200 hover:border-amber-500 shadow-md transition-all duration-200 flex flex-col justify-between relative">
+                    <div class="absolute -top-3 right-4 bg-amber-500 text-white text-[11px] font-black px-3 py-1 rounded-full shadow">
+                        🔥 Most Popular
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-amber-100 text-amber-800 text-xs font-black px-3 py-1 rounded-full uppercase">Tribhuvan University</span>
+                            <span class="text-2xl font-black text-amber-600">Rs. 250</span>
+                        </div>
+                        <h3 class="text-2xl font-black text-gray-900 mb-1">BBS 1st Year</h3>
+                        <p class="text-sm text-gray-500 mb-4">Old is Gold solutions for MGT 201, 202, 203, 211, and 213 with clean accounting tables.</p>
+
+                        <ul class="space-y-2 text-sm text-gray-700 mb-6">
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Business English & Statistics</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Microeconomics</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Financial Accounting (MGT 211)</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Principles of Management</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/9779766258368?text=Hi%20Concept%20Gate%20Nepal,%20I%20want%20to%20buy%20BBS%201st%20Year%20eBook%20for%20Rs.%20250.%20My%20name%20is:%20" target="_blank" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-black py-3 rounded-xl text-center transition shadow flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Buy BBS 1st Year
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- HOW IT WORKS / CTA -->
-    <section class="py-20 text-center px-4">
-        <h2 class="text-3xl font-black text-gray-900 mb-10">How to Get Access</h2>
-        
-        <div class="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-            <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-                <div class="text-4xl font-black text-blue-200 mb-2">1</div>
-                <h3 class="font-bold text-lg mb-2">Pay Rs. 250</h3>
-                <p class="text-sm text-gray-500">Click the button below and send us a message on WhatsApp.</p>
+    <!-- FEATURES SECTION -->
+    <section class="max-w-5xl mx-auto px-4 py-12">
+        <h2 class="text-3xl font-black text-center text-gray-900 mb-10">✨ Why Students Choose Concept Gate Nepal</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-gray-200 shadow-sm">
+                <div class="w-12 h-12 bg-blue-600 text-white rounded-xl flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-table"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-gray-900">Real Exam-Style Tables</h3>
+                    <p class="text-sm text-gray-600 mt-1">Accounting and data tables slide smoothly left/right on mobile so no column is cut off.</p>
+                </div>
             </div>
-            <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-                <div class="text-4xl font-black text-blue-200 mb-2">2</div>
-                <h3 class="font-bold text-lg mb-2">Send Payment</h3>
-                <p class="text-sm text-gray-500">We will send you an eSewa/Khalti QR code. Send the screenshot.</p>
+            <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-gray-200 shadow-sm">
+                <div class="w-12 h-12 bg-emerald-600 text-white rounded-xl flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-eye"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-gray-900">Show / Hide Answers</h3>
+                    <p class="text-sm text-gray-600 mt-1">Practice first — reveal the step-by-step solution only when you tap “Show Answer”.</p>
+                </div>
             </div>
-            <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-                <div class="text-4xl font-black text-blue-200 mb-2">3</div>
-                <h3 class="font-bold text-lg mb-2">Get Access</h3>
-                <p class="text-sm text-gray-500">We will instantly send you the premium eBook link!</p>
+            <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-gray-200 shadow-sm">
+                <div class="w-12 h-12 bg-amber-500 text-white rounded-xl flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-gray-900">Personal Email Watermark</h3>
+                    <p class="text-sm text-gray-600 mt-1">Your name & paid email appear across the screen so screenshots can be traced.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-gray-200 shadow-sm">
+                <div class="w-12 h-12 bg-purple-600 text-white rounded-xl flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-gray-900">Instant WhatsApp Activation</h3>
+                    <p class="text-sm text-gray-600 mt-1">Pay via eSewa/Khalti QR, send screenshot, and your email unlocks immediately.</p>
+                </div>
             </div>
         </div>
+    </section>
 
-        <a href="https://wa.me/9779766258368?text=Hi%20Admin,%20I%20want%20to%20buy%20the%20BBS%201st%20Year%20Premium%20eBook%20for%20Rs%20250.%20My%20name%20is:%20" target="_blank" class="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-black py-5 px-12 rounded-2xl text-2xl transition shadow-2xl hover:-translate-y-1">
-            <i class="fa-solid fa-unlock-keyhole"></i> Get eBook Now
-        </a>
-        <p class="text-gray-500 mt-4 text-sm font-bold">Price: <span class="line-through text-red-400">Rs. 500</span> <span class="text-green-600 text-lg">Rs. 250</span> (Limited Time Offer)</p>
+    <!-- HOW IT WORKS -->
+    <section class="bg-slate-900 text-white py-16 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-black mb-10">How to Get Access</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10 text-left">
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                    <div class="text-3xl font-black text-yellow-400 mb-2">01</div>
+                    <h3 class="font-bold text-lg mb-1">Message on WhatsApp</h3>
+                    <p class="text-sm text-slate-300">Tell us which class you want (Class 10, Class 11/12, or BBS 1st Year) and your name.</p>
+                </div>
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                    <div class="text-3xl font-black text-yellow-400 mb-2">02</div>
+                    <h3 class="font-bold text-lg mb-1">Pay via QR</h3>
+                    <p class="text-sm text-slate-300">We send our eSewa/Khalti QR. Send the payment screenshot and your Gmail address.</p>
+                </div>
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                    <div class="text-3xl font-black text-yellow-400 mb-2">03</div>
+                    <h3 class="font-bold text-lg mb-1">Open Your eBook</h3>
+                    <p class="text-sm text-slate-300">We activate your email. Open <code>reader.html</code> and verify with your email to start studying.</p>
+                </div>
+            </div>
+
+            <a href="https://wa.me/9779766258368?text=Hi%20Concept%20Gate%20Nepal,%20I%20want%20to%20buy%20an%20eBook.%20Please%20send%20QR." target="_blank" class="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-slate-900 font-black py-4 px-10 rounded-2xl text-xl transition shadow-xl">
+                <i class="fa-brands fa-whatsapp text-2xl"></i> Message Admin on WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- ABOUT US -->
+    <section class="max-w-4xl mx-auto px-4 py-16 text-center">
+        <h2 class="text-2xl font-black text-gray-900 mb-4">About Concept Gate Nepal</h2>
+        <p class="text-gray-600 leading-relaxed max-w-3xl mx-auto">
+            Concept Gate Nepal is a digital learning initiative built to help Nepali students from Class 10 (SEE), Class 11 & 12, and BBS 1st Year (Tribhuvan University) study smarter. We provide organized, year-wise Old is Gold solutions, accounting tables, diagrams, and exam notes designed for fast mobile reading with personal access security.
+        </p>
     </section>
 
     <!-- FOOTER -->
     <footer class="bg-gray-900 text-gray-400 py-8 text-center text-sm">
-        <p>&copy; 2026 BBS Premium eBook. All rights reserved.</p>
-        <p class="mt-2 text-xs">Contact: +977 9766258368 | Safe & Secure Payments</p>
+        <p class="font-bold text-gray-200">Concept Gate Nepal</p>
+        <p class="mt-1">&copy; 2026 Concept Gate Nepal. All rights reserved.</p>
+        <p class="mt-2 text-xs">Contact: +977 9766258368 • eSewa / Khalti QR Accepted</p>
     </footer>
 
 </body>
