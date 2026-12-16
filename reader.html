@@ -434,6 +434,12 @@
             setDoc,
             serverTimestamp
         } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+        import {
+    getAuth,
+    signInWithCustomToken,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDydTDF5_DOC3BDH6YAbkcNu_NT0qmRcTc",
@@ -444,7 +450,8 @@
             appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5"
         };
         const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+const db = getFirestore(app);
+const auth = getAuth(app);
 
         const classSubjects = {
             'class10': [
