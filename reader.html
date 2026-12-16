@@ -646,6 +646,16 @@
             const stuRef = doc(db, "paid_students", emailLower);
             const stuSnap = await getDoc(stuRef);
 
+            // Optional: record unpaid login attempt so admin sees it in `users`
+try {
+    const { setDoc } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
+    await setDoc(doc(db, "users", emailLower), {
+        email: emailLower,
+        name: nameVal || 'Student',
+        paid: false,
+        lastAttemptAt: new Date()
+    }, { merge: true });
+} catch (e) {}
             if (!stuSnap.exists()) {
                 return { ok: false, message: '❌ This email is not activated yet. Please pay via QR on WhatsApp to Concept Gate Nepal and send your payment screenshot.' };
             }
