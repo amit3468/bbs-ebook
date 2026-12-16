@@ -362,7 +362,7 @@
     <!-- APP LOGIC -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-        import { getFirestore, collection, query, where, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+        import { getFirestore, collection, query, where, getDocs, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDydTDF5_DOC3BDH6YAbkcNu_NT0qmRcTc",
@@ -641,21 +641,28 @@
             watermarkDiv.innerHTML = watermarkHTML;
         }
 
-        async function verifyStudentWithFirestore(nameVal, emailVal) {
+                async function verifyStudentWithFirestore(nameVal, emailVal) {
             const emailLower = emailVal.trim().toLowerCase();
             const stuRef = doc(db, "paid_students", emailLower);
             const stuSnap = await getDoc(stuRef);
 
-            // Optional: record unpaid login attempt so admin sees it in `users`
-try {
-    const { setDoc } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
-    await setDoc(doc(db, "ebook_users", emailLower), {
-        email: emailLower,
-        name: nameVal || 'Student',
-        paid: false,
-        lastAttemptAt: new Date()
-    }, { merge: true });
-} catch (e) {}
+            const isPaid = stuSnap.exists() && stuSnap.data().active !== false;
+            const paidData = isPaid ? stuSnap.data() : null;
+
+            // Record/update this student in ebook_users (both paid and unpaid attempts)
+            try {
+                await setDoc(doc(db, "ebook_users", emailLower), {
+                    email: emailLower,
+                    name: nameVal || paidData?.name || 'Student',
+                    paid: isPaid,
+                    classLevel: paidData?.classLevel || null,
+                    app: "concept_gate_nepal",
+                    lastLoginAt: serverTimestamp()
+                }, { merge: true });
+            } catch (logErr) {
+                console.warn('Could not log to ebook_users:', logErr);
+            }
+
             if (!stuSnap.exists()) {
                 return { ok: false, message: '❌ This email is not activated yet. Please pay via QR on WhatsApp to Concept Gate Nepal and send your payment screenshot.' };
             }
