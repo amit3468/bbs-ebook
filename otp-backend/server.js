@@ -1,36 +1,59 @@
 
 const express = require("express");
+const rateLimit = require("express-rate-limit");
 const admin = require("firebase-admin");
 const crypto = require("crypto");
 
 const app = express();
-app.use(express.json());
 
-const PORT = process.env.PORT || 3000;
-const db = (() => {
-  if (!admin.apps.length) {
-    if (!process.env.FIREBASE_SERVICE_ACCOUNT) {
-      throw new Error("Missing FIREBASE_SERVICE_ACCOUNT");
-    }
+app.set("trust proxy", 1);
+app.use(express.json({ limit: "10kb" }));
 
-    const serviceAccount = JSON.parse(
-      process.env.FIREBASE_SERVICE_ACCOUNT
-    );
+// Required environment variables
+const {
+  FIREBASE_SERVICE_ACCOUNT,
+  OTP_SECRET,
+  MAILER_URL,
+  MAILER_SECRET
+} = process.env;
 
-    admin.initializeApp({
-      credential: admin.credential.cert(serviceAccount)
-    });
-  }
+if (!FIREBASE_SERVICE_ACCOUNT || !OTP_SECRET ||
+    !MAILER_URL || !MAILER_SECRET) {
+  throw new Error("Missing required environment variables.");
+}
 
-  return admin.firestore();
-})();
+if (OTP_SECRET.length < 32) {
+  throw new Error("OTP_SECRET must contain at least 32 characters.");
+}
 
-const OTP_SECRET = process.env.OTP_SECRET;
-const MAILER_URL = process.env.MAILER_URL;
-const MAILER_SECRET = process.env.MAILER_SECRET;
+// Firebase Admin initialization
+const serviceAccount = JSON.parse(FIREBASE_SERVICE_ACCOUNT);
 
-if (!OTP_SECRET || !MAILER_URL || !MAILER_SECRET) {
-  throw new Error("Missing required environment variables");
+admin.initializeApp({
+  credential: admin.credential.cert(serviceAccount)
+});
+
+const db = admin.firestore();
+
+// Rate limits by IP address
+const requestOtpLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: { message: "Too many code requests. Try again later." }
+});
+
+const verifyOtpLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: { message: "Too many verification attempts. Try again later." }
+});
+
+function validEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
 function hashOtp(email, otp) {
@@ -41,172 +64,223 @@ function hashOtp(email, otp) {
 }
 
 function safeEqual(a, b) {
-  const x = Buffer.from(a);
-  const y = Buffer.from(b);
-  return x.length === y.length && crypto.timingSafeEqual(x, y);
-}
+  const x = Buffer.from(a, "hex");
+  const y = Buffer.from(b, "hex");
 
-function validEmail(email) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  return x.length === y.length &&
+    crypto.timingSafeEqual(x, y);
 }
 
 app.get("/", (req, res) => {
-  res.json({ service: "Concept Gate Nepal OTP API", status: "running" });
+  res.json({
+    service: "Concept Gate Nepal OTP API",
+    status: "running"
+  });
 });
 
-// STEP 1: Request an OTP
-app.post("/auth/request-otp", async (req, res) => {
-  try {
-    const email = String(req.body.email || "").trim().toLowerCase();
+// REQUEST OTP
+app.post(
+  "/auth/request-otp",
+  requestOtpLimiter,
+  async (req, res) => {
+    try {
+      const email = String(req.body.email || "")
+        .trim()
+        .toLowerCase();
 
-    if (!validEmail(email)) {
-      return res.status(400).json({ message: "Enter a valid email." });
-    }
+      if (!validEmail(email)) {
+        return res.status(400).json({
+          message: "Enter a valid email address."
+        });
+      }
 
-    // Only activated students can request a code.
-    const paidSnap = await db.collection("paid_students").doc(email).get();
+      // Check existing admin activation record
+      const paidRef = db.collection("paid_students").doc(email);
+      const paidSnap = await paidRef.get();
 
-    if (!paidSnap.exists || paidSnap.data().active === false) {
-      return res.status(403).json({
-        message: "This email is not activated. Please contact the admin."
+      if (!paidSnap.exists || paidSnap.data().active === false) {
+        return res.status(403).json({
+          message: "This email is not activated. Contact the admin."
+        });
+      }
+
+      const challengeRef = db.collection("otp_challenges").doc(email);
+      const otp = String(crypto.randomInt(100000, 1000000));
+      const now = Date.now();
+
+      // Reserve a new code and enforce a resend cooldown.
+      const canSend = await db.runTransaction(async (tx) => {
+        const oldSnap = await tx.get(challengeRef);
+
+        if (oldSnap.exists) {
+          const old = oldSnap.data();
+
+          if (
+            old.lastSentAt &&
+            now - old.lastSentAt.toMillis() < 60000
+          ) {
+            return false;
+          }
+        }
+
+        tx.set(challengeRef, {
+          otpHash: hashOtp(email, otp),
+          expiresAt: admin.firestore.Timestamp.fromMillis(
+            now + 5 * 60 * 1000
+          ),
+          lastSentAt: admin.firestore.Timestamp.fromMillis(now),
+          attempts: 0
+        });
+
+        return true;
+      });
+
+      if (!canSend) {
+        return res.status(429).json({
+          message: "Wait one minute before requesting another code."
+        });
+      }
+
+      // Send email through your private Apps Script endpoint
+      const mailResponse = await fetch(MAILER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          secret: MAILER_SECRET,
+          email,
+          otp
+        })
+      });
+
+      if (!mailResponse.ok) {
+        throw new Error("Email service returned an error.");
+      }
+
+      const mailResult = await mailResponse.json();
+
+      if (!mailResult.success) {
+        throw new Error("Email service could not send the code.");
+      }
+
+      return res.json({
+        success: true,
+        message: "Verification code sent to your email."
+      });
+
+    } catch (error) {
+      console.error("Request OTP error:", error.message);
+
+      return res.status(500).json({
+        message: "Could not send the code. Please try again."
       });
     }
+  }
+);
 
-    const challengeRef = db.collection("otp_challenges").doc(email);
-    const oldSnap = await challengeRef.get();
-    const old = oldSnap.exists ? oldSnap.data() : null;
+// VERIFY OTP
+app.post(
+  "/auth/verify-otp",
+  verifyOtpLimiter,
+  async (req, res) => {
+    try {
+      const email = String(req.body.email || "")
+        .trim()
+        .toLowerCase();
 
-    // Basic resend limit: one code per 60 seconds.
-    if (
-      old &&
-      old.lastSentAt &&
-      Date.now() - old.lastSentAt.toMillis() < 60000
-    ) {
-      return res.status(429).json({
-        message: "Please wait one minute before requesting another code."
+      const otp = String(req.body.otp || "").trim();
+
+      if (!validEmail(email) || !/^\d{6}$/.test(otp)) {
+        return res.status(400).json({
+          message: "Enter a valid email and six-digit code."
+        });
+      }
+
+      const challengeRef = db.collection("otp_challenges").doc(email);
+      const paidRef = db.collection("paid_students").doc(email);
+
+      // Check the code, count attempts, and consume it atomically.
+      const paidData = await db.runTransaction(async (tx) => {
+        const challengeSnap = await tx.get(challengeRef);
+
+        if (!challengeSnap.exists) {
+          return { error: "No active code. Request a new one." };
+        }
+
+        const challenge = challengeSnap.data();
+
+        if (Date.now() > challenge.expiresAt.toMillis()) {
+          tx.delete(challengeRef);
+          return { error: "Code expired. Request a new one." };
+        }
+
+        if (challenge.attempts >= 5) {
+          tx.delete(challengeRef);
+          return { error: "Too many attempts. Request a new code." };
+        }
+
+        const submittedHash = hashOtp(email, otp);
+
+        if (!safeEqual(submittedHash, challenge.otpHash)) {
+          tx.update(challengeRef, {
+            attempts: admin.firestore.FieldValue.increment(1)
+          });
+
+          return { error: "Incorrect verification code." };
+        }
+
+        const paidSnap = await tx.get(paidRef);
+
+        if (!paidSnap.exists || paidSnap.data().active === false) {
+          tx.delete(challengeRef);
+          return { error: "Your student access is not active." };
+        }
+
+        tx.delete(challengeRef);
+        return paidSnap.data();
       });
-    }
 
-    const otp = String(crypto.randomInt(100000, 1000000));
+      if (paidData.error) {
+        return res.status(400).json({
+          message: paidData.error
+        });
+      }
 
-    await challengeRef.set({
-      otpHash: hashOtp(email, otp),
-      expiresAt: admin.firestore.Timestamp.fromMillis(Date.now() + 5 * 60 * 1000),
-      lastSentAt: admin.firestore.Timestamp.now(),
-      attempts: 0
-    });
+      // Use the existing activated student details.
+      const classLevel = paidData.classLevel || "bbs1";
+      const name = paidData.name || "Student";
 
-    const mailResponse = await fetch(MAILER_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        secret: MAILER_SECRET,
+      const uid = "student_" + crypto
+        .createHash("sha256")
+        .update(email)
+        .digest("hex");
+
+      const customToken = await admin.auth().createCustomToken(uid, {
         email,
-        otp
-      })
-    });
-
-    const mailResult = await mailResponse.json();
-
-    if (!mailResult.success) {
-      await challengeRef.delete();
-      throw new Error("Email delivery failed");
-    }
-
-    return res.json({
-      success: true,
-      message: "Verification code sent to your email."
-    });
-
-  } catch (error) {
-    console.error("OTP request error:", error.message);
-    return res.status(500).json({
-      message: "Could not send the code. Please try again later."
-    });
-  }
-});
-
-// STEP 2: Verify OTP and issue Firebase custom token
-app.post("/auth/verify-otp", async (req, res) => {
-  try {
-    const email = String(req.body.email || "").trim().toLowerCase();
-    const otp = String(req.body.otp || "").trim();
-
-    if (!validEmail(email) || !/^\d{6}$/.test(otp)) {
-      return res.status(400).json({ message: "Invalid email or code." });
-    }
-
-    const challengeRef = db.collection("otp_challenges").doc(email);
-    const challengeSnap = await challengeRef.get();
-
-    if (!challengeSnap.exists) {
-      return res.status(400).json({ message: "Code expired or not found." });
-    }
-
-    const challenge = challengeSnap.data();
-
-    if (Date.now() > challenge.expiresAt.toMillis()) {
-      await challengeRef.delete();
-      return res.status(400).json({ message: "Code expired. Request a new one." });
-    }
-
-    if (challenge.attempts >= 5) {
-      await challengeRef.delete();
-      return res.status(429).json({ message: "Too many attempts. Request a new code." });
-    }
-
-    const submittedHash = hashOtp(email, otp);
-
-    if (!safeEqual(submittedHash, challenge.otpHash)) {
-      await challengeRef.update({
-        attempts: admin.firestore.FieldValue.increment(1)
+        name,
+        classLevel,
+        student: true
       });
 
-      return res.status(400).json({ message: "Incorrect verification code." });
+      return res.json({
+        success: true,
+        token: customToken,
+        email,
+        name,
+        classLevel
+      });
+
+    } catch (error) {
+      console.error("Verify OTP error:", error.message);
+
+      return res.status(500).json({
+        message: "Verification failed. Please try again."
+      });
     }
-
-    // Re-check activation at verification time.
-    const paidSnap = await db.collection("paid_students").doc(email).get();
-
-    if (!paidSnap.exists || paidSnap.data().active === false) {
-      await challengeRef.delete();
-      return res.status(403).json({ message: "Your access is not active." });
-    }
-
-    const paid = paidSnap.data();
-    const classLevel = paid.classLevel || "bbs1";
-    const name = paid.name || "Student";
-
-    const uid = "student_" + crypto
-      .createHash("sha256")
-      .update(email)
-      .digest("hex");
-
-    const customToken = await admin.auth().createCustomToken(uid, {
-      email,
-      name,
-      classLevel,
-      student: true
-    });
-
-    await challengeRef.delete();
-
-    return res.json({
-      success: true,
-      token: customToken,
-      email,
-      name,
-      classLevel
-    });
-
-  } catch (error) {
-    console.error("OTP verification error:", error.message);
-    return res.status(500).json({
-      message: "Verification failed. Please try again."
-    });
   }
-});
+);
+
+const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
-  console.log(`OTP backend listening on port ${PORT}`);
+  console.log(`Concept Gate Nepal OTP API listening on ${PORT}`);
 });
