@@ -455,7 +455,8 @@
     getAuth,
     signInWithCustomToken,
     onAuthStateChanged,
-    signOut
+    signOut,
+    getIdTokenResult
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
         const firebaseConfig = {
@@ -469,6 +470,8 @@
         const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
+        const API_BASE = "https://concept-gate-nepal-otp.onrender.com";
+let otpSent = false;
 
         const classSubjects = {
             'class10': [
@@ -810,78 +813,192 @@ const auth = getAuth(app);
             window.scrollTo(0, 0);
         };
 
-        // --- STUDENT VERIFICATION & WATERMARK ---
-        let studentName = localStorage.getItem('ebook_student_name') || '';
-        let studentEmail = localStorage.getItem('ebook_student_email') || '';
-        const studentGate = document.getElementById('student-gate');
-        const watermarkDiv = document.getElementById('watermark');
-        const loginErrorMsg = document.getElementById('loginErrorMsg');
-        const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+        
+// --- STUDENT VERIFICATION & WATERMARK ---
 
-        function updateWatermark() {
-            if (!studentEmail) return;
-            document.getElementById('navStudentName').innerText = studentName || 'Student';
-            document.getElementById('navStudentEmail').innerText = studentEmail;
+let otpSent = false;
+let studentAllowedClass = null;
 
-            const badgeMap = {
-                'bbs1': 'BBS 1st Year Unlocked',
-                'class10': 'Class 10 Unlocked',
-                'class11_12': 'Class 11 & 12 Unlocked',
-                'all': 'All Classes Unlocked'
-            };
-            document.getElementById('accessBadgeText').innerText = badgeMap[studentAllowedClass] || 'Premium Unlocked';
+const loginForm = document.getElementById("studentLoginForm");
+const nameInput = document.getElementById("studentNameInput");
+const emailInput = document.getElementById("studentEmailInput");
+const otpInput = document.getElementById("studentOtpInput");
+const otpSection = document.getElementById("otpSection");
+const loginError = document.getElementById("loginErrorMsg");
+const loginButton = document.getElementById("loginSubmitBtn");
+const studentGate = document.getElementById("student-gate");
+const watermark = document.getElementById("watermark");
 
-            let watermarkHTML = '';
-            const label = `${studentEmail} • ${studentName || 'Student'} • Concept Gate Nepal`;
-            for (let i = 0; i < 36; i++) {
-                watermarkHTML += `<span>${label}</span>`;
+function showLoginError(message) {
+    if (loginError) {
+        loginError.textContent = message;
+        loginError.classList.remove("hidden");
+    }
+}
+
+function clearLoginError() {
+    if (loginError) {
+        loginError.textContent = "";
+        loginError.classList.add("hidden");
+    }
+}
+
+function showStudentAccess(name, email, classLevel) {
+    studentAllowedClass = classLevel;
+
+    localStorage.setItem("studentName", name);
+    localStorage.setItem("studentEmail", email);
+    localStorage.setItem("studentClass", classLevel);
+
+    if (studentGate) studentGate.classList.add("hidden");
+
+    if (watermark) {
+        watermark.textContent = `${name} | ${email} | CONCEPT GATE NEPAL`;
+        watermark.classList.remove("hidden");
+    }
+
+    const navName = document.getElementById("navStudentName");
+    const navEmail = document.getElementById("navStudentEmail");
+    const accessBadge = document.getElementById("accessBadgeText");
+
+    if (navName) navName.textContent = name;
+    if (navEmail) navEmail.textContent = email;
+    if (accessBadge) accessBadge.textContent = "Verified Student";
+}
+
+loginForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    clearLoginError();
+
+    const email = emailInput.value.trim().toLowerCase();
+    const otp = otpInput ? otpInput.value.trim() : "";
+
+    if (!email) {
+        showLoginError("Please enter your email address.");
+        return;
+    }
+
+    loginButton.disabled = true;
+
+    try {
+        if (!otpSent) {
+            loginButton.textContent = "Sending Code...";
+
+            const response = await fetch(`${API_BASE}/auth/request-otp`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Could not send verification code.");
             }
-            watermarkDiv.innerHTML = watermarkHTML;
+
+            otpSent = true;
+            otpSection.classList.remove("hidden");
+            loginButton.textContent = "Verify Code";
+            showLoginError("Verification code sent. Check your email.");
+            loginError.classList.remove("hidden");
+        } else {
+            if (!/^\d{6}$/.test(otp)) {
+                throw new Error("Please enter the six-digit verification code.");
+            }
+
+            loginButton.textContent = "Verifying...";
+
+            const response = await fetch(`${API_BASE}/auth/verify-otp`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, otp })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Verification failed.");
+            }
+
+            await signInWithCustomToken(auth, data.token);
+
+            showStudentAccess(
+                data.name || "Student",
+                data.email || email,
+                data.classLevel
+            );
+
+            otpSent = false;
+            otpInput.value = "";
+            loginButton.textContent = "Send Verification Code";
         }
+    } catch (error) {
+        showLoginError(error.message || "Something went wrong.");
+    } finally {
+        loginButton.disabled = false;
 
-        async function verifyStudentWithFirestore(nameVal, emailVal) {
-            const emailLower = emailVal.trim().toLowerCase();
-            const stuRef = doc(db, "paid_students", emailLower);
-            const stuSnap = await getDoc(stuRef);
-
-            const isPaid = stuSnap.exists() && stuSnap.data().active !== false;
-            const paidData = isPaid ? stuSnap.data() : null;
-
-            // Log signup/login attempt to ebook_users so Admin Panel sees registered students
-            try {
-                await setDoc(doc(db, "ebook_users", emailLower), {
-                    email: emailLower,
-                    name: nameVal || paidData?.name || 'Student',
-                    paid: isPaid,
-                    classLevel: paidData?.classLevel || null,
-                    app: "concept_gate_nepal",
-                    lastLoginAt: serverTimestamp()
-                }, { merge: true });
-            } catch (logErr) {
-                console.warn('Could not log to ebook_users:', logErr);
-            }
-
-            if (!stuSnap.exists()) {
-                return { ok: false, message: '❌ This email is not activated yet. Please pay Rs. 250 via QR on WhatsApp to Concept Gate Nepal and send your payment screenshot.' };
-            }
-
-            const data = stuSnap.data();
-            if (data.active === false) {
-                return { ok: false, message: '❌ Your access is currently inactive. Please contact Concept Gate Nepal admin on WhatsApp.' };
-            }
-
-            studentName = nameVal || data.name || 'Student';
-            studentEmail = emailLower;
-            studentAllowedClass = data.classLevel || 'bbs1';
-
-            localStorage.setItem('ebook_student_name', studentName);
-            localStorage.setItem('ebook_student_email', studentEmail);
-            localStorage.setItem('ebook_allowed_class', studentAllowedClass);
-
-            return { ok: true };
+        if (!otpSent) {
+            loginButton.textContent = "Send Verification Code";
+        } else if (loginButton.textContent === "Sending Code...") {
+            loginButton.textContent = "Verify Code";
         }
+    }
+});
 
-        async function checkStudentSession() {
+// Check Firebase login whenever the reader opens or reloads.
+onAuthStateChanged(auth, async function(user) {
+    if (user) {
+        try {
+            const tokenResult = await getIdTokenResult(user);
+            const claims = tokenResult.claims;
+
+            if (
+                claims.student !== true ||
+                !claims.email ||
+                !["class10", "class11_12", "bbs1"].includes(claims.classLevel)
+            ) {
+                await signOut(auth);
+                return;
+            }
+
+            showStudentAccess(
+                claims.name || "Student",
+                claims.email,
+                claims.classLevel
+            );
+        } catch (error) {
+            console.error("Session verification failed:", error);
+            await signOut(auth);
+        }
+    } else {
+        studentAllowedClass = null;
+
+        if (studentGate) studentGate.classList.remove("hidden");
+        if (watermark) watermark.classList.add("hidden");
+
+        localStorage.removeItem("studentName");
+        localStorage.removeItem("studentEmail");
+        localStorage.removeItem("studentClass");
+    }
+});
+
+// Log out and return to the student login screen.
+window.switchStudent = async function() {
+    await signOut(auth);
+
+    otpSent = false;
+
+    if (loginForm) loginForm.reset();
+    if (otpSection) otpSection.classList.add("hidden");
+
+    if (loginButton) {
+        loginButton.textContent = "Send Verification Code";
+    }
+
+    clearLoginError();
+};
+
+
             if (studentName && studentEmail) {
                 try {
                     const res = await verifyStudentWithFirestore(studentName, studentEmail);
