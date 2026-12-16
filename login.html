@@ -3,37 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - BBS Premium eBook</title>
+    <title>Login & Register - Concept Gate Nepal</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
-<body class="bg-gray-100 flex items-center justify-center min-h-screen">
-    <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md">
-        <div class="text-center mb-8">
-            <h1 class="text-3xl font-black text-blue-900">BBS Premium</h1>
-            <p class="text-gray-500 mt-2">Login to access your eBook</p>
+<body class="bg-slate-900 flex items-center justify-center min-h-screen p-4 font-sans">
+    <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md">
+        <div class="text-center mb-6">
+            <div class="w-14 h-14 bg-blue-600 text-white rounded-2xl flex items-center justify-center font-black text-xl mx-auto mb-3 shadow">
+                CG
+            </div>
+            <h1 class="text-3xl font-black text-blue-950">Concept Gate Nepal</h1>
+            <p id="subtitleText" class="text-slate-500 mt-1 text-sm">Login to access your premium eBook portal</p>
         </div>
 
-        <div id="errorMsg" class="hidden bg-red-100 text-red-700 p-3 rounded-lg mb-4 text-sm font-bold text-center"></div>
+        <div id="errorMsg" class="hidden bg-red-100 text-red-700 p-3 rounded-lg mb-4 text-xs font-bold text-center"></div>
 
         <form id="authForm" class="space-y-4">
             <div>
-                <label class="block text-gray-700 text-sm font-bold mb-2">Email Address</label>
+                <label class="block text-gray-700 text-sm font-bold mb-1">Email Address</label>
                 <input type="email" id="email" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500" placeholder="student@example.com">
             </div>
             <div>
-                <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                <label class="block text-gray-700 text-sm font-bold mb-1">Password</label>
                 <input type="password" id="password" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500" placeholder="••••••••">
             </div>
-            
-            <button type="submit" id="submitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-3 rounded-lg transition mt-4">
+
+            <button type="submit" id="submitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-3 rounded-lg transition mt-2 shadow">
                 Login
             </button>
         </form>
 
-        <p class="text-center text-sm text-gray-600 mt-6">
-            Don't have an account? 
+        <p class="text-center text-sm text-gray-600 mt-5">
+            Don't have an account?
             <a href="#" id="toggleAuth" class="text-blue-600 font-bold hover:underline">Register here</a>
         </p>
+
+        <!-- ABOUT US BOX -->
+        <div class="mt-6 p-4 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600 leading-relaxed">
+            <div class="font-black text-slate-900 mb-1 flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-info text-blue-600"></i> About Concept Gate Nepal
+            </div>
+            Concept Gate Nepal provides digital exam preparation materials for Class 10 (SEE), Class 11 & 12, and BBS 1st Year (TU). After payment via WhatsApp QR, your email is activated for the eBook reader.
+            <div class="mt-2 font-bold text-slate-800">
+                <i class="fa-brands fa-whatsapp text-green-600 mr-1"></i> WhatsApp: +977 9766258368
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="index.html" class="text-xs font-bold text-slate-500 hover:text-blue-600"><i class="fa-solid fa-arrow-left mr-1"></i> Back to Home</a>
+        </div>
     </div>
 
     <!-- Firebase Logic -->
@@ -43,12 +62,12 @@
         import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
         const firebaseConfig = {
-            apiKey: "AIzaSyDydTDF5_DOC3BDH6YAbkcNu_NT0qmRcTc", // Make sure this is your actual config
+            apiKey: "AIzaSyDydTDF5_DOC3BDH6YAbkcNu_NT0qmRcTc",
             authDomain: "nepplaygaming.firebaseapp.com",
             projectId: "nepplaygaming",
             storageBucket: "nepplaygaming.firebasestorage.app",
-            messagingSenderId: "893565645520",
-            appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5"
+            messagingSenderId: "893645645520",
+            appId: "1:893645645520:web:09d4cb4069dae55d6ee4d5"
         };
 
         const app = initializeApp(firebaseConfig);
@@ -64,8 +83,8 @@
         toggleBtn.addEventListener('click', (e) => {
             e.preventDefault();
             isLoginMode = !isLoginMode;
-            document.querySelector('h1').textContent = isLoginMode ? 'BBS Premium' : 'Create Account';
-            document.querySelector('p.text-gray-500').textContent = isLoginMode ? 'Login to access your eBook' : 'Register to purchase the eBook';
+            document.querySelector('h1').textContent = isLoginMode ? 'Concept Gate Nepal' : 'Join Concept Gate Nepal';
+            document.getElementById('subtitleText').textContent = isLoginMode ? 'Login to access your premium eBook portal' : 'Register first, then pay on WhatsApp to activate';
             submitBtn.textContent = isLoginMode ? 'Login' : 'Register';
             toggleBtn.textContent = isLoginMode ? 'Register here' : 'Login here';
             errorMsg.classList.add('hidden');
@@ -75,30 +94,27 @@
             e.preventDefault();
             const email = document.getElementById('email').value;
             const password = document.getElementById('password').value;
-            
+
             submitBtn.disabled = true;
             submitBtn.textContent = 'Please wait...';
             errorMsg.classList.add('hidden');
 
             try {
                 if (isLoginMode) {
-                    // LOGIN
                     await signInWithEmailAndPassword(auth, email, password);
-                    window.location.href = 'reader.html'; // Send to eBook
+                    window.location.href = 'reader.html';
                 } else {
-                    // REGISTER
                     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
                     const user = userCredential.user;
-                    
-                    // Create user profile in Database with NO access yet
+
                     await setDoc(doc(db, "users", user.uid), {
                         email: email,
-                        hasPaidBBS: false, // By default, they haven't paid
+                        paid: false,
                         createdAt: new Date()
                     });
-                    
-                    alert("Account created! Please contact Admin on WhatsApp to pay Rs. 250 and unlock the eBook.");
-                    window.location.href = 'index.html'; // Send to sales page
+
+                    alert("Account created! Please contact Concept Gate Nepal on WhatsApp (+977 9766258368) to pay via QR and unlock your class.");
+                    window.location.href = 'index.html';
                 }
             } catch (error) {
                 errorMsg.textContent = error.message;
