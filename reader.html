@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Premium eBooks & Solutions</title>
+    <title>Concept Gate Nepal - Premium eBook Reader</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -51,18 +51,22 @@
             border: 1px solid #e2e8f0;
             border-radius: 16px;
             box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-            overflow: hidden;
             margin-bottom: 16px;
+            max-width: 100%;
         }
 
         .question-content, .answer-box {
             word-break: normal !important;
             overflow-wrap: break-word !important;
             hyphens: none;
+            max-width: 100%;
         }
         .question-content {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             font-size: 1rem; line-height: 1.65; color: #0f172a;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-x pan-y;
         }
         .answer-box {
             background-color: #f0fdf4;
@@ -72,35 +76,77 @@
             border-radius: 0 12px 12px 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             color: #064e3b; line-height: 1.65;
+            max-width: 100%;
         }
+
+        /* Slideable answer wrapper */
+        .answer-scroll {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-x pan-y;
+        }
+
         .answer-header {
-            font-size: 0.8rem; font-weight: 800; text-transform: uppercase;
+            font-size: 0.82rem; font-weight: 800; text-transform: uppercase;
             letter-spacing: 0.06em; color: #047857; margin-bottom: 10px;
             display: flex; align-items: center; gap: 8px;
         }
+
         .question-content img, .answer-box img {
             max-width: 100%; height: auto; border-radius: 8px;
             margin: 12px 0; display: block; border: 1px solid #cbd5e1;
         }
 
         .table-responsive {
-            width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
-            margin: 14px 0; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-x pan-y;
+            margin: 14px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #fff;
+            padding-bottom: 4px;
         }
-        .question-content table, .answer-box table {
-            display: table !important; width: 100% !important; min-width: 500px;
-            border-collapse: collapse !important; table-layout: auto !important;
-            background: #fff !important; font-size: 0.93rem;
+
+        /* Visible custom scrollbar for easy sliding */
+        .table-responsive::-webkit-scrollbar,
+        .answer-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+        .table-responsive::-webkit-scrollbar-thumb,
+        .answer-scroll::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 8px;
+        }
+
+        .question-content table,
+        .answer-box table {
+            display: table !important;
+            width: 100% !important;
+            min-width: 520px;
+            border-collapse: collapse !important;
+            table-layout: auto !important;
+            background: #fff !important;
+            font-size: 0.93rem;
         }
         .question-content tbody, .answer-box tbody { display: table-row-group !important; }
         .question-content tr, .answer-box tr { display: table-row !important; }
         .question-content td, .question-content th,
         .answer-box td, .answer-box th {
-            display: table-cell !important; border: 1px solid #cbd5e1 !important;
-            padding: 10px 12px !important; text-align: left !important;
-            vertical-align: top !important; min-width: 110px !important;
-            color: #0f172a !important; white-space: normal !important;
-            word-break: normal !important; overflow-wrap: break-word !important;
+            display: table-cell !important;
+            border: 1px solid #cbd5e1 !important;
+            padding: 10px 12px !important;
+            text-align: left !important;
+            vertical-align: top !important;
+            min-width: 115px !important;
+            color: #0f172a !important;
+            white-space: normal !important;
+            word-break: normal !important;
+            overflow-wrap: break-word !important;
         }
         .question-content th, .answer-box th {
             background-color: #f1f5f9 !important; font-weight: 700 !important;
@@ -124,7 +170,8 @@
                 <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-3">
                     <i class="fa-solid fa-user-shield"></i>
                 </div>
-                <h2 class="text-2xl font-black text-slate-900">Student Verification</h2>
+                <span class="text-xs font-black uppercase tracking-wider text-blue-600">Concept Gate Nepal</span>
+                <h2 class="text-2xl font-black text-slate-900 mt-1">Student Verification</h2>
                 <p class="text-slate-500 text-sm mt-1">Enter the <strong>email you paid with</strong> to unlock your purchased class. Your email will be watermarked on every page.</p>
             </div>
 
@@ -151,8 +198,11 @@
     <nav class="bg-white border-b border-slate-200 fixed w-full top-0 z-50 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between font-sans">
             <div class="flex items-center gap-3">
-                <i class="fa-solid fa-graduation-cap text-blue-600 text-xl"></i>
-                <span class="font-black text-slate-800 hidden sm:block">Premium Academy</span>
+                <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-black text-sm">CG</div>
+                <div class="hidden sm:block">
+                    <span class="font-black text-slate-800 leading-none block">Concept Gate Nepal</span>
+                    <span class="text-[10px] font-bold text-blue-600 uppercase">Premium eBook Portal</span>
+                </div>
             </div>
             <div class="flex items-center gap-3">
                 <span id="accessBadge" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200 hidden md:inline-flex items-center">
@@ -175,7 +225,7 @@
         <!-- VIEW 1: CLASS SELECTION -->
         <div id="view-classes">
             <div class="text-center mb-10">
-                <h1 class="text-3xl font-black text-slate-900 font-sans mb-2">Welcome to Your Premium Library</h1>
+                <h1 class="text-3xl font-black text-slate-900 font-sans mb-2">Welcome to Concept Gate Nepal</h1>
                 <p class="text-slate-500 font-sans max-w-2xl mx-auto">Select your unlocked class below to access complete syllabus notes and year-wise Old is Gold solutions.</p>
             </div>
 
@@ -241,7 +291,7 @@
 
             <div class="text-center mb-10">
                 <h1 id="yearViewTitle" class="text-3xl font-black text-slate-900 font-sans mb-2">Subject Name</h1>
-                <p class="text-slate-500 font-sans">Select a year to view the Old is Gold Questions & Answers.</p>
+                <p class="text-slate-500 font-sans">Select a year to view the Old is Gold Questions & Solutions.</p>
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-5 gap-4 max-w-5xl mx-auto">
@@ -285,15 +335,15 @@
 
             <div class="reading-area">
                 <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 mb-6 text-center">
-                    <h1 id="contentTitle" class="text-2xl sm:text-3xl font-black text-blue-950 font-sans">Questions & Answers</h1>
+                    <h1 id="contentTitle" class="text-2xl sm:text-3xl font-black text-blue-950 font-sans">Questions & Solutions</h1>
                     <p id="questionCountText" class="text-sm text-slate-500 mt-1 font-sans">0 Questions</p>
 
                     <div class="flex justify-center gap-3 mt-4 font-sans flex-wrap">
                         <button type="button" onclick="toggleAllAnswers(true)" class="text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3 py-2 rounded-lg border border-emerald-200">
-                            <i class="fa-solid fa-eye mr-1"></i> Show All Answers
+                            <i class="fa-solid fa-eye mr-1"></i> Show All Solutions
                         </button>
                         <button type="button" onclick="toggleAllAnswers(false)" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-lg border border-slate-300">
-                            <i class="fa-solid fa-eye-slash mr-1"></i> Hide All Answers
+                            <i class="fa-solid fa-eye-slash mr-1"></i> Hide All Solutions
                         </button>
                     </div>
                 </div>
@@ -320,7 +370,7 @@
             projectId: "nepplaygaming",
             storageBucket: "nepplaygaming.firebasestorage.app",
             messagingSenderId: "893645645520",
-            appId: "1:893645645520:web:09d4cb4069dae55d6ee4d5"
+            appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5"
         };
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
@@ -351,7 +401,7 @@
 
         let currentClassId = '', currentClassName = '';
         let currentSubjectId = '', currentSubjectName = '';
-        let studentAllowedClass = ''; // 'bbs1', 'class10', 'class11_12', or 'all'
+        let studentAllowedClass = '';
 
         function isClassAllowed(classId) {
             if (studentAllowedClass === 'all') return true;
@@ -375,7 +425,7 @@
 
         window.openClass = function(id, name) {
             if (!isClassAllowed(id)) {
-                alert('🔒 This class is locked. You have not purchased access for this class. Please contact admin on WhatsApp to unlock it.');
+                alert('🔒 This class is locked. You have not purchased access for this class. Please contact Concept Gate Nepal on WhatsApp to unlock it.');
                 return;
             }
             currentClassId = id; currentClassName = name;
@@ -462,17 +512,19 @@
                                 <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3 flex-wrap">
                                     <button type="button" onclick="toggleAnswer(this)" class="answer-toggle-btn inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-lg transition shadow-sm">
                                         <i class="fa-solid fa-eye"></i>
-                                        <span>Show Answer</span>
+                                        <span>Show Solution</span>
                                     </button>
-                                    <span class="text-xs text-slate-400 font-sans">Click to reveal solution</span>
+                                    <span class="text-xs text-slate-400 font-sans">Tap to reveal solution (slide tables sideways)</span>
                                 </div>
 
                                 <div class="answer-wrapper hidden mt-4">
                                     <div class="answer-box">
                                         <div class="answer-header">
-                                            <i class="fa-solid fa-circle-check"></i> Model Answer / Solution
+                                            <i class="fa-solid fa-circle-check"></i> Solution
                                         </div>
-                                        <div>${data.answer || ''}</div>
+                                        <div class="answer-scroll">
+                                            <div>${data.answer || ''}</div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -500,18 +552,19 @@
 
             if (wrapper.classList.contains('hidden')) {
                 wrapper.classList.remove('hidden');
+                wrapTablesResponsive(wrapper);
                 btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
                 btn.classList.add('bg-slate-700', 'hover:bg-slate-800');
-                span.textContent = 'Hide Answer';
+                span.textContent = 'Hide Solution';
                 icon.className = 'fa-solid fa-eye-slash';
-                if (hint) hint.textContent = 'Answer revealed';
+                if (hint) hint.textContent = 'Solution revealed';
             } else {
                 wrapper.classList.add('hidden');
                 btn.classList.remove('bg-slate-700', 'hover:bg-slate-800');
                 btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
-                span.textContent = 'Show Answer';
+                span.textContent = 'Show Solution';
                 icon.className = 'fa-solid fa-eye';
-                if (hint) hint.textContent = 'Click to reveal solution';
+                if (hint) hint.textContent = 'Tap to reveal solution (slide tables sideways)';
             }
         };
 
@@ -526,18 +579,19 @@
 
                 if (show) {
                     wrapper.classList.remove('hidden');
+                    wrapTablesResponsive(wrapper);
                     btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
                     btn.classList.add('bg-slate-700', 'hover:bg-slate-800');
-                    span.textContent = 'Hide Answer';
+                    span.textContent = 'Hide Solution';
                     icon.className = 'fa-solid fa-eye-slash';
-                    if (hint) hint.textContent = 'Answer revealed';
+                    if (hint) hint.textContent = 'Solution revealed';
                 } else {
                     wrapper.classList.add('hidden');
                     btn.classList.remove('bg-slate-700', 'hover:bg-slate-800');
                     btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
-                    span.textContent = 'Show Answer';
+                    span.textContent = 'Show Solution';
                     icon.className = 'fa-solid fa-eye';
-                    if (hint) hint.textContent = 'Click to reveal solution';
+                    if (hint) hint.textContent = 'Tap to reveal solution (slide tables sideways)';
                 }
             });
         };
@@ -580,7 +634,7 @@
             document.getElementById('accessBadgeText').innerText = badgeMap[studentAllowedClass] || 'Premium Unlocked';
 
             let watermarkHTML = '';
-            const label = `${studentEmail} • ${studentName || 'Student'} • DO NOT COPY`;
+            const label = `${studentEmail} • ${studentName || 'Student'} • Concept Gate Nepal`;
             for (let i = 0; i < 36; i++) {
                 watermarkHTML += `<span>${label}</span>`;
             }
@@ -593,12 +647,12 @@
             const stuSnap = await getDoc(stuRef);
 
             if (!stuSnap.exists()) {
-                return { ok: false, message: '❌ This email is not activated yet. Please pay via QR on WhatsApp and send your payment screenshot to get access.' };
+                return { ok: false, message: '❌ This email is not activated yet. Please pay via QR on WhatsApp to Concept Gate Nepal and send your payment screenshot.' };
             }
 
             const data = stuSnap.data();
             if (data.active === false) {
-                return { ok: false, message: '❌ Your access is currently inactive. Please contact admin on WhatsApp.' };
+                return { ok: false, message: '❌ Your access is currently inactive. Please contact Concept Gate Nepal admin on WhatsApp.' };
             }
 
             studentName = nameVal || data.name || 'Student';
@@ -614,7 +668,6 @@
 
         async function checkStudentSession() {
             if (studentName && studentEmail) {
-                // Re-verify with Firestore on every page load so revoked users are blocked
                 try {
                     const res = await verifyStudentWithFirestore(studentName, studentEmail);
                     if (res.ok) {
