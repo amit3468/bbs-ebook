@@ -170,11 +170,22 @@ app.post(
         })
       });
 
-      if (!mailResponse.ok) {
-        throw new Error("Email service returned an error.");
-      }
+      const mailText = await mailResponse.text();
 
-      const mailResult = await mailResponse.json();
+console.log("Mailer HTTP status:", mailResponse.status);
+console.log("Mailer response:", mailText.slice(0, 500));
+
+if (!mailResponse.ok) {
+  throw new Error("Email service returned HTTP " + mailResponse.status);
+}
+
+let mailResult;
+
+try {
+  mailResult = JSON.parse(mailText);
+} catch {
+  throw new Error("Email service did not return valid JSON.");
+}
 
       if (!mailResult.success) {
         throw new Error("Email service could not send the code.");
