@@ -1118,6 +1118,182 @@
             registeredStatusMsg.className = `mt-4 text-sm font-bold block ${colorClass}`;
         }
 
+               // 1. Dashboard Cards (merged paid + registered)
+        async function refreshDashboardStats() {
+            try {
+                const [paidSnap, usersSnap, questionsSnap] = await Promise.all([
+                    fetchCollectionWithTimeout("paid_students"),
+                    fetchCollectionWithTimeout("ebook_users"),
+                    fetchCollectionWithTimeout("ebook_questions")
+                ]);
+
+                let bbsCount = 0, c10Count = 0, c1112Count = 0, allCount = 0;
+                const paidMap = {};
+                paidSnap.forEach(d => {
+                    const data = d.data();
+                    paidMap[d.id.toLowerCase()] = { id: d.id, ...data };
+                    const cl = data.classLevel || '';
+                    if (cl === 'bbs1') bbsCount++;
+                    else if (cl === 'class10') c10Count++;
+                    else if (cl === 'class11_12') c1112Count++;
+                    else if (cl === 'all') allCount++;
+                });
+                window.allPaidStudentsMap = paidMap;
+
+                // Merge unique emails from ebook_users + paid_students
+                const mergedEmails = new Set(Object.keys(paidMap));
+                usersSnap.forEach(d => {
+                    const email = (d.data().email || d.id || '').toLowerCase();
+                    if (email) mergedEmails.add(email);
+                });
+
+                let pendingCount = 0;
+                mergedEmails.forEach(email => {
+                    if (!paidMap[email]) pendingCount++;
+                });
+
+                document.getElementById('statPaidTotal').innerText = paidSnap.size;
+                document.getElementById('statPaidBreakdown').innerText = `BBS: ${bbsCount} • Class 10: ${c10Count} • 11/12: ${c1112Count} • All: ${allCount}`;
+                document.getElementById('statRegisteredTotal').innerText = mergedEmails.size;
+                document.getElementById('statPendingTotal').innerText = pendingCount;
+                document.getElementById('statQuestionsTotal').innerText = questionsSnap.size;
+
+            } catch (err) {
+                console.error('Dashboard stats error:', err);
+                document.getElementById('statPaidBreakdown').innerText = `Error: ${err.message}`;
+            }
+        }
+
+        // 3. Registered Users (merged from ebook_users + paid_students)
+        async function loadRegisteredUsers() {
+            registeredList.innerHTML = '<div class="text-sm text-gray-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Loading registered users...</div>';
+            try {
+                const [usersSnap, paidSnap] = await Promise.all([
+                    fetchCollectionWithTimeout("ebook_users"),
+                    fetchCollectionWithTimeout("paid_students")
+                ]);
+
+                const paidMap = {};
+                paidSnap.forEach(d => {
+                    paidMap[d.id.toLowerCase()] = { id: d.id, ...d.data() };
+                });
+                window.allPaidStudentsMap = paidMap;
+
+                const merged = {};
+
+                // Add paid students first
+                Object.values(paidMap).forEach(p => {
+                    const email = (p.email || p.id || '').toLowerCase();
+                    merged[email] = {
+                        email,
+                        name: p.name || 'Student',
+                        paid: true,
+                        classLevel: p.classLevel || 'bbs1',
+                        timestamp: p.paidAt?.seconds || 0
+                    };
+                });
+
+                // Add/merge ebook_users signups and login attempts
+                usersSnap.forEach(d => {
+                    const u = d.data();
+                    const email = (u.email || d.id || '').toLowerCase();
+                    if (!email) return;
+                    if (paidMap[email]) {
+                        merged[email].paid = true;
+                        merged[email].classLevel = paidMap[email].classLevel || 'bbs1';
+                        if (u.name && u.name !== 'Student') merged[email].name = u.name;
+                    } else {
+                        const ts = u.createdAt?.seconds || u.lastLoginAt?.seconds || 0;
+                        if (!merged[email]) {
+                            merged[email] = {
+                                email,
+                                name: u.name || 'Student',
+                                paid: false,
+                                classLevel: null,
+                                timestamp: ts
+                            };
+                        }
+                    }
+                });
+
+                const list = Object.values(merged);
+                if (list.length === 0) {
+                    registeredList.innerHTML = '<div class="text-sm text-gray-400 italic">No registered users found yet. When students sign up or log in on reader.html, they will appear here.</div>';
+                    return;
+                }
+
+                list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+                registeredList.innerHTML = '';
+                list.forEach(u => {
+                    const email = u.email;
+                    const isPaid = u.paid;
+                    const classVal = u.classLevel || 'bbs1';
+
+                    const row = document.createElement('div');
+                    row.className = 'flex flex-wrap items-center justify-between gap-3 p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm';
+                    row.innerHTML = `
+                        <div class="flex-1 min-w-[200px]">
+                            <div class="font-bold text-slate-900">${email}</div>
+                            <div class="text-xs text-slate-500">
+                                Name: ${u.name || 'Student'} • Status: ${
+                                    isPaid
+                                    ? `<span class="font-bold text-emerald-600">PAID (${classVal})</span>`
+                                    : `<span class="font-bold text-red-600">UNPAID / PENDING</span>`
+                                }
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            ${
+                                isPaid
+                                ? `<span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1.5 rounded-lg border border-emerald-200"><i class="fa-solid fa-check mr-1"></i> Activated</span>`
+                                : `
+                                <select class="unpaid-class-select border border-slate-300 rounded-lg px-2 py-1.5 text-xs bg-white" data-email="${email}">
+                                    <option value="bbs1" ${classVal === 'bbs1' ? 'selected' : ''}>BBS 1st Year</option>
+                                    <option value="class10" ${classVal === 'class10' ? 'selected' : ''}>Class 10 (SEE)</option>
+                                    <option value="class11_12" ${classVal === 'class11_12' ? 'selected' : ''}>Class 11 & 12</option>
+                                    <option value="all" ${classVal === 'all' ? 'selected' : ''}>All Classes</option>
+                                </select>
+                                <button type="button" class="quick-activate-btn bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg" data-email="${email}">
+                                    <i class="fa-solid fa-bolt mr-1"></i> Activate Rs. 250
+                                </button>
+                                `
+                            }
+                        </div>
+                    `;
+                    registeredList.appendChild(row);
+                });
+
+                registeredList.querySelectorAll('.quick-activate-btn').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        const email = btn.dataset.email;
+                        const sel = registeredList.querySelector(`.unpaid-class-select[data-email="${email}"]`);
+                        const selectedClass = sel ? sel.value : 'bbs1';
+                        btn.disabled = true;
+                        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+                        try {
+                            await setDoc(doc(db, "paid_students", email), {
+                                email: email,
+                                name: merged[email]?.name || 'Student',
+                                classLevel: selectedClass,
+                                active: true,
+                                paidAt: serverTimestamp()
+                            }, { merge: true });
+                            showRegisteredStatus(`✅ Activated ${email} for ${selectedClass}`, 'text-green-600');
+                            await refreshAllAdminData();
+                        } catch (err) {
+                            alert('Activation failed: ' + err.message);
+                            btn.disabled = false;
+                            btn.innerHTML = '<i class="fa-solid fa-bolt mr-1"></i> Activate Rs. 250';
+                        }
+                    });
+                });
+
+            } catch (err) {
+                console.error('loadRegisteredUsers error:', err);
+                registeredList.innerHTML = `<div class="text-sm text-red-600 font-bold">Error loading registered users: ${err.message}</div>`;
+            }
+        }
         // 1. Dashboard Cards
         async function refreshDashboardStats() {
             try {
