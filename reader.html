@@ -997,49 +997,6 @@ window.switchStudent = async function() {
 };
 
 
-
-        document.getElementById('studentLoginForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            loginErrorMsg.classList.add('hidden');
-            const nameVal = document.getElementById('studentNameInput').value.trim();
-            const emailVal = document.getElementById('studentEmailInput').value.trim();
-            if (!nameVal || !emailVal) return;
-
-            loginSubmitBtn.disabled = true;
-            loginSubmitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Verifying...';
-
-            try {
-                const res = await verifyStudentWithFirestore(nameVal, emailVal);
-                if (!res.ok) {
-                    loginErrorMsg.textContent = res.message;
-                    loginErrorMsg.classList.remove('hidden');
-                    return;
-                }
-                studentGate.style.display = 'none';
-                updateWatermark();
-                updateClassCardsLockState();
-            } catch (err) {
-                console.error(err);
-                loginErrorMsg.textContent = '❌ Verification failed: ' + err.message;
-                loginErrorMsg.classList.remove('hidden');
-            } finally {
-                loginSubmitBtn.disabled = false;
-                loginSubmitBtn.innerHTML = '<i class="fa-solid fa-unlock mr-2"></i> Verify & Continue';
-            }
-        });
-
-        window.switchStudent = function() {
-            localStorage.removeItem('ebook_student_name');
-            localStorage.removeItem('ebook_student_email');
-            localStorage.removeItem('ebook_allowed_class');
-            document.getElementById('studentNameInput').value = '';
-            document.getElementById('studentEmailInput').value = '';
-            studentGate.style.display = 'flex';
-            watermarkDiv.innerHTML = '';
-        };
-
-        checkStudentSession();
-
         // --- SECURITY ---
         document.addEventListener('contextmenu', event => event.preventDefault());
 
