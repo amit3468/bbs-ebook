@@ -1123,7 +1123,7 @@
             try {
                 const [paidSnap, usersSnap, questionsSnap] = await Promise.all([
                     fetchCollectionWithTimeout("paid_students"),
-                    fetchCollectionWithTimeout("users"),
+                    fetchCollectionWithTimeout("ebook_users"),
                     fetchCollectionWithTimeout("ebook_questions")
                 ]);
 
@@ -1219,7 +1219,7 @@
         async function loadRegisteredUsers() {
             registeredList.innerHTML = '<div class="text-sm text-gray-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Loading registered users...</div>';
             try {
-                const snap = await fetchCollectionWithTimeout("users");
+                const snap = await fetchCollectionWithTimeout("ebook_users");
                 if (snap.empty) {
                     registeredList.innerHTML = '<div class="text-sm text-gray-400 italic">No registered users found yet.</div>';
                     return;
@@ -1300,7 +1300,7 @@
 
             } catch (err) {
                 console.error('loadRegisteredUsers error:', err);
-                registeredList.innerHTML = `<div class="text-sm text-red-600 font-bold">Error loading registered users: ${err.message}<br><span class="text-xs font-normal">Check Firestore rules allow reading "users" collection.</span></div>`;
+                registeredList.innerHTML = `<div class="text-sm text-red-600 font-bold">Error loading registered users: ${err.message}<br><span class="text-xs font-normal">Check Firestore rules allow reading "ebook_users" collection.</span></div>`;
             }
         }
 
