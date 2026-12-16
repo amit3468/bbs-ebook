@@ -8,19 +8,13 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/suneditor@3.4.3/dist/suneditor.min.css" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f1f5f9;
-        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f1f5f9; }
         .admin-hero-bg {
             background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
-            position: relative;
-            overflow: hidden;
+            position: relative; overflow: hidden;
         }
         .admin-hero-bg::before {
-            content: '';
-            position: absolute;
-            top: -40%; right: -10%;
+            content: ''; position: absolute; top: -40%; right: -10%;
             width: 500px; height: 500px;
             background: radial-gradient(circle, rgba(250,204,21,0.22) 0%, transparent 70%);
             border-radius: 50%;
@@ -38,15 +32,11 @@
 </head>
 <body class="text-slate-800 antialiased">
 
-    <!-- ========================================== -->
-    <!-- ADMIN LOGIN GATE (Blocks access until login) -->
-    <!-- ========================================== -->
+    <!-- ADMIN LOGIN GATE -->
     <div id="adminLoginGate" class="fixed inset-0 z-[200] admin-hero-bg flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 relative z-10 border border-white/20">
             <div class="text-center mb-6">
-                <div class="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center font-black text-2xl mx-auto mb-3 shadow-lg">
-                    CG
-                </div>
+                <div class="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center font-black text-2xl mx-auto mb-3 shadow-lg">CG</div>
                 <span class="text-xs font-black uppercase tracking-widest text-blue-600">Concept Gate Nepal</span>
                 <h1 class="text-2xl font-black text-slate-900 mt-1">Admin Control Center</h1>
                 <p class="text-slate-500 text-xs mt-1">Restricted area — Admin login required</p>
@@ -59,8 +49,7 @@
                     <label class="block text-xs font-bold text-slate-700 mb-1">Admin Username</label>
                     <div class="relative">
                         <i class="fa-solid fa-user absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
-                        <input type="text" id="adminUsernameInput" required autocomplete="username"
-                               placeholder="Enter admin username"
+                        <input type="text" id="adminUsernameInput" required autocomplete="username" placeholder="Enter admin username"
                                class="w-full border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none focus:border-blue-500">
                     </div>
                 </div>
@@ -69,8 +58,7 @@
                     <label class="block text-xs font-bold text-slate-700 mb-1">Admin Password</label>
                     <div class="relative">
                         <i class="fa-solid fa-lock absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
-                        <input type="password" id="adminPasswordInput" required autocomplete="current-password"
-                               placeholder="Enter admin password"
+                        <input type="password" id="adminPasswordInput" required autocomplete="current-password" placeholder="Enter admin password"
                                class="w-full border border-slate-300 rounded-xl pl-10 pr-10 py-3 text-sm focus:outline-none focus:border-blue-500">
                         <button type="button" onclick="toggleAdminPassVisibility()" class="absolute right-3 top-3 text-slate-400 hover:text-blue-600">
                             <i id="adminPassEyeIcon" class="fa-solid fa-eye text-sm"></i>
@@ -91,18 +79,14 @@
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- ADMIN APP (Hidden until logged in)         -->
-    <!-- ========================================== -->
+    <!-- ADMIN APP -->
     <div id="adminApp" class="hidden min-h-screen flex flex-col">
 
-        <!-- Top Branded Navbar -->
+        <!-- Top Navbar -->
         <nav class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-50 shadow-md">
             <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-black text-sm shadow">
-                        CG
-                    </div>
+                    <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-black text-sm shadow">CG</div>
                     <div>
                         <span class="font-black text-base leading-none block">Concept Gate Nepal</span>
                         <span class="text-[10px] font-bold text-blue-400 uppercase tracking-wider">Admin Control Center</span>
@@ -122,26 +106,95 @@
             </div>
         </nav>
 
-        <!-- Main Content -->
         <main class="max-w-6xl mx-auto w-full px-4 py-8 flex-1">
 
-            <!-- Page Header -->
+            <!-- Hero Header -->
             <div class="bg-gradient-to-r from-slate-900 via-blue-900 to-blue-800 text-white rounded-2xl p-6 sm:p-8 mb-8 shadow-lg relative overflow-hidden">
                 <div class="relative z-10 flex flex-wrap items-center justify-between gap-4">
                     <div>
                         <span class="text-xs font-black uppercase tracking-widest text-yellow-300">Concept Gate Nepal</span>
                         <h1 class="text-2xl sm:text-3xl font-black mt-1">📚 Content & Access Manager</h1>
-                        <p class="text-blue-100 text-sm mt-1">Manage questions, visual tables, images, and paid student email access from one dashboard.</p>
+                        <p class="text-blue-100 text-sm mt-1">Manage questions, visual tables, images, registered students, and paid access from one dashboard.</p>
                     </div>
                     <div class="flex flex-wrap gap-2">
+                        <a href="#dashboardSection" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold px-3 py-2 rounded-lg transition">Dashboard</a>
                         <a href="#addSection" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold px-3 py-2 rounded-lg transition">Add / Edit Question</a>
                         <a href="#manageSection" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold px-3 py-2 rounded-lg transition">Manage Questions</a>
+                        <a href="#registeredSection" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold px-3 py-2 rounded-lg transition">Registrations</a>
                         <a href="#paidSection" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold px-3 py-2 rounded-lg transition">Paid Students</a>
                     </div>
                 </div>
             </div>
 
-            <!-- ADD / EDIT QUESTION CARD -->
+            <!-- ========================================== -->
+            <!-- 📊 DASHBOARD OVERVIEW & STATS              -->
+            <!-- ========================================== -->
+            <div id="dashboardSection" class="mb-8">
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+                    <div>
+                        <h2 class="text-xl font-black text-slate-900">📊 Live Overview</h2>
+                        <p class="text-xs text-slate-500">Real-time counts of paid students, new registered accounts, pending users, and questions.</p>
+                    </div>
+                    <button type="button" onclick="refreshAllAdminData()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow flex items-center gap-2">
+                        <i class="fa-solid fa-rotate"></i> Refresh Stats
+                    </button>
+                </div>
+
+                <!-- Top 4 Stat Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <!-- Paid Students -->
+                    <div class="bg-white p-5 rounded-2xl border border-emerald-200 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-black uppercase text-emerald-600">Paid Students</span>
+                            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-user-check"></i>
+                            </div>
+                        </div>
+                        <div id="statPaidTotal" class="text-3xl font-black text-slate-900">--</div>
+                        <div id="statPaidBreakdown" class="text-xs text-slate-500 mt-1">Loading breakdown...</div>
+                    </div>
+
+                    <!-- Registered Accounts -->
+                    <div class="bg-white p-5 rounded-2xl border border-blue-200 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-black uppercase text-blue-600">Registered Users</span>
+                            <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                        </div>
+                        <div id="statRegisteredTotal" class="text-3xl font-black text-slate-900">--</div>
+                        <div class="text-xs text-slate-500 mt-1">From login.html signups</div>
+                    </div>
+
+                    <!-- Pending / Unpaid -->
+                    <div class="bg-white p-5 rounded-2xl border border-amber-200 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-black uppercase text-amber-600">Unpaid / Pending</span>
+                            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                        </div>
+                        <div id="statPendingTotal" class="text-3xl font-black text-slate-900">--</div>
+                        <div class="text-xs text-slate-500 mt-1">Registered but not paid yet</div>
+                    </div>
+
+                    <!-- Total Questions -->
+                    <div class="bg-white p-5 rounded-2xl border border-indigo-200 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-black uppercase text-indigo-600">Total Questions</span>
+                            <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+                        </div>
+                        <div id="statQuestionsTotal" class="text-3xl font-black text-slate-900">--</div>
+                        <div class="text-xs text-slate-500 mt-1">Saved in ebook_questions</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- ADD / EDIT QUESTION CARD                   -->
+            <!-- ========================================== -->
             <div id="addSection" class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 mb-8">
                 <div class="flex flex-wrap justify-between items-center gap-2 mb-5 border-b border-slate-200 pb-3">
                     <div>
@@ -234,7 +287,9 @@
                 <p id="statusMsg" class="mt-4 text-center font-bold hidden"></p>
             </div>
 
-            <!-- MANAGE / EDIT / DELETE QUESTIONS CARD -->
+            <!-- ========================================== -->
+            <!-- MANAGE / EDIT / DELETE QUESTIONS CARD      -->
+            <!-- ========================================== -->
             <div id="manageSection" class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 mb-8">
                 <h2 class="text-xl font-black text-slate-900 mb-1 border-b border-slate-200 pb-2">🛠️ Manage, Edit & Delete Questions</h2>
                 <p class="text-sm text-slate-500 mb-4">Select Class, Subject, and Year to load saved questions. Click <strong>Edit</strong> to fix mistakes or <strong>Delete</strong> to remove.</p>
@@ -268,7 +323,29 @@
                 <p id="manageStatus" class="mt-4 text-sm font-bold hidden"></p>
             </div>
 
-            <!-- PAID STUDENTS / ACCESS MANAGER CARD -->
+            <!-- ========================================== -->
+            <!-- 👥 NEW REGISTERED / PENDING STUDENTS       -->
+            <!-- ========================================== -->
+            <div id="registeredSection" class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 mb-8">
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-1 border-b border-slate-200 pb-2">
+                    <div>
+                        <h2 class="text-xl font-black text-slate-900">👥 New Registered Students (Signups)</h2>
+                        <p class="text-xs text-slate-500">Students who registered via <code>login.html</code>. You can activate any unpaid student for Rs. 250 right here.</p>
+                    </div>
+                    <button type="button" onclick="loadRegisteredUsers()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-1.5 rounded-lg border border-slate-300">
+                        <i class="fa-solid fa-rotate mr-1"></i> Refresh List
+                    </button>
+                </div>
+
+                <div id="registeredList" class="space-y-3 mt-4">
+                    <div class="text-sm text-gray-400 italic">Loading registered users...</div>
+                </div>
+                <p id="registeredStatusMsg" class="mt-4 text-sm font-bold hidden"></p>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- 💳 PAID STUDENTS & ACCESS CONTROL          -->
+            <!-- ========================================== -->
             <div id="paidSection" class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 mb-12">
                 <h2 class="text-xl font-black text-slate-900 mb-1 border-b border-slate-200 pb-2">💳 Paid Students & Access Control</h2>
                 <p class="text-sm text-slate-500 mb-4">After a student pays <strong>Rs. 250</strong> via WhatsApp QR, add their <strong>email</strong> and select which <strong>class</strong> they bought. They will use that email to unlock <code>reader.html</code>.</p>
@@ -300,14 +377,13 @@
                 </form>
                 <p id="paidStatusMsg" class="mb-4 text-sm font-bold hidden"></p>
 
-                <h3 class="text-sm font-bold text-gray-700 mb-2">Active Paid Students</h3>
+                <h3 class="text-sm font-bold text-gray-700 mb-2">Active Paid Students (<span id="paidListCount">0</span>)</h3>
                 <div id="paidStudentsList" class="space-y-2">
                     <div class="text-sm text-gray-400 italic">Loading paid students...</div>
                 </div>
             </div>
         </main>
 
-        <!-- Footer -->
         <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs">
             <p class="font-bold text-slate-200">Concept Gate Nepal — Admin Control Center</p>
             <p class="mt-1">&copy; 2026 Concept Gate Nepal. Authorized personnel only.</p>
@@ -358,11 +434,9 @@
 
     <!-- 1. Admin Login + Dropdown + Visual Table Builder + Image Upload Logic -->
     <script>
-        // =====================================================
         // CHANGE ADMIN USERNAME & PASSWORD HERE
-        // =====================================================
-        const ADMIN_USERNAME = "concept";
-        const ADMIN_PASSWORD = "concept@20$";
+        const ADMIN_USERNAME = "nepplay";
+        const ADMIN_PASSWORD = "nepplay";
 
         window.isAdminAuthenticated = false;
         window.editors = { question: null, answer: null };
@@ -398,9 +472,11 @@
             if (typeof window.startAdminEditors === 'function' && !window.editors.question) {
                 window.startAdminEditors();
             }
+            if (typeof window.refreshAllAdminData === 'function') {
+                window.refreshAllAdminData();
+            }
         }
 
-        // Check sessionStorage on load
         if (sessionStorage.getItem('cg_admin_auth') === 'true') {
             window.isAdminAuthenticated = true;
             document.getElementById('adminLoginGate').classList.add('hidden');
@@ -435,23 +511,18 @@
                     editor.$.html.insert(html);
                     return true;
                 }
-            } catch (e1) {
-                console.warn('editor.$.html.insert failed, trying add:', e1);
-            }
+            } catch (e1) {}
             try {
                 if (editor.$ && editor.$.html && typeof editor.$.html.add === 'function') {
                     editor.$.html.add(html);
                     return true;
                 }
-            } catch (e2) {
-                console.warn('editor.$.html.add failed, trying set:', e2);
-            }
+            } catch (e2) {}
             try {
                 const existing = (editor.$ && editor.$.html && editor.$.html.get()) ? editor.$.html.get() : '';
                 editor.$.html.set(existing + html);
                 return true;
             } catch (e3) {
-                console.error('All insert methods failed:', e3);
                 return false;
             }
         };
@@ -534,7 +605,6 @@
 
             const statusMsg = document.getElementById('statusMsg');
             statusMsg.classList.add('hidden');
-            document.getElementById('formCard')?.scrollIntoView?.({ behavior: 'smooth' });
             document.getElementById('addSection').scrollIntoView({ behavior: 'smooth' });
         };
 
@@ -765,7 +835,7 @@
     <script src="https://cdn.jsdelivr.net/npm/suneditor@3.4.3/dist/suneditor.min.js"
             onerror="this.onerror=null; this.src='https://unpkg.com/suneditor@3.4.3/dist/suneditor.min.js';"></script>
 
-    <!-- 3. Firebase + Editor + Edit/Delete + Paid Students -->
+    <!-- 3. Firebase + Stats + Editor + Edit/Delete + Paid & Registered Students -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
         import {
@@ -906,6 +976,7 @@
                     showStatus('✅ Question updated successfully!', 'text-green-600');
                     exitEditMode(true);
                     document.getElementById('loadQuestionsBtn').click();
+                    refreshDashboardStats();
                 } else {
                     await addDoc(collection(db, "ebook_questions"), {
                         classLevel: classVal,
@@ -918,6 +989,7 @@
                     showStatus('✅ Question added successfully!', 'text-green-600');
                     window.editors.question.$.html.set('');
                     window.editors.answer.$.html.set('');
+                    refreshDashboardStats();
                 }
             } catch (error) {
                 console.error(error);
@@ -1016,6 +1088,7 @@
                             if (window.editingQuestionId === id) exitEditMode(true);
                             manageStatus.textContent = '✅ Question deleted.';
                             manageStatus.className = 'mt-4 text-sm font-bold text-green-600 block';
+                            refreshDashboardStats();
                         } catch (err) {
                             alert('Delete failed: ' + err.message);
                             btn.disabled = false;
@@ -1030,27 +1103,90 @@
             }
         });
 
-        // --- PAID STUDENTS MANAGER (Email Whitelist) ---
+        // --- PAID STUDENTS + REGISTERED USERS + DASHBOARD STATS ---
         const paidStudentForm = document.getElementById('paidStudentForm');
         const paidStudentsList = document.getElementById('paidStudentsList');
         const paidStatusMsg = document.getElementById('paidStatusMsg');
+        const registeredList = document.getElementById('registeredList');
+        const registeredStatusMsg = document.getElementById('registeredStatusMsg');
+
+        window.allPaidStudentsMap = {}; // email -> paid doc
 
         function showPaidStatus(text, colorClass) {
             paidStatusMsg.textContent = text;
             paidStatusMsg.className = `mb-4 text-sm font-bold block ${colorClass}`;
         }
 
+        function showRegisteredStatus(text, colorClass) {
+            registeredStatusMsg.textContent = text;
+            registeredStatusMsg.className = `mt-4 text-sm font-bold block ${colorClass}`;
+        }
+
+        // 1. Refresh Dashboard Cards
+        async function refreshDashboardStats() {
+            try {
+                const [paidSnap, usersSnap, questionsSnap] = await Promise.all([
+                    getDocs(collection(db, "paid_students")),
+                    getDocs(collection(db, "users")),
+                    getDocs(collection(db, "ebook_questions"))
+                ]);
+
+                // Paid breakdown
+                let bbsCount = 0, c10Count = 0, c1112Count = 0, allCount = 0;
+                const paidMap = {};
+                paidSnap.forEach(d => {
+                    const data = d.data();
+                    paidMap[d.id.toLowerCase()] = { id: d.id, ...data };
+                    const cl = data.classLevel || '';
+                    if (cl === 'bbs1') bbsCount++;
+                    else if (cl === 'class10') c10Count++;
+                    else if (cl === 'class11_12') c1112Count++;
+                    else if (cl === 'all') allCount++;
+                });
+                window.allPaidStudentsMap = paidMap;
+
+                const totalPaid = paidSnap.size;
+                document.getElementById('statPaidTotal').innerText = totalPaid;
+                document.getElementById('statPaidBreakdown').innerText = `BBS: ${bbsCount} • Class 10: ${c10Count} • 11/12: ${c1112Count} • All: ${allCount}`;
+
+                // Registered users
+                const totalReg = usersSnap.size;
+                document.getElementById('statRegisteredTotal').innerText = totalReg;
+
+                // Pending = registered users not in paid_students
+                let pendingCount = 0;
+                usersSnap.forEach(d => {
+                    const email = (d.data().email || '').toLowerCase();
+                    if (!paidMap[email]) pendingCount++;
+                });
+                document.getElementById('statPendingTotal').innerText = pendingCount;
+
+                // Total questions
+                document.getElementById('statQuestionsTotal').innerText = questionsSnap.size;
+
+            } catch (err) {
+                console.error('Dashboard stats error:', err);
+            }
+        }
+
+        // 2. Load Paid Students List
         async function loadPaidStudents() {
             paidStudentsList.innerHTML = '<div class="text-sm text-gray-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Loading...</div>';
             try {
                 const snap = await getDocs(collection(db, "paid_students"));
+                document.getElementById('paidListCount').innerText = snap.size;
+
                 if (snap.empty) {
                     paidStudentsList.innerHTML = '<div class="text-sm text-gray-400 italic">No paid students added yet.</div>';
                     return;
                 }
 
                 const list = [];
-                snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+                snap.forEach(d => {
+                    const data = { id: d.id, ...d.data() };
+                    list.push(data);
+                    window.allPaidStudentsMap[d.id.toLowerCase()] = data;
+                });
                 list.sort((a, b) => (b.paidAt?.seconds || 0) - (a.paidAt?.seconds || 0));
 
                 paidStudentsList.innerHTML = '';
@@ -1076,7 +1212,7 @@
                         if (!confirm(`Revoke access for ${emailId}?`)) return;
                         try {
                             await deleteDoc(doc(db, "paid_students", emailId));
-                            loadPaidStudents();
+                            await refreshAllAdminData();
                             showPaidStatus('✅ Access revoked.', 'text-green-600');
                         } catch (err) {
                             alert('Revoke failed: ' + err.message);
@@ -1088,6 +1224,96 @@
                 paidStudentsList.innerHTML = `<div class="text-sm text-red-600">Error loading students: ${err.message}</div>`;
             }
         }
+
+        // 3. Load Registered Users (from login.html `users` collection)
+        window.loadRegisteredUsers = async function() {
+            registeredList.innerHTML = '<div class="text-sm text-gray-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Loading registered users...</div>';
+            try {
+                const snap = await getDocs(collection(db, "users"));
+                if (snap.empty) {
+                    registeredList.innerHTML = '<div class="text-sm text-gray-400 italic">No registered users found yet.</div>';
+                    return;
+                }
+
+                const users = [];
+                snap.forEach(d => users.push({ id: d.id, ...d.data() }));
+                users.sort((a, b) => {
+                    const ta = a.createdAt?.seconds || (a.createdAt instanceof Date ? Math.floor(a.createdAt.getTime()/1000) : 0);
+                    const tb = b.createdAt?.seconds || (b.createdAt instanceof Date ? Math.floor(b.createdAt.getTime()/1000) : 0);
+                    return tb - ta;
+                });
+
+                registeredList.innerHTML = '';
+                users.forEach(u => {
+                    const email = (u.email || '').toLowerCase();
+                    const isPaid = !!window.allPaidStudentsMap[email];
+                    const paidInfo = window.allPaidStudentsMap[email];
+
+                    const row = document.createElement('div');
+                    row.className = 'flex flex-wrap items-center justify-between gap-3 p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm';
+                    row.innerHTML = `
+                        <div class="flex-1 min-w-[200px]">
+                            <div class="font-bold text-slate-900">${u.email || 'No email'}</div>
+                            <div class="text-xs text-slate-500">
+                                Status: ${
+                                    isPaid
+                                    ? `<span class="font-bold text-emerald-600">PAID (${paidInfo.classLevel || ''})</span>`
+                                    : `<span class="font-bold text-red-600">UNPAID / PENDING</span>`
+                                }
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            ${
+                                isPaid
+                                ? `<span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1.5 rounded-lg border border-emerald-200"><i class="fa-solid fa-check mr-1"></i> Activated</span>`
+                                : `
+                                <select class="unpaid-class-select border border-slate-300 rounded-lg px-2 py-1.5 text-xs bg-white" data-email="${email}">
+                                    <option value="bbs1">BBS 1st Year</option>
+                                    <option value="class10">Class 10 (SEE)</option>
+                                    <option value="class11_12">Class 11 & 12</option>
+                                    <option value="all">All Classes</option>
+                                </select>
+                                <button type="button" class="quick-activate-btn bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg" data-email="${email}">
+                                    <i class="fa-solid fa-bolt mr-1"></i> Activate Rs. 250
+                                </button>
+                                `
+                            }
+                        </div>
+                    `;
+                    registeredList.appendChild(row);
+                });
+
+                // Attach quick activate handlers
+                registeredList.querySelectorAll('.quick-activate-btn').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        const email = btn.dataset.email;
+                        const sel = registeredList.querySelector(`.unpaid-class-select[data-email="${email}"]`);
+                        const classVal = sel ? sel.value : 'bbs1';
+                        btn.disabled = true;
+                        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+                        try {
+                            await setDoc(doc(db, "paid_students", email), {
+                                email: email,
+                                name: 'Student',
+                                classLevel: classVal,
+                                active: true,
+                                paidAt: serverTimestamp()
+                            }, { merge: true });
+                            showRegisteredStatus(`✅ Activated ${email} for ${classVal}`, 'text-green-600');
+                            await refreshAllAdminData();
+                        } catch (err) {
+                            alert('Activation failed: ' + err.message);
+                            btn.disabled = false;
+                            btn.innerHTML = '<i class="fa-solid fa-bolt mr-1"></i> Activate Rs. 250';
+                        }
+                    });
+                });
+
+            } catch (err) {
+                console.error(err);
+                registeredList.innerHTML = `<div class="text-sm text-red-600">Error loading registered users: ${err.message} (Make sure Firestore rules allow reading `users`)</div>`;
+            }
+        };
 
         paidStudentForm.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -1111,14 +1337,23 @@
 
                 showPaidStatus(`✅ Access activated for ${emailRaw} (${classVal})`, 'text-green-600');
                 paidStudentForm.reset();
-                loadPaidStudents();
+                await refreshAllAdminData();
             } catch (err) {
                 console.error(err);
                 showPaidStatus('❌ Error: ' + err.message, 'text-red-600');
             }
         });
 
-        loadPaidStudents();
+        window.refreshAllAdminData = async function() {
+            await loadPaidStudents();
+            await refreshDashboardStats();
+            await window.loadRegisteredUsers();
+        };
+
+        window.refreshDashboardStats = refreshDashboardStats;
+
+        // Initial load
+        refreshAllAdminData();
 
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', () => {
