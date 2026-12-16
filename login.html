@@ -119,11 +119,12 @@
                     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
                     const user = userCredential.user;
 
-                    await setDoc(doc(db, "users", user.uid), {
-                        email: email,
-                        paid: false,
-                        createdAt: new Date()
-                    });
+                    await setDoc(doc(db, "ebook_users", user.uid), {
+    email: email,
+    paid: false,
+    app: "concept_gate_nepal",
+    createdAt: new Date()
+});
 
                     alert("Account created! Please contact Concept Gate Nepal on WhatsApp (+977 9766258368 / +977 9768836587 / +977 9717397381) to pay Rs. 250 via QR and unlock your class.");
                     window.location.href = 'index.html';
