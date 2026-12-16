@@ -5,6 +5,24 @@ const admin = require("firebase-admin");
 const crypto = require("crypto");
 
 const app = express();
+const allowedOrigin = "https://concept-gate-nepal.onrender.com";
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+
+  if (origin === allowedOrigin) {
+    res.setHeader("Access-Control-Allow-Origin", allowedOrigin);
+    res.setHeader("Vary", "Origin");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  }
+
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(204);
+  }
+
+  next();
+});
 
 app.set("trust proxy", 1);
 app.use(express.json({ limit: "10kb" }));
