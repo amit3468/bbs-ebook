@@ -126,23 +126,19 @@
                 </div>
             </div>
 
-            <!-- ========================================== -->
-            <!-- 📊 DASHBOARD OVERVIEW & STATS              -->
-            <!-- ========================================== -->
+            <!-- DASHBOARD OVERVIEW & STATS -->
             <div id="dashboardSection" class="mb-8">
                 <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
                     <div>
                         <h2 class="text-xl font-black text-slate-900">📊 Live Overview</h2>
                         <p class="text-xs text-slate-500">Real-time counts of paid students, new registered accounts, pending users, and questions.</p>
                     </div>
-                    <button type="button" onclick="refreshAllAdminData()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow flex items-center gap-2">
+                    <button type="button" onclick="window.refreshAllAdminData()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow flex items-center gap-2">
                         <i class="fa-solid fa-rotate"></i> Refresh Stats
                     </button>
                 </div>
 
-                <!-- Top 4 Stat Cards -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                    <!-- Paid Students -->
                     <div class="bg-white p-5 rounded-2xl border border-emerald-200 shadow-sm">
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-xs font-black uppercase text-emerald-600">Paid Students</span>
@@ -154,7 +150,6 @@
                         <div id="statPaidBreakdown" class="text-xs text-slate-500 mt-1">Loading breakdown...</div>
                     </div>
 
-                    <!-- Registered Accounts -->
                     <div class="bg-white p-5 rounded-2xl border border-blue-200 shadow-sm">
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-xs font-black uppercase text-blue-600">Registered Users</span>
@@ -166,7 +161,6 @@
                         <div class="text-xs text-slate-500 mt-1">From login.html signups</div>
                     </div>
 
-                    <!-- Pending / Unpaid -->
                     <div class="bg-white p-5 rounded-2xl border border-amber-200 shadow-sm">
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-xs font-black uppercase text-amber-600">Unpaid / Pending</span>
@@ -178,7 +172,6 @@
                         <div class="text-xs text-slate-500 mt-1">Registered but not paid yet</div>
                     </div>
 
-                    <!-- Total Questions -->
                     <div class="bg-white p-5 rounded-2xl border border-indigo-200 shadow-sm">
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-xs font-black uppercase text-indigo-600">Total Questions</span>
@@ -192,9 +185,7 @@
                 </div>
             </div>
 
-            <!-- ========================================== -->
-            <!-- ADD / EDIT QUESTION CARD                   -->
-            <!-- ========================================== -->
+            <!-- ADD / EDIT QUESTION CARD -->
             <div id="addSection" class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 mb-8">
                 <div class="flex flex-wrap justify-between items-center gap-2 mb-5 border-b border-slate-200 pb-3">
                     <div>
@@ -287,9 +278,7 @@
                 <p id="statusMsg" class="mt-4 text-center font-bold hidden"></p>
             </div>
 
-            <!-- ========================================== -->
-            <!-- MANAGE / EDIT / DELETE QUESTIONS CARD      -->
-            <!-- ========================================== -->
+            <!-- MANAGE / EDIT / DELETE QUESTIONS CARD -->
             <div id="manageSection" class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 mb-8">
                 <h2 class="text-xl font-black text-slate-900 mb-1 border-b border-slate-200 pb-2">🛠️ Manage, Edit & Delete Questions</h2>
                 <p class="text-sm text-slate-500 mb-4">Select Class, Subject, and Year to load saved questions. Click <strong>Edit</strong> to fix mistakes or <strong>Delete</strong> to remove.</p>
@@ -323,16 +312,14 @@
                 <p id="manageStatus" class="mt-4 text-sm font-bold hidden"></p>
             </div>
 
-            <!-- ========================================== -->
-            <!-- 👥 NEW REGISTERED / PENDING STUDENTS       -->
-            <!-- ========================================== -->
+            <!-- NEW REGISTERED / PENDING STUDENTS -->
             <div id="registeredSection" class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 mb-8">
                 <div class="flex flex-wrap justify-between items-center gap-2 mb-1 border-b border-slate-200 pb-2">
                     <div>
                         <h2 class="text-xl font-black text-slate-900">👥 New Registered Students (Signups)</h2>
                         <p class="text-xs text-slate-500">Students who registered via <code>login.html</code>. You can activate any unpaid student for Rs. 250 right here.</p>
                     </div>
-                    <button type="button" onclick="loadRegisteredUsers()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-1.5 rounded-lg border border-slate-300">
+                    <button type="button" onclick="window.loadRegisteredUsers()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-1.5 rounded-lg border border-slate-300">
                         <i class="fa-solid fa-rotate mr-1"></i> Refresh List
                     </button>
                 </div>
@@ -343,9 +330,7 @@
                 <p id="registeredStatusMsg" class="mt-4 text-sm font-bold hidden"></p>
             </div>
 
-            <!-- ========================================== -->
-            <!-- 💳 PAID STUDENTS & ACCESS CONTROL          -->
-            <!-- ========================================== -->
+            <!-- PAID STUDENTS & ACCESS CONTROL -->
             <div id="paidSection" class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 mb-12">
                 <h2 class="text-xl font-black text-slate-900 mb-1 border-b border-slate-200 pb-2">💳 Paid Students & Access Control</h2>
                 <p class="text-sm text-slate-500 mb-4">After a student pays <strong>Rs. 250</strong> via WhatsApp QR, add their <strong>email</strong> and select which <strong>class</strong> they bought. They will use that email to unlock <code>reader.html</code>.</p>
@@ -858,11 +843,22 @@
             projectId: "nepplaygaming",
             storageBucket: "nepplaygaming.firebasestorage.app",
             messagingSenderId: "893645645520",
-            appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5"
+            appId: "1:893645645520:web:09d4cb4069dae55d6ee4d5"
         };
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
+
+        async function fetchCollectionWithTimeout(colName) {
+            const start = Date.now();
+            console.log(`[Diag] Loading collection: ${colName}`);
+            const timeout = new Promise((_, reject) =>
+                setTimeout(() => reject(new Error(`Timeout loading "${colName}" (15s). Check Firestore rules or network.`)), 15000)
+            );
+            const snap = await Promise.race([getDocs(collection(db, colName)), timeout]);
+            console.log(`[Diag] Loaded "${colName}": ${snap.size} docs in ${Date.now() - start}ms`);
+            return snap;
+        }
 
         async function uploadToImgBB(file, uploadHandler) {
             try {
@@ -1110,7 +1106,7 @@
         const registeredList = document.getElementById('registeredList');
         const registeredStatusMsg = document.getElementById('registeredStatusMsg');
 
-        window.allPaidStudentsMap = {}; // email -> paid doc
+        window.allPaidStudentsMap = {};
 
         function showPaidStatus(text, colorClass) {
             paidStatusMsg.textContent = text;
@@ -1122,16 +1118,15 @@
             registeredStatusMsg.className = `mt-4 text-sm font-bold block ${colorClass}`;
         }
 
-        // 1. Refresh Dashboard Cards
+        // 1. Dashboard Cards
         async function refreshDashboardStats() {
             try {
                 const [paidSnap, usersSnap, questionsSnap] = await Promise.all([
-                    getDocs(collection(db, "paid_students")),
-                    getDocs(collection(db, "users")),
-                    getDocs(collection(db, "ebook_questions"))
+                    fetchCollectionWithTimeout("paid_students"),
+                    fetchCollectionWithTimeout("users"),
+                    fetchCollectionWithTimeout("ebook_questions")
                 ]);
 
-                // Paid breakdown
                 let bbsCount = 0, c10Count = 0, c1112Count = 0, allCount = 0;
                 const paidMap = {};
                 paidSnap.forEach(d => {
@@ -1145,35 +1140,29 @@
                 });
                 window.allPaidStudentsMap = paidMap;
 
-                const totalPaid = paidSnap.size;
-                document.getElementById('statPaidTotal').innerText = totalPaid;
+                document.getElementById('statPaidTotal').innerText = paidSnap.size;
                 document.getElementById('statPaidBreakdown').innerText = `BBS: ${bbsCount} • Class 10: ${c10Count} • 11/12: ${c1112Count} • All: ${allCount}`;
+                document.getElementById('statRegisteredTotal').innerText = usersSnap.size;
 
-                // Registered users
-                const totalReg = usersSnap.size;
-                document.getElementById('statRegisteredTotal').innerText = totalReg;
-
-                // Pending = registered users not in paid_students
                 let pendingCount = 0;
                 usersSnap.forEach(d => {
                     const email = (d.data().email || '').toLowerCase();
                     if (!paidMap[email]) pendingCount++;
                 });
                 document.getElementById('statPendingTotal').innerText = pendingCount;
-
-                // Total questions
                 document.getElementById('statQuestionsTotal').innerText = questionsSnap.size;
 
             } catch (err) {
                 console.error('Dashboard stats error:', err);
+                document.getElementById('statPaidBreakdown').innerText = `Error: ${err.message}`;
             }
         }
 
-        // 2. Load Paid Students List
+        // 2. Paid Students List
         async function loadPaidStudents() {
-            paidStudentsList.innerHTML = '<div class="text-sm text-gray-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Loading...</div>';
+            paidStudentsList.innerHTML = '<div class="text-sm text-gray-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Loading paid students...</div>';
             try {
-                const snap = await getDocs(collection(db, "paid_students"));
+                const snap = await fetchCollectionWithTimeout("paid_students");
                 document.getElementById('paidListCount').innerText = snap.size;
 
                 if (snap.empty) {
@@ -1221,15 +1210,16 @@
                 });
 
             } catch (err) {
-                paidStudentsList.innerHTML = `<div class="text-sm text-red-600">Error loading students: ${err.message}</div>`;
+                console.error('loadPaidStudents error:', err);
+                paidStudentsList.innerHTML = `<div class="text-sm text-red-600 font-bold">Error loading paid students: ${err.message}</div>`;
             }
         }
 
-        // 3. Load Registered Users (from login.html `users` collection)
-        window.loadRegisteredUsers = async function() {
+        // 3. Registered Users
+        async function loadRegisteredUsers() {
             registeredList.innerHTML = '<div class="text-sm text-gray-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Loading registered users...</div>';
             try {
-                const snap = await getDocs(collection(db, "users"));
+                const snap = await fetchCollectionWithTimeout("users");
                 if (snap.empty) {
                     registeredList.innerHTML = '<div class="text-sm text-gray-400 italic">No registered users found yet.</div>';
                     return;
@@ -1283,7 +1273,6 @@
                     registeredList.appendChild(row);
                 });
 
-                // Attach quick activate handlers
                 registeredList.querySelectorAll('.quick-activate-btn').forEach(btn => {
                     btn.addEventListener('click', async () => {
                         const email = btn.dataset.email;
@@ -1310,10 +1299,10 @@
                 });
 
             } catch (err) {
-                console.error(err);
-                registeredList.innerHTML = `<div class="text-sm text-red-600">Error loading registered users: ${err.message} (Make sure Firestore rules allow reading `users`)</div>`;
+                console.error('loadRegisteredUsers error:', err);
+                registeredList.innerHTML = `<div class="text-sm text-red-600 font-bold">Error loading registered users: ${err.message}<br><span class="text-xs font-normal">Check Firestore rules allow reading "users" collection.</span></div>`;
             }
-        };
+        }
 
         paidStudentForm.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -1344,16 +1333,19 @@
             }
         });
 
-        window.refreshAllAdminData = async function() {
+        // Define locally AND attach to window so module scope never throws ReferenceError
+        async function refreshAllAdminData() {
             await loadPaidStudents();
             await refreshDashboardStats();
-            await window.loadRegisteredUsers();
-        };
+            await loadRegisteredUsers();
+        }
 
+        window.refreshAllAdminData = refreshAllAdminData;
         window.refreshDashboardStats = refreshDashboardStats;
+        window.loadRegisteredUsers = loadRegisteredUsers;
 
-        // Initial load
-        refreshAllAdminData();
+        // Run initial data load safely
+        window.refreshAllAdminData().catch(err => console.error('Initial load error:', err));
 
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', () => {
