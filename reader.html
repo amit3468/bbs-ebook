@@ -20,7 +20,8 @@
         .watermark-overlay {
             position: fixed; inset: 0; width: 100%; height: 100%;
             pointer-events: none; z-index: 9999;
-            display: flex; flex-wrap: wrap;
+            display: none; /* controlled via JS style.display */
+            flex-wrap: wrap;
             justify-content: space-around; align-content: space-around;
             opacity: 0.08; transform: rotate(-25deg);
             font-size: 18px; font-weight: 700; color: #0f172a;
@@ -231,7 +232,7 @@
                 </div>
                 <span class="text-xs font-black uppercase tracking-wider text-blue-600">Concept Gate Nepal</span>
                 <h2 class="text-2xl font-black text-slate-900 mt-1">Student Verification</h2>
-                <p class="text-slate-500 text-sm mt-1">Enter the <strong>email you paid with</strong> to unlock your purchased class. Your email will be watermarked on every page.</p>
+                <p class="text-slate-500 text-sm mt-1">Enter the <strong>email you paid with</strong> to get a 6-digit verification code. Your email will be watermarked on every page.</p>
             </div>
 
             <form id="studentLoginForm" class="space-y-4">
@@ -245,24 +246,22 @@
                     <input type="email" id="studentEmailInput" required placeholder="student@example.com"
                            class="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500">
                 </div>
+
                 <div id="otpSection" class="hidden">
-    <label class="block text-xs font-bold text-slate-700 mb-1">
-        Six-Digit Email Verification Code
-    </label>
-    <input
-        type="text"
-        id="studentOtpInput"
-        inputmode="numeric"
-        autocomplete="one-time-code"
-        maxlength="6"
-        pattern="[0-9]{6}"
-        placeholder="Enter 6-digit code"
-        class="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm text-center tracking-widest font-bold focus:outline-none focus:border-blue-500">
-    <p class="text-xs text-slate-500 mt-1">
-        Check your email for the verification code. It expires in 5 minutes.
-    </p>
-</div>
-                <p id="loginErrorMsg" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-lg p-3"></p>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Six-Digit Email Verification Code</label>
+                    <input type="text"
+                           id="studentOtpInput"
+                           inputmode="numeric"
+                           autocomplete="one-time-code"
+                           maxlength="6"
+                           pattern="[0-9]{6}"
+                           placeholder="Enter 6-digit code"
+                           class="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm text-center tracking-widest font-bold focus:outline-none focus:border-blue-500">
+                    <p class="text-xs text-slate-500 mt-1">Check your email for the verification code. It expires in 5 minutes.</p>
+                </div>
+
+                <p id="loginErrorMsg" class="hidden text-xs font-bold rounded-lg p-3"></p>
+
                 <button type="submit" id="loginSubmitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-3 rounded-lg transition shadow-md">
                     <i class="fa-solid fa-envelope mr-2"></i> Send Verification Code
                 </button>
@@ -452,12 +451,12 @@
             serverTimestamp
         } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
         import {
-    getAuth,
-    signInWithCustomToken,
-    onAuthStateChanged,
-    signOut,
-    getIdTokenResult
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+            getAuth,
+            signInWithCustomToken,
+            onAuthStateChanged,
+            signOut,
+            getIdTokenResult
+        } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDydTDF5_DOC3BDH6YAbkcNu_NT0qmRcTc",
@@ -467,11 +466,21 @@
             messagingSenderId: "893645645520",
             appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5"
         };
+
         const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const auth = getAuth(app);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
         const API_BASE = "https://concept-gate-nepal-otp.onrender.com";
-let otpSent = false;
+
+        let otpSent = false;
+        let otpSentEmail = "";
+        let currentClassId = '';
+        let currentClassName = '';
+        let currentSubjectId = '';
+        let currentSubjectName = '';
+        let studentAllowedClass = '';
+        let studentName = '';
+        let studentEmail = '';
 
         const classSubjects = {
             'class10': [
@@ -498,10 +507,6 @@ let otpSent = false;
                 { id: 'mgt213', name: 'Principles of Management', icon: 'fa-users-gear', color: 'red' }
             ]
         };
-
-        let currentClassId = '', currentClassName = '';
-        let currentSubjectId = '', currentSubjectName = '';
-        let studentAllowedClass = '';
 
         function isClassAllowed(classId) {
             if (studentAllowedClass === 'all') return true;
@@ -655,7 +660,6 @@ let otpSent = false;
         // --- ANSWER ZOOM LOGIC ---
         function applyZoomToStage(stage, labelEl, scale) {
             const clamped = Math.max(0.45, Math.min(1.85, scale));
-            // CSS zoom works cleanly across modern browsers and updates scrollbars
             stage.style.zoom = clamped;
             const pct = Math.round(clamped * 100) + '%';
             if (labelEl) labelEl.textContent = pct;
@@ -683,10 +687,7 @@ let otpSent = false;
             const stage = answerBox.querySelector('.answer-zoom-stage');
             const label = answerBox.querySelector('.zoom-label');
 
-            // Measure at 100% first
-            const prev = parseFloat(stage.dataset.zoom || '1');
             stage.style.zoom = 1;
-
             const availableWidth = viewport.clientWidth - 30;
             const contentWidth = Math.max(stage.scrollWidth, stage.offsetWidth);
 
@@ -813,189 +814,235 @@ let otpSent = false;
             window.scrollTo(0, 0);
         };
 
-        
-// --- STUDENT VERIFICATION & WATERMARK ---
-// otpSent and studentAllowedClass are already declared above.
+        // --- STUDENT VERIFICATION, OTP, FIREBASE AUTH & WATERMARK ---
+        const loginForm = document.getElementById("studentLoginForm");
+        const nameInput = document.getElementById("studentNameInput");
+        const emailInput = document.getElementById("studentEmailInput");
+        const otpInput = document.getElementById("studentOtpInput");
+        const otpSection = document.getElementById("otpSection");
+        const loginError = document.getElementById("loginErrorMsg");
+        const loginButton = document.getElementById("loginSubmitBtn");
+        const studentGate = document.getElementById("student-gate");
+        const watermarkDiv = document.getElementById("watermark");
 
-const loginForm = document.getElementById("studentLoginForm");
-const nameInput = document.getElementById("studentNameInput");
-const emailInput = document.getElementById("studentEmailInput");
-const otpInput = document.getElementById("studentOtpInput");
-const otpSection = document.getElementById("otpSection");
-const loginError = document.getElementById("loginErrorMsg");
-const loginButton = document.getElementById("loginSubmitBtn");
-const studentGate = document.getElementById("student-gate");
-const watermark = document.getElementById("watermark");
-
-function showLoginError(message) {
-    if (loginError) {
-        loginError.textContent = message;
-        loginError.classList.remove("hidden");
-    }
-}
-
-function clearLoginError() {
-    if (loginError) {
-        loginError.textContent = "";
-        loginError.classList.add("hidden");
-    }
-}
-
-function showStudentAccess(name, email, classLevel) {
-    studentAllowedClass = classLevel;
-
-    localStorage.setItem("studentName", name);
-    localStorage.setItem("studentEmail", email);
-    localStorage.setItem("studentClass", classLevel);
-
-    if (studentGate) studentGate.classList.add("hidden");
-
-    if (watermark) {
-        watermark.textContent = `${name} | ${email} | CONCEPT GATE NEPAL`;
-        watermark.classList.remove("hidden");
-    }
-
-    const navName = document.getElementById("navStudentName");
-    const navEmail = document.getElementById("navStudentEmail");
-    const accessBadge = document.getElementById("accessBadgeText");
-
-    if (navName) navName.textContent = name;
-    if (navEmail) navEmail.textContent = email;
-    if (accessBadge) accessBadge.textContent = "Verified Student";
-}
-
-loginForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-    clearLoginError();
-
-    const email = emailInput.value.trim().toLowerCase();
-    const otp = otpInput ? otpInput.value.trim() : "";
-
-    if (!email) {
-        showLoginError("Please enter your email address.");
-        return;
-    }
-
-    loginButton.disabled = true;
-
-    try {
-        if (!otpSent) {
-            loginButton.textContent = "Sending Code...";
-
-            const response = await fetch(`${API_BASE}/auth/request-otp`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email })
-            });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Could not send verification code.");
-            }
-
-            otpSent = true;
-            otpSection.classList.remove("hidden");
-            loginButton.textContent = "Verify Code";
-            showLoginError("Verification code sent. Check your email.");
+        function showLoginMessage(message, isError = true) {
+            if (!loginError) return;
+            loginError.textContent = message;
             loginError.classList.remove("hidden");
-        } else {
-            if (!/^\d{6}$/.test(otp)) {
-                throw new Error("Please enter the six-digit verification code.");
+            if (isError) {
+                loginError.className = "text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-lg p-3 block";
+            } else {
+                loginError.className = "text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-3 block";
             }
+        }
 
-            loginButton.textContent = "Verifying...";
+        function clearLoginError() {
+            if (!loginError) return;
+            loginError.textContent = "";
+            loginError.classList.add("hidden");
+        }
 
-            const response = await fetch(`${API_BASE}/auth/verify-otp`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email, otp })
-            });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Verification failed.");
+        async function fetchWithRetry(url, options, retries = 2, timeoutMs = 65000) {
+            for (let i = 0; i < retries; i++) {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), timeoutMs);
+                try {
+                    const res = await fetch(url, { ...options, signal: controller.signal });
+                    clearTimeout(timer);
+                    const text = await res.text();
+                    let data = {};
+                    try { data = JSON.parse(text); } catch {}
+                    if (!res.ok) {
+                        throw new Error(data.message || `Server error (${res.status})`);
+                    }
+                    return data;
+                } catch (err) {
+                    clearTimeout(timer);
+                    if (i === retries - 1) throw err;
+                    await new Promise(r => setTimeout(r, 3000));
+                }
             }
-
-            await signInWithCustomToken(auth, data.token);
-
-            showStudentAccess(
-                data.name || "Student",
-                data.email || email,
-                data.classLevel
-            );
-
-            otpSent = false;
-            otpInput.value = "";
-            loginButton.textContent = "Send Verification Code";
         }
-    } catch (error) {
-        showLoginError(error.message || "Something went wrong.");
-    } finally {
-        loginButton.disabled = false;
 
-        if (!otpSent) {
-            loginButton.textContent = "Send Verification Code";
-        } else if (loginButton.textContent === "Sending Code...") {
-            loginButton.textContent = "Verify Code";
+        function updateWatermark() {
+            if (!studentEmail) return;
+            document.getElementById('navStudentName').innerText = studentName || 'Student';
+            document.getElementById('navStudentEmail').innerText = studentEmail;
+
+            const badgeMap = {
+                'bbs1': 'BBS 1st Year Unlocked',
+                'class10': 'Class 10 Unlocked',
+                'class11_12': 'Class 11 & 12 Unlocked',
+                'all': 'All Classes Unlocked'
+            };
+            document.getElementById('accessBadgeText').innerText = badgeMap[studentAllowedClass] || 'Premium Unlocked';
+
+            let watermarkHTML = '';
+            const label = `${studentEmail} • ${studentName || 'Student'} • Concept Gate Nepal`;
+            for (let i = 0; i < 36; i++) {
+                watermarkHTML += `<span>${label}</span>`;
+            }
+            watermarkDiv.innerHTML = watermarkHTML;
+            watermarkDiv.style.display = "flex";
         }
-    }
-});
 
-// Check Firebase login whenever the reader opens or reloads.
-onAuthStateChanged(auth, async function(user) {
-    if (user) {
-        try {
-            const tokenResult = await getIdTokenResult(user);
-            const claims = tokenResult.claims;
+        function showStudentAccess(name, email, classLevel) {
+            studentName = name || "Student";
+            studentEmail = email;
+            studentAllowedClass = classLevel || "bbs1";
 
-            if (
-                claims.student !== true ||
-                !claims.email ||
-                !["class10", "class11_12", "bbs1"].includes(claims.classLevel)
-            ) {
-                await signOut(auth);
+            localStorage.setItem("ebook_student_name", studentName);
+            localStorage.setItem("ebook_student_email", studentEmail);
+            localStorage.setItem("ebook_allowed_class", studentAllowedClass);
+
+            if (studentGate) studentGate.style.display = "none";
+            updateWatermark();
+            updateClassCardsLockState();
+        }
+
+        // If user changes email after requesting OTP, reset OTP step
+        emailInput.addEventListener("input", () => {
+            const currentEmail = emailInput.value.trim().toLowerCase();
+            if (otpSent && currentEmail !== otpSentEmail) {
+                otpSent = false;
+                otpSentEmail = "";
+                otpSection.classList.add("hidden");
+                if (otpInput) otpInput.value = "";
+                loginButton.innerHTML = '<i class="fa-solid fa-envelope mr-2"></i> Send Verification Code';
+                clearLoginError();
+            }
+        });
+
+        loginForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+            clearLoginError();
+
+            const nameVal = nameInput.value.trim();
+            const email = emailInput.value.trim().toLowerCase();
+            const otp = otpInput ? otpInput.value.trim() : "";
+
+            if (!nameVal) {
+                showLoginMessage("Please enter your full name.");
+                return;
+            }
+            if (!email) {
+                showLoginMessage("Please enter your email address.");
                 return;
             }
 
-            showStudentAccess(
-                claims.name || "Student",
-                claims.email,
-                claims.classLevel
-            );
-        } catch (error) {
-            console.error("Session verification failed:", error);
+            loginButton.disabled = true;
+
+            try {
+                if (!otpSent) {
+                    loginButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Sending Code...';
+
+                    const data = await fetchWithRetry(`${API_BASE}/auth/request-otp`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ email })
+                    });
+
+                    otpSent = true;
+                    otpSentEmail = email;
+                    otpSection.classList.remove("hidden");
+                    loginButton.innerHTML = '<i class="fa-solid fa-check mr-2"></i> Verify Code';
+                    showLoginMessage(data.message || "Verification code sent. Check your email.", false);
+                } else {
+                    if (!/^\d{6}$/.test(otp)) {
+                        throw new Error("Please enter the six-digit verification code.");
+                    }
+
+                    loginButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Verifying...';
+
+                    const data = await fetchWithRetry(`${API_BASE}/auth/verify-otp`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ email, otp })
+                    });
+
+                    await signInWithCustomToken(auth, data.token);
+
+                    // Optional: log to ebook_users for admin tracking
+                    try {
+                        await setDoc(doc(db, "ebook_users", email), {
+                            email,
+                            name: nameVal || data.name || "Student",
+                            paid: true,
+                            classLevel: data.classLevel || "bbs1",
+                            app: "concept_gate_nepal",
+                            lastLoginAt: serverTimestamp()
+                        }, { merge: true });
+                    } catch (logErr) {
+                        console.warn("ebook_users log skipped:", logErr);
+                    }
+
+                    showStudentAccess(
+                        nameVal || data.name || "Student",
+                        data.email || email,
+                        data.classLevel || "bbs1"
+                    );
+
+                    otpSent = false;
+                    otpSentEmail = "";
+                    if (otpInput) otpInput.value = "";
+                    loginButton.innerHTML = '<i class="fa-solid fa-envelope mr-2"></i> Send Verification Code';
+                }
+            } catch (error) {
+                showLoginMessage(error.message || "Something went wrong.");
+            } finally {
+                loginButton.disabled = false;
+                if (otpSent) {
+                    loginButton.innerHTML = '<i class="fa-solid fa-check mr-2"></i> Verify Code';
+                } else if (!loginButton.innerHTML.includes("Send Verification")) {
+                    loginButton.innerHTML = '<i class="fa-solid fa-envelope mr-2"></i> Send Verification Code';
+                }
+            }
+        });
+
+        onAuthStateChanged(auth, async function(user) {
+            if (user) {
+                try {
+                    const tokenResult = await getIdTokenResult(user);
+                    const claims = tokenResult.claims;
+
+                    if (
+                        claims.student !== true ||
+                        !claims.email ||
+                        !["class10", "class11_12", "bbs1", "all"].includes(claims.classLevel)
+                    ) {
+                        await signOut(auth);
+                        return;
+                    }
+
+                    showStudentAccess(
+                        claims.name || "Student",
+                        claims.email,
+                        claims.classLevel
+                    );
+                } catch (error) {
+                    console.error("Session verification failed:", error);
+                    await signOut(auth);
+                }
+            } else {
+                studentAllowedClass = null;
+                studentName = "";
+                studentEmail = "";
+                if (studentGate) studentGate.style.display = "flex";
+                watermarkDiv.innerHTML = "";
+                watermarkDiv.style.display = "none";
+                updateClassCardsLockState();
+            }
+        });
+
+        window.switchStudent = async function() {
             await signOut(auth);
-        }
-    } else {
-        studentAllowedClass = null;
-
-        if (studentGate) studentGate.classList.remove("hidden");
-        if (watermark) watermark.classList.add("hidden");
-
-        localStorage.removeItem("studentName");
-        localStorage.removeItem("studentEmail");
-        localStorage.removeItem("studentClass");
-    }
-});
-
-// Log out and return to the student login screen.
-window.switchStudent = async function() {
-    await signOut(auth);
-
-    otpSent = false;
-
-    if (loginForm) loginForm.reset();
-    if (otpSection) otpSection.classList.add("hidden");
-
-    if (loginButton) {
-        loginButton.textContent = "Send Verification Code";
-    }
-
-    clearLoginError();
-};
-
+            otpSent = false;
+            otpSentEmail = "";
+            if (loginForm) loginForm.reset();
+            if (otpSection) otpSection.classList.add("hidden");
+            if (loginButton) loginButton.innerHTML = '<i class="fa-solid fa-envelope mr-2"></i> Send Verification Code';
+            clearLoginError();
+        };
 
         // --- SECURITY ---
         document.addEventListener('contextmenu', event => event.preventDefault());
