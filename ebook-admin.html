@@ -120,7 +120,6 @@
                         <a href="#dashboardSection" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold px-3 py-2 rounded-lg transition">Dashboard</a>
                         <a href="#addSection" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold px-3 py-2 rounded-lg transition">Add / Edit Question</a>
                         <a href="#manageSection" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold px-3 py-2 rounded-lg transition">Manage Questions</a>
-                        <a href="#dangerZoneSection" class="bg-red-500/20 hover:bg-red-500/30 border border-red-400/40 text-red-100 text-xs font-bold px-3 py-2 rounded-lg transition">🗑️ Delete Class 10</a>
                         <a href="#registeredSection" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold px-3 py-2 rounded-lg transition">Registrations</a>
                         <a href="#paidSection" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold px-3 py-2 rounded-lg transition">Paid Students</a>
                     </div>
@@ -306,53 +305,6 @@
                     <div class="text-sm text-gray-400 italic">No questions loaded yet.</div>
                 </div>
                 <p id="manageStatus" class="mt-4 text-sm font-bold hidden"></p>
-            </div>
-
-            <!-- CLASS 10 BULK DELETE CONSOLE -->
-            <div id="dangerZoneSection" class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border-2 border-red-200 mb-8">
-                <div class="flex flex-wrap justify-between items-center gap-2 mb-3 border-b border-red-100 pb-3">
-                    <div>
-                        <h2 class="text-xl font-black text-red-700">🗑️ Class 10 Bulk Delete Console</h2>
-                        <p class="text-xs text-slate-500">Permanently delete questions &amp; answers for <strong>Class 10 (SEE)</strong> from <code>ebook_questions</code>.</p>
-                    </div>
-                    <span class="bg-red-100 text-red-800 border border-red-300 text-xs font-black px-3 py-1 rounded-full">DANGER ZONE</span>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                    <div class="md:col-span-2">
-                        <label class="block text-xs font-bold text-gray-700 mb-1">Delete Scope</label>
-                        <select id="bulkDeleteScope" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm bg-white">
-                            <option value="__ALL__">ALL YEARS — Delete every Class 10 question</option>
-                        </select>
-                        <p class="text-[11px] text-gray-500 mt-1">Select a specific year to delete only that year's Class 10 questions.</p>
-                    </div>
-                    <div class="flex items-end gap-2">
-                        <button type="button" onclick="checkClass10DeleteCount()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-lg px-4 py-2.5 text-sm shadow">
-                            <i class="fa-solid fa-magnifying-glass mr-1"></i> Check Count
-                        </button>
-                        <button type="button" onclick="downloadClass10Backup()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg px-3 py-2.5 text-sm shadow" title="Download JSON backup before deleting">
-                            <i class="fa-solid fa-download"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <div id="bulkDeletePreview" class="hidden mb-4 p-4 bg-red-50 border border-red-200 rounded-xl text-sm text-red-900"></div>
-
-                <div class="bg-red-50/60 border border-red-200 rounded-xl p-4 mb-4">
-                    <label class="block text-xs font-bold text-red-800 mb-1">
-                        Type <code class="bg-red-100 px-1.5 py-0.5 rounded font-black">DELETE CLASS 10</code> to unlock the delete button
-                    </label>
-                    <div class="flex flex-wrap gap-2 mt-2">
-                        <input type="text" id="bulkDeleteConfirmInput" placeholder="DELETE CLASS 10" autocomplete="off"
-                               class="flex-1 min-w-[200px] border border-red-300 rounded-lg px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-red-500">
-                        <button type="button" id="bulkDeleteBtn" onclick="executeClass10BulkDelete()" disabled
-                                class="bg-red-600 hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-black rounded-lg px-5 py-2.5 text-sm shadow transition">
-                            <i class="fa-solid fa-trash-can mr-1"></i> Delete Class 10 Questions
-                        </button>
-                    </div>
-                </div>
-
-                <p id="bulkDeleteStatus" class="text-sm font-bold hidden"></p>
             </div>
 
             <!-- NEW REGISTERED / PENDING STUDENTS -->
@@ -843,7 +795,7 @@
             });
         }
 
-        // ⭐ UPLOAD IMAGE TO FREEIMAGE.HOST (compressed, no huge base64 into Firestore)
+        // ⭐ UPLOAD IMAGE TO FREEIMAGE.HOST (compressed)
         async function uploadImageFileToHost(file) {
             const compressedBlob = await compressImageFile(file, 1280, 0.75);
             const formData = new FormData();
@@ -977,7 +929,7 @@
     <script src="https://cdn.jsdelivr.net/npm/suneditor@3.4.3/dist/suneditor.min.js"
             onerror="this.onerror=null; this.src='https://unpkg.com/suneditor@3.4.3/dist/suneditor.min.js';"></script>
 
-    <!-- 3. Firebase + Stats + Editor + Edit/Delete + Paid & Registered Students + Dynamic Years + Bulk Delete -->
+    <!-- 3. Firebase + Stats + Editor + Edit/Delete + Paid & Registered Students + Dynamic Years -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
         import {
@@ -992,8 +944,7 @@
             query,
             where,
             getDocs,
-            serverTimestamp,
-            writeBatch
+            serverTimestamp
         } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -1090,7 +1041,6 @@
             }
 
             renderYearManagerList();
-            populateBulkDeleteScopes();
         }
 
         function renderYearManagerList() {
@@ -1374,7 +1324,6 @@
                 let questionHTML = window.editors.question.$.html.get();
                 let answerHTML = window.editors.answer.$.html.get();
 
-                // ⭐ Convert any pasted Base64 images into hosted URLs
                 const hadBase64Q = questionHTML.includes('data:image/');
                 const hadBase64A = answerHTML.includes('data:image/');
                 if (hadBase64Q) {
@@ -1386,7 +1335,6 @@
                     window.editors.answer.$.html.set(answerHTML);
                 }
 
-                // ⭐ Check total size against Firestore 1MB limit
                 const totalBytes = new Blob([questionHTML, answerHTML]).size;
                 if (totalBytes > 850000) {
                     throw new Error(`Content is too large (${Math.round(totalBytes / 1024)} KB). Firestore limit is 1 MB. Remove some large images and try again.`);
@@ -1533,188 +1481,6 @@
                 manageList.innerHTML = `<div class="text-sm text-red-600">Error loading questions: ${err.message}</div>`;
             }
         });
-
-        // ============================================================
-        // CLASS 10 BULK DELETE CONSOLE
-        // ============================================================
-        let lastClass10Matches = [];
-
-        function showBulkDeleteStatus(text, colorClass) {
-            const el = document.getElementById('bulkDeleteStatus');
-            if (!el) return;
-            el.textContent = text;
-            el.className = `text-sm font-bold block ${colorClass || 'text-slate-700'}`;
-        }
-
-        function populateBulkDeleteScopes() {
-            const sel = document.getElementById('bulkDeleteScope');
-            if (!sel) return;
-            const prev = sel.value;
-            sel.innerHTML = '<option value="__ALL__">ALL YEARS — Delete every Class 10 question</option>';
-            yearList.forEach(item => {
-                const opt = document.createElement('option');
-                opt.value = item.value;
-                opt.textContent = `Year ${item.label || item.value} — Class 10 only`;
-                sel.appendChild(opt);
-            });
-            if (prev && Array.from(sel.options).some(o => o.value === prev)) {
-                sel.value = prev;
-            }
-        }
-
-        async function fetchClass10Docs(scope) {
-            const snap = await getDocs(query(
-                collection(db, "ebook_questions"),
-                where("classLevel", "==", "class10")
-            ));
-            const docs = [];
-            snap.forEach(d => {
-                const data = d.data();
-                if (scope === '__ALL__' || String(data.year || '') === String(scope)) {
-                    docs.push({ id: d.id, ...data });
-                }
-            });
-            return docs;
-        }
-
-        window.checkClass10DeleteCount = async function() {
-            const scope = document.getElementById('bulkDeleteScope').value;
-            const preview = document.getElementById('bulkDeletePreview');
-            preview.classList.remove('hidden');
-            preview.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Checking matching Class 10 questions...';
-            showBulkDeleteStatus('', '');
-
-            try {
-                const docs = await fetchClass10Docs(scope);
-                lastClass10Matches = docs;
-
-                if (docs.length === 0) {
-                    preview.innerHTML = '✅ <strong>0 questions found</strong> matching this Class 10 selection. Nothing to delete.';
-                    updateBulkDeleteButtonState();
-                    return;
-                }
-
-                const byYear = {};
-                const bySubject = {};
-                docs.forEach(d => {
-                    const y = d.year || 'Unknown';
-                    const s = d.subject || 'Unknown';
-                    byYear[y] = (byYear[y] || 0) + 1;
-                    bySubject[s] = (bySubject[s] || 0) + 1;
-                });
-
-                const yearListStr = Object.entries(byYear).map(([k, v]) => `${k}: ${v}`).join(' • ');
-                const subjListStr = Object.entries(bySubject).map(([k, v]) => `${k}: ${v}`).join(' • ');
-
-                preview.innerHTML = `
-                    ⚠️ <strong>${docs.length} Class 10 question(s)</strong> match this selection.<br>
-                    <span class="text-xs">By Year: ${yearListStr}</span><br>
-                    <span class="text-xs">By Subject: ${subjListStr}</span>
-                `;
-                updateBulkDeleteButtonState();
-            } catch (err) {
-                console.error('Check count error:', err);
-                preview.innerHTML = `❌ Error checking questions: ${err.message}`;
-            }
-        };
-
-        function updateBulkDeleteButtonState() {
-            const input = document.getElementById('bulkDeleteConfirmInput');
-            const btn = document.getElementById('bulkDeleteBtn');
-            if (!input || !btn) return;
-            const typed = input.value.trim().toUpperCase();
-            const unlocked = typed === 'DELETE CLASS 10';
-            const hasMatches = lastClass10Matches.length > 0;
-            btn.disabled = !(unlocked && hasMatches);
-        }
-
-        document.getElementById('bulkDeleteConfirmInput')?.addEventListener('input', updateBulkDeleteButtonState);
-        document.getElementById('bulkDeleteScope')?.addEventListener('change', () => {
-            lastClass10Matches = [];
-            document.getElementById('bulkDeletePreview')?.classList.add('hidden');
-            updateBulkDeleteButtonState();
-        });
-
-        window.downloadClass10Backup = async function() {
-            const scope = document.getElementById('bulkDeleteScope').value;
-            try {
-                const docs = await fetchClass10Docs(scope);
-                if (!docs.length) {
-                    alert('No Class 10 questions found to backup.');
-                    return;
-                }
-                const blob = new Blob([JSON.stringify(docs, null, 2)], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `class10_backup_${scope === '__ALL__' ? 'all_years' : scope}_${Date.now()}.json`;
-                a.click();
-                URL.revokeObjectURL(url);
-            } catch (err) {
-                alert('Backup failed: ' + err.message);
-            }
-        };
-
-        window.executeClass10BulkDelete = async function() {
-            const scope = document.getElementById('bulkDeleteScope').value;
-            const input = document.getElementById('bulkDeleteConfirmInput');
-            const btn = document.getElementById('bulkDeleteBtn');
-
-            if ((input.value || '').trim().toUpperCase() !== 'DELETE CLASS 10') {
-                alert('Type DELETE CLASS 10 to confirm.');
-                return;
-            }
-
-            const scopeLabel = scope === '__ALL__' ? 'ALL YEARS' : `Year ${scope}`;
-            if (!confirm(`⚠️ PERMANENT DELETE\n\nDelete ALL Class 10 questions & answers for ${scopeLabel}?\n\nThis cannot be undone.`)) {
-                return;
-            }
-
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Deleting...';
-
-            try {
-                const docs = await fetchClass10Docs(scope);
-                lastClass10Matches = docs;
-
-                if (docs.length === 0) {
-                    showBulkDeleteStatus('✅ 0 matching questions found — nothing deleted.', 'text-slate-700');
-                    btn.innerHTML = '<i class="fa-solid fa-trash-can mr-1"></i> Delete Class 10 Questions';
-                    return;
-                }
-
-                const chunkSize = 400;
-                let deleted = 0;
-
-                for (let i = 0; i < docs.length; i += chunkSize) {
-                    const batch = writeBatch(db);
-                    docs.slice(i, i + chunkSize).forEach(d => {
-                        batch.delete(doc(db, "ebook_questions", d.id));
-                    });
-                    await batch.commit();
-                    deleted += Math.min(chunkSize, docs.length - i);
-                    showBulkDeleteStatus(`⏳ Deleting... ${deleted} / ${docs.length}`, 'text-blue-700');
-                }
-
-                showBulkDeleteStatus(`✅ Deleted ${deleted} Class 10 question(s) (${scopeLabel}).`, 'text-green-700');
-                input.value = '';
-                lastClass10Matches = [];
-                document.getElementById('bulkDeletePreview').classList.add('hidden');
-
-                const manageListEl = document.getElementById('manageList');
-                if (manageListEl) {
-                    manageListEl.innerHTML = '<div class="text-sm text-gray-400 italic">No questions loaded yet.</div>';
-                }
-
-                await refreshDashboardStats();
-            } catch (err) {
-                console.error('Bulk delete error:', err);
-                showBulkDeleteStatus('❌ Delete failed: ' + err.message, 'text-red-700');
-            } finally {
-                btn.innerHTML = '<i class="fa-solid fa-trash-can mr-1"></i> Delete Class 10 Questions';
-                updateBulkDeleteButtonState();
-            }
-        };
 
         // --- PAID STUDENTS + REGISTERED USERS + DASHBOARD STATS ---
         const paidStudentForm = document.getElementById('paidStudentForm');
