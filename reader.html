@@ -1035,5 +1035,132 @@
             });
         }
     </script>
+<!-- ⭐ DYNAMIC YEARS SYNC FOR READER.HTML -->
+<script type="module">
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import {
+  getFirestore, doc, getDoc, collection, getDocs, query, where
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const cfg = {
+  apiKey: "AIzaSyDydTDF5_DOC3BDH6YAbkcNu_NT0qmRcTc",
+  authDomain: "nepplaygaming.firebaseapp.com",
+  projectId: "nepplaygaming",
+  storageBucket: "nepplaygaming.firebasestorage.app",
+  messagingSenderId: "893565645520",
+  appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5"
+};
+
+const app = getApps().length ? getApps()[0] : initializeApp(cfg);
+const db = getFirestore(app);
+
+const DEFAULT_YEARS = ["2079", "2080", "2081", "2082", "2083"];
+
+function findYearSelects() {
+  // Matches common IDs used in reader pages
+  return Array.from(document.querySelectorAll(
+    'select#year, select#yearSelect, select#filterYear, select[id*="year" i], select[name*="year" i]'
+  ));
+}
+
+function applyYearsToSelect(selectEl, yearsList, currentVal) {
+  if (!selectEl) return;
+  const firstOpt = selectEl.querySelector('option[value=""]');
+  selectEl.innerHTML = '';
+  if (firstOpt) selectEl.appendChild(firstOpt);
+  else {
+    const opt = document.createElement('option');
+    opt.value = '';
+    opt.textContent = '-- Select Year --';
+    selectEl.appendChild(opt);
+  }
+
+  yearsList.forEach(item => {
+    const val = typeof item === 'string' ? item : String(item.value);
+    const label = typeof item === 'string' ? item : String(item.label || item.value);
+    const opt = document.createElement('option');
+    opt.value = val;
+    opt.textContent = label;
+    selectEl.appendChild(opt);
+  });
+
+  if (currentVal && yearsList.some(y => (typeof y === 'string' ? y : String(y.value)) === String(currentVal))) {
+    selectEl.value = String(currentVal);
+  }
+}
+
+async function syncYearsToReader() {
+  let years = null;
+
+  // 1. Try local cache first (fast)
+  try {
+    const raw = localStorage.getItem('cg_ebook_years');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length) years = parsed;
+    }
+  } catch (e) {}
+
+  // 2. Load from Firestore ebook_settings/years
+  try {
+    const snap = await getDoc(doc(db, 'ebook_settings', 'years'));
+    if (snap.exists()) {
+      const data = snap.data();
+      if (Array.isArray(data.years) && data.years.length) {
+        years = data.years.map(y =>
+          typeof y === 'string' ? { value: y, label: y } : { value: String(y.value), label: String(y.label || y.value) }
+        );
+        localStorage.setItem('cg_ebook_years', JSON.stringify(years));
+      }
+    }
+  } catch (err) {
+    console.warn('Could not load ebook_settings/years from Firestore:', err);
+  }
+
+  // 3. Also scan ebook_questions for any extra years (Class 10 / Science etc.)
+  try {
+    const qSnap = await getDocs(collection(db, 'ebook_questions'));
+    const found = new Set((years || []).map(y => String(typeof y === 'string' ? y : y.value)));
+    qSnap.forEach(d => {
+      const y = d.data()?.year;
+      if (y) found.add(String(y));
+    });
+    if (found.size) {
+      years = Array.from(found).sort().map(v => ({ value: v, label: v }));
+    }
+  } catch (err) {
+    console.warn('Could not scan ebook_questions years:', err);
+  }
+
+  if (!years || !years.length) {
+    years = DEFAULT_YEARS.map(v => ({ value: v, label: v }));
+  }
+
+  // Normalize to unique sorted list
+  const uniqueMap = new Map();
+  years.forEach(y => {
+    const val = String(typeof y === 'string' ? y : y.value);
+    const lbl = String(typeof y === 'string' ? y : (y.label || y.value));
+    if (val) uniqueMap.set(val, { value: val, label: lbl });
+  });
+  const finalYears = Array.from(uniqueMap.values());
+
+  const selects = findYearSelects();
+  selects.forEach(sel => {
+    const cur = sel.value;
+    applyYearsToSelect(sel, finalYears, cur);
+  });
+
+  console.log('✅ Reader years synced:', finalYears.map(y => y.value));
+}
+
+// Run after DOM is ready and whenever tab/window regains focus
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', syncYearsToReader);
+} else {
+  syncYearsToReader();
+}
+window.addEventListener('focus', syncYearsToReader);
+</script>
 </body>
 </html>
