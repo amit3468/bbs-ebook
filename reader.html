@@ -20,7 +20,7 @@
         .watermark-overlay {
             position: fixed; inset: 0; width: 100%; height: 100%;
             pointer-events: none; z-index: 9999;
-            display: none; /* Controlled by JS */
+            display: none;
             flex-wrap: wrap;
             justify-content: space-around; align-content: space-around;
             opacity: 0.08; transform: rotate(-25deg);
@@ -70,7 +70,6 @@
             touch-action: pan-x pan-y;
         }
 
-        /* ANSWER BOX WITH ZOOM & VERTICAL SLIDE */
         .answer-box {
             background-color: #f0fdf4;
             border: 1px solid #bbf7d0;
@@ -133,7 +132,6 @@
             text-align: center;
         }
 
-        /* Scrollable viewport for sliding up/down */
         .answer-viewport {
             width: 100%;
             max-height: 72vh;
@@ -144,14 +142,12 @@
             touch-action: pan-x pan-y;
         }
 
-        /* Inner content that gets zoomed */
         .answer-zoom-stage {
             transform-origin: top left;
             width: 100%;
             transition: zoom 0.12s ease;
         }
 
-        /* Visible custom scrollbar */
         .answer-viewport::-webkit-scrollbar,
         .question-content::-webkit-scrollbar,
         .table-responsive::-webkit-scrollbar {
@@ -223,7 +219,7 @@
         <p class="text-gray-400 font-sans">Tap anywhere to continue reading.</p>
     </div>
 
-    <!-- STUDENT LOGIN GATE (Normal Email & Password) -->
+    <!-- STUDENT LOGIN GATE -->
     <div id="student-gate">
         <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-7 font-sans">
             <div class="text-center mb-5">
@@ -349,7 +345,7 @@
             <div id="subjectGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
 
-        <!-- VIEW 3: YEAR SELECTION -->
+        <!-- VIEW 3: YEAR SELECTION (NOW DYNAMIC) -->
         <div id="view-years" class="hidden">
             <div class="mb-6">
                 <button onclick="backToSubjects()" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold py-2 px-4 rounded-lg font-sans flex items-center gap-2 transition">
@@ -362,26 +358,10 @@
                 <p class="text-slate-500 font-sans">Select a year to view the Old is Gold Questions & Solutions.</p>
             </div>
 
-            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 max-w-5xl mx-auto">
-                <div onclick="openYear('2079')" class="bg-white rounded-2xl p-6 shadow-sm border border-amber-200 hover:border-amber-500 cursor-pointer text-center group transition-all">
-                    <div class="w-14 h-14 bg-amber-400 text-white rounded-full flex items-center justify-center text-2xl mb-3 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
-                    <h3 class="font-black text-2xl text-slate-900 font-sans">2079</h3>
-                </div>
-                <div onclick="openYear('2080')" class="bg-white rounded-2xl p-6 shadow-sm border border-amber-200 hover:border-amber-500 cursor-pointer text-center group transition-all">
-                    <div class="w-14 h-14 bg-amber-400 text-white rounded-full flex items-center justify-center text-2xl mb-3 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
-                    <h3 class="font-black text-2xl text-slate-900 font-sans">2080</h3>
-                </div>
-                <div onclick="openYear('2081')" class="bg-white rounded-2xl p-6 shadow-sm border border-amber-200 hover:border-amber-500 cursor-pointer text-center group transition-all">
-                    <div class="w-14 h-14 bg-amber-400 text-white rounded-full flex items-center justify-center text-2xl mb-3 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
-                    <h3 class="font-black text-2xl text-slate-900 font-sans">2081</h3>
-                </div>
-                <div onclick="openYear('2082')" class="bg-white rounded-2xl p-6 shadow-sm border border-amber-200 hover:border-amber-500 cursor-pointer text-center group transition-all">
-                    <div class="w-14 h-14 bg-amber-400 text-white rounded-full flex items-center justify-center text-2xl mb-3 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
-                    <h3 class="font-black text-2xl text-slate-900 font-sans">2082</h3>
-                </div>
-                <div onclick="openYear('2083')" class="bg-white rounded-2xl p-6 shadow-sm border border-amber-200 hover:border-amber-500 cursor-pointer text-center group transition-all">
-                    <div class="w-14 h-14 bg-amber-400 text-white rounded-full flex items-center justify-center text-2xl mb-3 mx-auto group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-lines"></i></div>
-                    <h3 class="font-black text-2xl text-slate-900 font-sans">2083</h3>
+            <div id="dynamicYearGrid" class="grid grid-cols-2 md:grid-cols-5 gap-4 max-w-5xl mx-auto">
+                <div class="col-span-full text-center py-8 text-slate-500 font-sans">
+                    <i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i>
+                    <p>Loading years...</p>
                 </div>
             </div>
         </div>
@@ -455,7 +435,7 @@
             authDomain: "nepplaygaming.firebaseapp.com",
             projectId: "nepplaygaming",
             storageBucket: "nepplaygaming.firebasestorage.app",
-            messagingSenderId: "893645645520",
+            messagingSenderId: "893565645520",
             appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5"
         };
 
@@ -470,6 +450,14 @@
         let studentAllowedClass = '';
         let studentName = '';
         let studentEmail = '';
+
+        const DEFAULT_YEARS = [
+            { value: '2079', label: '2079' },
+            { value: '2080', label: '2080' },
+            { value: '2081', label: '2081' },
+            { value: '2082', label: '2082' },
+            { value: '2083', label: '2083' }
+        ];
 
         const classSubjects = {
             'class10': [
@@ -543,13 +531,90 @@
             window.scrollTo(0, 0);
         };
 
-        window.openSubject = function(id, name) {
+        // ⭐ LOAD YEARS DYNAMICALLY FROM FIRESTORE + ADMIN YEAR MANAGER
+        async function loadYearsForCurrentSubject() {
+            const grid = document.getElementById('dynamicYearGrid');
+            grid.innerHTML = `
+                <div class="col-span-full text-center py-8 text-slate-500 font-sans">
+                    <i class="fa-solid fa-spinner fa-spin text-2xl mb-2 text-amber-500"></i>
+                    <p>Loading available years...</p>
+                </div>
+            `;
+
+            let mergedYears = new Map();
+
+            // 1. Load managed years from ebook_settings/years
+            try {
+                const settingsSnap = await getDoc(doc(db, 'ebook_settings', 'years'));
+                if (settingsSnap.exists()) {
+                    const data = settingsSnap.data();
+                    if (Array.isArray(data.years)) {
+                        data.years.forEach(y => {
+                            const val = String(typeof y === 'string' ? y : y.value);
+                            const lbl = String(typeof y === 'string' ? y : (y.label || y.value));
+                            if (val) mergedYears.set(val, { value: val, label: lbl, count: 0 });
+                        });
+                    }
+                }
+            } catch (err) {
+                console.warn('Could not read ebook_settings/years:', err);
+            }
+
+            // 2. Load actual questions for this subject to get question counts + any extra years
+            try {
+                const qSnap = await getDocs(query(
+                    collection(db, "ebook_questions"),
+                    where("subject", "==", currentSubjectId)
+                ));
+                qSnap.forEach(d => {
+                    const data = d.data();
+                    const y = String(data.year || '').trim();
+                    if (!y) return;
+                    if (!mergedYears.has(y)) {
+                        mergedYears.set(y, { value: y, label: y, count: 0 });
+                    }
+                    mergedYears.get(y).count += 1;
+                });
+            } catch (err) {
+                console.warn('Could not scan subject questions:', err);
+            }
+
+            // 3. Fallback to defaults if nothing found
+            if (mergedYears.size === 0) {
+                DEFAULT_YEARS.forEach(y => mergedYears.set(y.value, { ...y, count: 0 }));
+            }
+
+            const yearsArr = Array.from(mergedYears.values()).sort((a, b) =>
+                a.value.localeCompare(b.value, undefined, { numeric: true })
+            );
+
+            grid.innerHTML = '';
+            yearsArr.forEach(y => {
+                const qBadge = y.count > 0
+                    ? `<span class="text-[11px] font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full mt-1 inline-block">${y.count} Qs</span>`
+                    : `<span class="text-[11px] font-bold text-slate-400 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-full mt-1 inline-block">0 Qs</span>`;
+
+                grid.innerHTML += `
+                    <div onclick="openYear('${y.value}')" class="bg-white rounded-2xl p-6 shadow-sm border border-amber-200 hover:border-amber-500 cursor-pointer text-center group transition-all">
+                        <div class="w-14 h-14 bg-amber-400 text-white rounded-full flex items-center justify-center text-2xl mb-3 mx-auto group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </div>
+                        <h3 class="font-black text-2xl text-slate-900 font-sans">${y.label || y.value}</h3>
+                        ${qBadge}
+                    </div>
+                `;
+            });
+        }
+
+        window.openSubject = async function(id, name) {
             currentSubjectId = id; currentSubjectName = name;
             document.getElementById('view-subjects').classList.add('hidden');
             document.getElementById('view-years').classList.remove('hidden');
             document.getElementById('view-content').classList.add('hidden');
             document.getElementById('yearViewTitle').innerText = name;
             window.scrollTo(0, 0);
+
+            await loadYearsForCurrentSubject();
         };
 
         function wrapTablesResponsive(container) {
@@ -803,7 +868,7 @@
             window.scrollTo(0, 0);
         };
 
-        // --- STUDENT VERIFICATION (NORMAL EMAIL & PASSWORD) ---
+        // --- STUDENT VERIFICATION ---
         const loginForm = document.getElementById("studentLoginForm");
         const nameInput = document.getElementById("studentNameInput");
         const emailInput = document.getElementById("studentEmailInput");
@@ -862,7 +927,6 @@
         }
 
         async function verifyAndLogin(email, password, nameVal) {
-            // 1. Try Firebase Auth email/password login first (if registered via login.html)
             let authSuccess = false;
             try {
                 await signInWithEmailAndPassword(auth, email, password);
@@ -871,7 +935,6 @@
                 console.warn("Firebase Auth login failed, trying Firestore paid_students check:", authErr.message);
             }
 
-            // 2. Check paid_students collection in Firestore
             const stuRef = doc(db, "paid_students", email);
             const stuSnap = await getDoc(stuRef);
 
@@ -886,7 +949,6 @@
                 throw new Error("❌ Your access is currently inactive. Please contact Concept Gate Nepal admin.");
             }
 
-            // If not logged in via Firebase Auth, check password against Firestore doc
             if (!authSuccess) {
                 const storedPassword = String(data.password || "").trim();
                 const defaultPasswords = ["123456", email, String(data.phone || "").trim()].filter(Boolean);
@@ -896,14 +958,12 @@
                         throw new Error("❌ Incorrect password. Please check your password or contact admin.");
                     }
                 } else {
-                    // No custom password set in Firestore: accept default 123456 or email or any 4+ char password
                     if (!defaultPasswords.includes(password) && password.length < 4) {
                         throw new Error("❌ Incorrect password. Use default 123456 or contact admin.");
                     }
                 }
             }
 
-            // Log login to ebook_users for admin tracking
             try {
                 await setDoc(doc(db, "ebook_users", email), {
                     email,
@@ -932,18 +992,9 @@
             const email = emailInput.value.trim().toLowerCase();
             const password = passwordInput.value;
 
-            if (!nameVal) {
-                showLoginError("Please enter your full name.");
-                return;
-            }
-            if (!email) {
-                showLoginError("Please enter your email address.");
-                return;
-            }
-            if (!password) {
-                showLoginError("Please enter your password (default: 123456).");
-                return;
-            }
+            if (!nameVal) return showLoginError("Please enter your full name.");
+            if (!email) return showLoginError("Please enter your email address.");
+            if (!password) return showLoginError("Please enter your password (default: 123456).");
 
             loginButton.disabled = true;
             loginButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Verifying...';
@@ -1035,132 +1086,5 @@
             });
         }
     </script>
-<!-- ⭐ DYNAMIC YEARS SYNC FOR READER.HTML -->
-<script type="module">
-import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import {
-  getFirestore, doc, getDoc, collection, getDocs, query, where
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
-const cfg = {
-  apiKey: "AIzaSyDydTDF5_DOC3BDH6YAbkcNu_NT0qmRcTc",
-  authDomain: "nepplaygaming.firebaseapp.com",
-  projectId: "nepplaygaming",
-  storageBucket: "nepplaygaming.firebasestorage.app",
-  messagingSenderId: "893565645520",
-  appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5"
-};
-
-const app = getApps().length ? getApps()[0] : initializeApp(cfg);
-const db = getFirestore(app);
-
-const DEFAULT_YEARS = ["2079", "2080", "2081", "2082", "2083"];
-
-function findYearSelects() {
-  // Matches common IDs used in reader pages
-  return Array.from(document.querySelectorAll(
-    'select#year, select#yearSelect, select#filterYear, select[id*="year" i], select[name*="year" i]'
-  ));
-}
-
-function applyYearsToSelect(selectEl, yearsList, currentVal) {
-  if (!selectEl) return;
-  const firstOpt = selectEl.querySelector('option[value=""]');
-  selectEl.innerHTML = '';
-  if (firstOpt) selectEl.appendChild(firstOpt);
-  else {
-    const opt = document.createElement('option');
-    opt.value = '';
-    opt.textContent = '-- Select Year --';
-    selectEl.appendChild(opt);
-  }
-
-  yearsList.forEach(item => {
-    const val = typeof item === 'string' ? item : String(item.value);
-    const label = typeof item === 'string' ? item : String(item.label || item.value);
-    const opt = document.createElement('option');
-    opt.value = val;
-    opt.textContent = label;
-    selectEl.appendChild(opt);
-  });
-
-  if (currentVal && yearsList.some(y => (typeof y === 'string' ? y : String(y.value)) === String(currentVal))) {
-    selectEl.value = String(currentVal);
-  }
-}
-
-async function syncYearsToReader() {
-  let years = null;
-
-  // 1. Try local cache first (fast)
-  try {
-    const raw = localStorage.getItem('cg_ebook_years');
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length) years = parsed;
-    }
-  } catch (e) {}
-
-  // 2. Load from Firestore ebook_settings/years
-  try {
-    const snap = await getDoc(doc(db, 'ebook_settings', 'years'));
-    if (snap.exists()) {
-      const data = snap.data();
-      if (Array.isArray(data.years) && data.years.length) {
-        years = data.years.map(y =>
-          typeof y === 'string' ? { value: y, label: y } : { value: String(y.value), label: String(y.label || y.value) }
-        );
-        localStorage.setItem('cg_ebook_years', JSON.stringify(years));
-      }
-    }
-  } catch (err) {
-    console.warn('Could not load ebook_settings/years from Firestore:', err);
-  }
-
-  // 3. Also scan ebook_questions for any extra years (Class 10 / Science etc.)
-  try {
-    const qSnap = await getDocs(collection(db, 'ebook_questions'));
-    const found = new Set((years || []).map(y => String(typeof y === 'string' ? y : y.value)));
-    qSnap.forEach(d => {
-      const y = d.data()?.year;
-      if (y) found.add(String(y));
-    });
-    if (found.size) {
-      years = Array.from(found).sort().map(v => ({ value: v, label: v }));
-    }
-  } catch (err) {
-    console.warn('Could not scan ebook_questions years:', err);
-  }
-
-  if (!years || !years.length) {
-    years = DEFAULT_YEARS.map(v => ({ value: v, label: v }));
-  }
-
-  // Normalize to unique sorted list
-  const uniqueMap = new Map();
-  years.forEach(y => {
-    const val = String(typeof y === 'string' ? y : y.value);
-    const lbl = String(typeof y === 'string' ? y : (y.label || y.value));
-    if (val) uniqueMap.set(val, { value: val, label: lbl });
-  });
-  const finalYears = Array.from(uniqueMap.values());
-
-  const selects = findYearSelects();
-  selects.forEach(sel => {
-    const cur = sel.value;
-    applyYearsToSelect(sel, finalYears, cur);
-  });
-
-  console.log('✅ Reader years synced:', finalYears.map(y => y.value));
-}
-
-// Run after DOM is ready and whenever tab/window regains focus
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', syncYearsToReader);
-} else {
-  syncYearsToReader();
-}
-window.addEventListener('focus', syncYearsToReader);
-</script>
 </body>
 </html>
