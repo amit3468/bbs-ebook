@@ -72,44 +72,6 @@
       line-height: 1.4;
     }
 
-    /* Add Year Bar (Admin / Teacher control) */
-    .add-year-bar {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
-    }
-
-    .add-year-bar input {
-      padding: 10px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 14px;
-      width: 160px;
-      outline: none;
-    }
-
-    .add-year-bar input:focus {
-      border-color: #1d6bf3;
-    }
-
-    .add-year-bar button {
-      background: #1d6bf3;
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 14px;
-      transition: background 0.2s;
-    }
-
-    .add-year-bar button:hover {
-      background: #1554c0;
-    }
-
     /* Grid */
     .cards-grid {
       display: grid;
@@ -165,25 +127,6 @@
       word-break: break-word;
     }
 
-    /* Delete button for years */
-    .delete-btn {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      background: #fee2e2;
-      color: #dc2626;
-      border: none;
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 12px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .delete-btn:hover {
-      background: #fecaca;
-    }
-
     .empty-msg {
       grid-column: 1 / -1;
       text-align: center;
@@ -223,12 +166,6 @@
     <p class="subtitle">
       Select a year to view the Old is Gold Questions &amp; Solutions.
     </p>
-
-    <!-- Add Year Form (Scoped to current subject only) -->
-    <div class="add-year-bar">
-      <input type="text" id="newYearInput" placeholder="Enter Year (e.g. 2084)" />
-      <button onclick="addYearToCurrentSubject()">Add Year</button>
-    </div>
 
     <!-- Cards Grid -->
     <div class="cards-grid" id="cardsGrid"></div>
@@ -271,12 +208,8 @@
           { year: "2082" },
           { year: "2083" }
         ],
-        economics: [
-          // Empty by default or add specific years here
-        ],
-        microeconomics: [
-          // Empty by default
-        ]
+        economics: [],
+        microeconomics: []
       };
     }
 
@@ -294,20 +227,15 @@
       return defaults;
     }
 
-    function saveSubjectsData(data) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    }
-
     let subjectsData = loadSubjectsData();
 
     // Ensure current subject array exists
     if (!subjectsData[currentSubjectKey]) {
       subjectsData[currentSubjectKey] = [];
-      saveSubjectsData(subjectsData);
     }
 
     // ==========================================
-    // 3. RENDER CARDS (WITHOUT QUESTION COUNT BADGE)
+    // 3. RENDER CARDS (READ-ONLY, NO QUESTION COUNT)
     // ==========================================
     function renderCards() {
       const grid = document.getElementById("cardsGrid");
@@ -316,7 +244,7 @@
       const yearsList = subjectsData[currentSubjectKey] || [];
 
       if (yearsList.length === 0) {
-        grid.innerHTML = `<div class="empty-msg">No years added for ${currentSubjectTitle} yet.</div>`;
+        grid.innerHTML = `<div class="empty-msg">No years available for ${currentSubjectTitle} yet.</div>`;
         return;
       }
 
@@ -326,17 +254,13 @@
         </svg>
       `;
 
-      yearsList.forEach((item, index) => {
+      yearsList.forEach((item) => {
         const card = document.createElement("div");
         card.className = "card";
-        card.onclick = (e) => {
-          if (e.target.classList.contains("delete-btn")) return;
-          openYearQuestions(item.year);
-        };
+        card.onclick = () => openYearQuestions(item.year);
 
-        // Note: No "0 Qs" / "6 Qs" badge rendered anywhere
+        // Only year and icon are displayed. No question count and no add/delete buttons.
         card.innerHTML = `
-          <button class="delete-btn" title="Remove year" onclick="deleteYear(${index}, event)">✕</button>
           <div class="icon-circle">${fileIconSVG}</div>
           <div class="card-title">${item.year}</div>
         `;
@@ -346,51 +270,9 @@
     }
 
     // ==========================================
-    // 4. ADD YEAR ONLY TO CURRENT SUBJECT
-    // ==========================================
-    function addYearToCurrentSubject() {
-      const input = document.getElementById("newYearInput");
-      const yearValue = input.value.trim();
-
-      if (!yearValue) {
-        alert("Please enter a year (e.g., 2084).");
-        return;
-      }
-
-      const currentList = subjectsData[currentSubjectKey] || [];
-
-      // Prevent duplicate year in the same subject
-      const exists = currentList.some(item => item.year === yearValue);
-      if (exists) {
-        alert(`Year ${yearValue} already exists in ${currentSubjectTitle}.`);
-        return;
-      }
-
-      // Add strictly to the current subject
-      subjectsData[currentSubjectKey].push({ year: yearValue });
-      saveSubjectsData(subjectsData);
-
-      input.value = "";
-      renderCards();
-    }
-
-    // ==========================================
-    // 5. DELETE YEAR FROM CURRENT SUBJECT
-    // ==========================================
-    function deleteYear(index, event) {
-      event.stopPropagation();
-      if (!confirm("Remove this year from this subject?")) return;
-
-      subjectsData[currentSubjectKey].splice(index, 1);
-      saveSubjectsData(subjectsData);
-      renderCards();
-    }
-
-    // ==========================================
-    // 6. OPEN YEAR QUESTIONS PAGE
+    // 4. OPEN YEAR QUESTIONS PAGE
     // ==========================================
     function openYearQuestions(year) {
-      // Pass both subject and year so questions are also subject-specific
       window.location.href = `questions.html?subject=${encodeURIComponent(currentSubjectKey)}&year=${encodeURIComponent(year)}`;
     }
 
