@@ -252,6 +252,11 @@
                             </div>
                             <select id="year" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
                                 <option value="" disabled selected>-- Select Year --</option>
+                                <option value="2079">2079</option>
+                                <option value="2080">2080</option>
+                                <option value="2081">2081</option>
+                                <option value="2082">2082</option>
+                                <option value="2083">2083</option>
                             </select>
                         </div>
                     </div>
@@ -310,6 +315,11 @@
                     </select>
                     <select id="manageYear" class="border border-gray-300 rounded-lg px-3 py-2.5 text-sm bg-white">
                         <option value="" disabled selected>-- Year --</option>
+                        <option value="2079">2079</option>
+                        <option value="2080">2080</option>
+                        <option value="2081">2081</option>
+                        <option value="2082">2082</option>
+                        <option value="2083">2083</option>
                     </select>
                     <button type="button" id="loadQuestionsBtn" class="bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-lg px-4 py-2.5 text-sm shadow">
                         <i class="fa-solid fa-rotate mr-1"></i> Load Questions
@@ -464,6 +474,7 @@
         window.editors = { question: null, answer: null };
         window.activeEditorForImage = 'question';
         window.tableBuilderTarget = 'question';
+        window.__pendingEdit = null;
 
         // ⭐ CLOUDINARY CONFIG (from your dashboard)
         window.CLOUDINARY_CLOUD_NAME = "rjmtpzdx";
@@ -473,11 +484,12 @@
 
         let gridData = [];
 
-        // ⭐ GLOBAL HELPER (fixes Edit button error!)
+        // ⭐ GLOBAL HELPER (fixes Edit / Add Year issues)
         window.ensureYearOptionExists = function(selectEl, yearVal) {
-            if (!selectEl || !yearVal) return;
-            const val = String(yearVal);
-            const exists = Array.from(selectEl.options).some(o => o.value === val);
+            if (!selectEl || yearVal === undefined || yearVal === null || yearVal === '') return;
+            const val = String(yearVal).trim();
+            if (!val) return;
+            const exists = Array.from(selectEl.options).some(o => String(o.value) === val);
             if (!exists) {
                 const opt = document.createElement('option');
                 opt.value = val;
@@ -610,6 +622,14 @@
             ]
         };
 
+        function findClassBySubject(subjectId) {
+            if (!subjectId) return '';
+            for (const cls in classSubjects) {
+                if (classSubjects[cls].some(s => s.id === subjectId)) return cls;
+            }
+            return '';
+        }
+
         const classSelect = document.getElementById('classLevel');
         const subjectSelect = document.getElementById('subject');
 
@@ -645,25 +665,26 @@
             }
         });
 
-        // ⭐ FIXED: EDIT MODE (no ReferenceError, auto-starts editors if needed)
+        // ⭐ BULLETPROOF EDIT MODE
         window.enterEditMode = function(id, item) {
             try {
                 window.editingQuestionId = id;
 
+                // Infer classLevel if missing on old questions
+                let cls = item.classLevel || findClassBySubject(item.subject) || '';
+
                 // Make sure editors exist
-                if ((!window.editors.question || !window.editors.answer) && typeof window.startAdminEditors === 'function') {
-                    window.startAdminEditors();
+                if (!window.editors.question || !window.editors.answer) {
+                    if (typeof window.startAdminEditors === 'function') {
+                        window.startAdminEditors();
+                    }
                 }
 
-                // Set Class & Subject
-                if (item.classLevel && classSubjects[item.classLevel]) {
-                    classSelect.value = item.classLevel;
-                    populateSubjects();
-                } else {
-                    classSelect.value = item.classLevel || '';
-                    populateSubjects();
-                }
+                // Set Class
+                classSelect.value = cls;
+                populateSubjects();
 
+                // Set Subject
                 if (item.subject) {
                     ensureYearOptionExists(subjectSelect, item.subject);
                     subjectSelect.value = item.subject;
@@ -673,13 +694,16 @@
                 const yearSelect = document.getElementById('year');
                 if (item.year) {
                     ensureYearOptionExists(yearSelect, item.year);
-                    yearSelect.value = item.year;
+                    yearSelect.value = String(item.year);
                 }
 
-                // Load HTML into SunEditor
+                // Populate editors (or queue if still initializing)
                 if (window.editors.question && window.editors.answer) {
                     window.editors.question.$.html.set(item.question || '');
                     window.editors.answer.$.html.set(item.answer || '');
+                    window.__pendingEdit = null;
+                } else {
+                    window.__pendingEdit = { question: item.question || '', answer: item.answer || '' };
                 }
 
                 // Update UI to Edit mode
@@ -692,7 +716,7 @@
                 statusMsg.classList.add('hidden');
                 statusMsg.textContent = '';
 
-                // Scroll up to Add/Edit form
+                // Scroll to Add/Edit form
                 document.getElementById('addSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
 
             } catch (err) {
@@ -703,6 +727,7 @@
 
         window.exitEditMode = function(clearEditors = true) {
             window.editingQuestionId = null;
+            window.__pendingEdit = null;
             document.getElementById('formCardTitle').innerText = 'Add New Question';
             document.getElementById('saveBtn').innerHTML = '<i class="fa-solid fa-plus mr-2"></i> Save Question';
             document.getElementById('editBanner').classList.add('hidden');
@@ -1064,7 +1089,7 @@
         window.allPaidStudentsMap = {};
 
         // ============================================================
-        // DYNAMIC YEAR MANAGEMENT
+        // DYNAMIC YEAR MANAGEMENT (keeps default options in HTML too)
         // ============================================================
         const DEFAULT_YEARS = [
             { value: '2079', label: '2079' },
@@ -1095,6 +1120,17 @@
             } catch (e) {}
         }
 
+        function mergeDefaultYears(list) {
+            const map = new Map();
+            DEFAULT_YEARS.forEach(y => map.set(y.value, y));
+            (list || []).forEach(y => {
+                const val = String(typeof y === 'string' ? y : y.value).trim();
+                const lbl = String(typeof y === 'string' ? y : (y.label || y.value)).trim();
+                if (val) map.set(val, { value: val, label: lbl || val });
+            });
+            return Array.from(map.values());
+        }
+
         function renderYearSelects() {
             const yearSelect = document.getElementById('year');
             const manageYearSelect = document.getElementById('manageYear');
@@ -1120,14 +1156,10 @@
 
             if (prevAdd && Array.from(yearSelect.options).some(o => o.value === prevAdd)) {
                 yearSelect.value = prevAdd;
-            } else {
-                yearSelect.selectedIndex = 0;
             }
 
             if (prevManage && Array.from(manageYearSelect.options).some(o => o.value === prevManage)) {
                 manageYearSelect.value = prevManage;
-            } else {
-                manageYearSelect.selectedIndex = 0;
             }
 
             renderYearManagerList();
@@ -1253,7 +1285,7 @@
 
         async function initYears() {
             const local = loadYearsFromLocal();
-            yearList = local || DEFAULT_YEARS.slice();
+            yearList = mergeDefaultYears(local || DEFAULT_YEARS);
             renderYearSelects();
 
             try {
@@ -1261,7 +1293,8 @@
                 if (snap.exists()) {
                     const data = snap.data();
                     if (Array.isArray(data.years) && data.years.length > 0) {
-                        yearList = data.years.map(y => typeof y === 'string' ? { value: y, label: y } : { value: String(y.value), label: String(y.label || y.value) });
+                        const remote = data.years.map(y => typeof y === 'string' ? { value: y, label: y } : { value: String(y.value), label: String(y.label || y.value) });
+                        yearList = mergeDefaultYears(remote);
                         saveYearsToLocal(yearList);
                         renderYearSelects();
                     }
@@ -1347,6 +1380,13 @@
                 window.editors.question = SUNEDITOR.create(questionEl, editorConfig);
                 window.editors.answer = SUNEDITOR.create(answerEl, editorConfig);
                 console.log('SunEditor initialized successfully.');
+
+                // If user clicked Edit before editors finished loading
+                if (window.__pendingEdit) {
+                    window.editors.question.$.html.set(window.__pendingEdit.question || '');
+                    window.editors.answer.$.html.set(window.__pendingEdit.answer || '');
+                    window.__pendingEdit = null;
+                }
             } catch (err) {
                 console.error('SunEditor init failed:', err);
                 const errorBox = document.getElementById('editor-error');
@@ -1500,7 +1540,7 @@
                     const preview = (temp.textContent || '').trim().slice(0, 110);
 
                     const row = document.createElement('div');
-                    row.className = 'flex items-center justify-between gap-4 p-4 bg-slate-50 border border-slate-200 rounded-xl';
+                    row.className = 'manage-row flex items-center justify-between gap-4 p-4 bg-slate-50 border border-slate-200 rounded-xl';
                     row.innerHTML = `
                         <div class="text-sm text-gray-800 flex-1 min-w-0">
                             <span class="font-bold text-indigo-700 mr-2">Q${idx + 1}.</span>
@@ -1539,7 +1579,8 @@
                         btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
                         try {
                             await deleteDoc(doc(db, "ebook_questions", id));
-                            btn.closest('div.flex').remove();
+                            const rowEl = btn.closest('.manage-row');
+                            if (rowEl) rowEl.remove();
                             if (window.editingQuestionId === id) window.exitEditMode(true);
                             manageStatus.textContent = '✅ Question deleted.';
                             manageStatus.className = 'mt-4 text-sm font-bold text-green-600 block';
