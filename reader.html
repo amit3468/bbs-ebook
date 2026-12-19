@@ -56,20 +56,55 @@
             max-width: 100%;
         }
 
-        .question-content, .answer-box {
+        /* QUESTION BOX + ZOOM */
+        .question-box {
+            border: 1px solid #dbeafe;
+            background: #f8fafc;
+            border-radius: 12px;
+            overflow: hidden;
+            max-width: 100%;
+        }
+
+        .question-header {
+            padding: 10px 14px;
+            background: #eff6ff;
+            border-bottom: 1px solid #dbeafe;
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #1d4ed8;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .question-viewport {
+            width: 100%;
+            max-height: 72vh;
+            overflow-y: auto;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 14px;
+            touch-action: pan-x pan-y;
+            position: relative;
+        }
+
+        .question-content {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #0f172a;
             word-break: normal !important;
             overflow-wrap: break-word !important;
             hyphens: none;
-            max-width: 100%;
-        }
-        .question-content {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 1rem; line-height: 1.65; color: #0f172a;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            touch-action: pan-x pan-y;
+            transform-origin: top left;
+            will-change: transform;
         }
 
+        /* ANSWER BOX WITH ZOOM */
         .answer-box {
             background-color: #f0fdf4;
             border: 1px solid #bbf7d0;
@@ -121,6 +156,12 @@
         .zoom-btn:hover { background: #bbf7d0; }
         .zoom-btn:active { transform: scale(0.95); }
 
+        .question-header .zoom-btn {
+            border-color: #93c5fd;
+            color: #1e40af;
+        }
+        .question-header .zoom-btn:hover { background: #dbeafe; }
+
         .zoom-label {
             background: #065f46;
             color: #ffffff;
@@ -131,6 +172,9 @@
             min-width: 48px;
             text-align: center;
         }
+        .question-header .zoom-label {
+            background: #1e40af;
+        }
 
         .answer-viewport {
             width: 100%;
@@ -140,23 +184,33 @@
             -webkit-overflow-scrolling: touch;
             padding: 14px;
             touch-action: pan-x pan-y;
+            position: relative;
+        }
+
+        /* ⭐ ZOOM HOLDER + STAGE (works in all browsers) */
+        .zoom-holder {
+            position: relative;
+            width: 100%;
+            height: auto;
+            overflow: visible;
         }
 
         .answer-zoom-stage {
             transform-origin: top left;
+            will-change: transform;
             width: 100%;
-            transition: zoom 0.12s ease;
+            word-break: normal !important;
+            overflow-wrap: break-word !important;
+            hyphens: none;
         }
 
         .answer-viewport::-webkit-scrollbar,
-        .question-content::-webkit-scrollbar,
-        .table-responsive::-webkit-scrollbar {
+        .question-viewport::-webkit-scrollbar {
             width: 8px;
             height: 8px;
         }
         .answer-viewport::-webkit-scrollbar-thumb,
-        .question-content::-webkit-scrollbar-thumb,
-        .table-responsive::-webkit-scrollbar-thumb {
+        .question-viewport::-webkit-scrollbar-thumb {
             background: #94a3b8;
             border-radius: 8px;
         }
@@ -166,28 +220,17 @@
             margin: 12px 0; display: block; border: 1px solid #cbd5e1;
         }
 
-        .table-responsive {
-            width: 100%;
-            max-width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            touch-action: pan-x pan-y;
-            margin: 14px 0;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            background: #fff;
-            padding-bottom: 4px;
-        }
-
         .question-content table,
         .answer-box table {
             display: table !important;
-            width: 100% !important;
+            width: auto !important;
             min-width: 480px;
+            max-width: none;
             border-collapse: collapse !important;
             table-layout: auto !important;
             background: #fff !important;
             font-size: 0.93rem;
+            margin: 10px 0;
         }
         .question-content tbody, .answer-box tbody { display: table-row-group !important; }
         .question-content tr, .answer-box tr { display: table-row !important; }
@@ -345,7 +388,7 @@
             <div id="subjectGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
 
-        <!-- VIEW 3: YEAR SELECTION (NOW DYNAMIC) -->
+        <!-- VIEW 3: YEAR SELECTION (DYNAMIC) -->
         <div id="view-years" class="hidden">
             <div class="mb-6">
                 <button onclick="backToSubjects()" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold py-2 px-4 rounded-lg font-sans flex items-center gap-2 transition">
@@ -459,7 +502,7 @@
             { value: '2083', label: '2083' }
         ];
 
-                const classSubjects = {
+        const classSubjects = {
             'class10': [
                 { id: 'c10-math', name: 'Mathematics', icon: 'fa-calculator', color: 'blue' },
                 { id: 'c10-science', name: 'Science', icon: 'fa-flask', color: 'green' },
@@ -618,17 +661,149 @@
             await loadYearsForCurrentSubject();
         };
 
-        function wrapTablesResponsive(container) {
-            container.querySelectorAll('table').forEach(table => {
-                if (!table.parentElement.classList.contains('table-responsive')) {
-                    const wrapper = document.createElement('div');
-                    wrapper.className = 'table-responsive';
-                    table.parentNode.insertBefore(wrapper, table);
-                    wrapper.appendChild(table);
-                }
+        // ============================================================
+        // ⭐ UNIVERSAL ZOOM ENGINE (Works on Chrome, Firefox, iOS, Android)
+        // ============================================================
+        const MIN_ZOOM = 0.5;
+        const MAX_ZOOM = 2.5;
+
+        function prepareZoomStage(viewport, holder, stage) {
+            if (!viewport || !holder || !stage) return;
+            const pad = 28;
+            const baseWidth = Math.max(240, viewport.clientWidth - pad);
+
+            // Reset transform to measure natural unscaled content size
+            stage.style.transform = 'none';
+            stage.style.width = baseWidth + 'px';
+
+            // Measure natural size
+            const naturalWidth = Math.max(baseWidth, stage.scrollWidth || stage.offsetWidth || baseWidth);
+            const naturalHeight = Math.max(1, stage.scrollHeight || stage.offsetHeight || 100);
+
+            // Lock unscaled width so text/tables don't re-wrap during scale
+            stage.style.width = naturalWidth + 'px';
+
+            stage.dataset.naturalWidth = String(naturalWidth);
+            stage.dataset.naturalHeight = String(naturalHeight);
+
+            // Apply current zoom (default 1)
+            const cur = parseFloat(stage.dataset.zoom || '1') || 1;
+            setStageScale(holder, stage, null, cur);
+        }
+
+        function setStageScale(holder, stage, labelEl, scale) {
+            if (!holder || !stage) return;
+            const clamped = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, scale));
+            const naturalWidth = parseFloat(stage.dataset.naturalWidth || '0') || stage.offsetWidth || 300;
+            const naturalHeight = parseFloat(stage.dataset.naturalHeight || '0') || stage.offsetHeight || 100;
+
+            stage.style.transformOrigin = 'top left';
+            stage.style.transform = `scale(${clamped})`;
+
+            holder.style.width = Math.ceil(naturalWidth * clamped) + 'px';
+            holder.style.height = Math.ceil(naturalHeight * clamped) + 'px';
+
+            stage.dataset.zoom = clamped.toFixed(2);
+            if (labelEl) labelEl.textContent = Math.round(clamped * 100) + '%';
+        }
+
+        function prepareAllZoomStages() {
+            // Prepare Question stages
+            document.querySelectorAll('.question-viewport').forEach(vp => {
+                const holder = vp.querySelector('.zoom-holder');
+                const stage = vp.querySelector('.question-content');
+                const card = vp.closest('.q-card');
+                const label = card ? card.querySelector('.question-header .zoom-label') : null;
+                prepareZoomStage(vp, holder, stage);
+                const cur = parseFloat(stage?.dataset.zoom || '1') || 1;
+                if (stage && holder) setStageScale(holder, stage, label, cur);
+            });
+
+            // Prepare Answer stages
+            document.querySelectorAll('.answer-viewport').forEach(vp => {
+                const holder = vp.querySelector('.zoom-holder');
+                const stage = vp.querySelector('.answer-zoom-stage');
+                const box = vp.closest('.answer-box');
+                const label = box ? box.querySelector('.answer-header .zoom-label') : null;
+                prepareZoomStage(vp, holder, stage);
+                const cur = parseFloat(stage?.dataset.zoom || '1') || 1;
+                if (stage && holder) setStageScale(holder, stage, label, cur);
             });
         }
 
+        // Question Zoom Handlers
+        window.zoomQuestion = function(btn, delta) {
+            const box = btn.closest('.question-box');
+            if (!box) return;
+            const holder = box.querySelector('.zoom-holder');
+            const stage = box.querySelector('.question-content');
+            const label = box.querySelector('.zoom-label');
+            const current = parseFloat(stage.dataset.zoom || '1');
+            setStageScale(holder, stage, label, current + delta);
+        };
+
+        window.resetQuestionZoom = function(btn) {
+            const box = btn.closest('.question-box');
+            if (!box) return;
+            const holder = box.querySelector('.zoom-holder');
+            const stage = box.querySelector('.question-content');
+            const label = box.querySelector('.zoom-label');
+            setStageScale(holder, stage, label, 1);
+        };
+
+        window.fitQuestion = function(btn) {
+            const box = btn.closest('.question-box');
+            if (!box) return;
+            const viewport = box.querySelector('.question-viewport');
+            const holder = box.querySelector('.zoom-holder');
+            const stage = box.querySelector('.question-content');
+            const label = box.querySelector('.zoom-label');
+
+            const pad = 28;
+            const availableWidth = Math.max(240, viewport.clientWidth - pad);
+            const naturalWidth = parseFloat(stage.dataset.naturalWidth || '0') || stage.scrollWidth || availableWidth;
+
+            const fitScale = naturalWidth > 0 ? Math.min(1, availableWidth / naturalWidth) : 1;
+            setStageScale(holder, stage, label, fitScale);
+        };
+
+        // Answer Zoom Handlers
+        window.zoomAnswer = function(btn, delta) {
+            const answerBox = btn.closest('.answer-box');
+            if (!answerBox) return;
+            const holder = answerBox.querySelector('.zoom-holder');
+            const stage = answerBox.querySelector('.answer-zoom-stage');
+            const label = answerBox.querySelector('.zoom-label');
+            const current = parseFloat(stage.dataset.zoom || '1');
+            setStageScale(holder, stage, label, current + delta);
+        };
+
+        window.resetAnswerZoom = function(btn) {
+            const answerBox = btn.closest('.answer-box');
+            if (!answerBox) return;
+            const holder = answerBox.querySelector('.zoom-holder');
+            const stage = answerBox.querySelector('.answer-zoom-stage');
+            const label = answerBox.querySelector('.zoom-label');
+            setStageScale(holder, stage, label, 1);
+        };
+
+        window.fitAnswer = function(btn) {
+            const answerBox = btn.closest('.answer-box');
+            if (!answerBox) return;
+            const viewport = answerBox.querySelector('.answer-viewport');
+            const holder = answerBox.querySelector('.zoom-holder');
+            const stage = answerBox.querySelector('.answer-zoom-stage');
+            const label = answerBox.querySelector('.zoom-label');
+
+            const pad = 28;
+            const availableWidth = Math.max(240, viewport.clientWidth - pad);
+            const naturalWidth = parseFloat(stage.dataset.naturalWidth || '0') || stage.scrollWidth || availableWidth;
+
+            const fitScale = naturalWidth > 0 ? Math.min(1, availableWidth / naturalWidth) : 1;
+            setStageScale(holder, stage, label, fitScale);
+        };
+
+        // Open Year & Render Questions
         window.openYear = async function(year) {
             document.getElementById('view-years').classList.add('hidden');
             document.getElementById('view-content').classList.remove('hidden');
@@ -664,12 +839,30 @@
                     html += `
                         <div class="q-card">
                             <div class="p-4 sm:p-6 bg-white">
-                                <div class="flex items-start gap-3 mb-4">
-                                    <span class="shrink-0 bg-blue-600 text-white text-xs font-black px-2.5 py-1 rounded-md font-sans mt-0.5">Q${index + 1}</span>
-                                    <div class="question-content flex-1 min-w-0 text-left">${data.question || ''}</div>
+
+                                <!-- ⭐ QUESTION WITH ZOOM -->
+                                <div class="question-box mb-4">
+                                    <div class="question-header">
+                                        <span class="flex items-center gap-2">
+                                            <span class="bg-blue-600 text-white text-xs font-black px-2 py-0.5 rounded font-sans">Q${index + 1}</span>
+                                            <span class="font-sans">Question</span>
+                                        </span>
+                                        <div class="answer-zoom-controls">
+                                            <button type="button" class="zoom-btn" onclick="zoomQuestion(this, -0.15)" title="Zoom Out">−</button>
+                                            <span class="zoom-label">100%</span>
+                                            <button type="button" class="zoom-btn" onclick="zoomQuestion(this, 0.15)" title="Zoom In">+</button>
+                                            <button type="button" class="zoom-btn" onclick="fitQuestion(this)" title="Fit to Screen Width">Fit</button>
+                                            <button type="button" class="zoom-btn" onclick="resetQuestionZoom(this)" title="Reset 100%">100%</button>
+                                        </div>
+                                    </div>
+                                    <div class="question-viewport">
+                                        <div class="zoom-holder">
+                                            <div class="question-content question-zoom-stage text-left" data-zoom="1">${data.question || ''}</div>
+                                        </div>
+                                    </div>
                                 </div>
 
-                                <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3 flex-wrap">
+                                <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3 flex-wrap">
                                     <button type="button" onclick="toggleAnswer(this)" class="answer-toggle-btn inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-lg transition shadow-sm">
                                         <i class="fa-solid fa-eye"></i>
                                         <span>Show Solution</span>
@@ -677,6 +870,7 @@
                                     <span class="text-xs text-slate-400 font-sans">Tap to reveal solution (slide up/down & zoom)</span>
                                 </div>
 
+                                <!-- ⭐ ANSWER WITH ZOOM -->
                                 <div class="answer-wrapper hidden mt-4">
                                     <div class="answer-box">
                                         <div class="answer-header">
@@ -690,19 +884,30 @@
                                             </div>
                                         </div>
                                         <div class="answer-viewport">
-                                            <div class="answer-zoom-stage" style="zoom: 1;">
-                                                <div>${data.answer || ''}</div>
+                                            <div class="zoom-holder">
+                                                <div class="answer-zoom-stage" data-zoom="1">
+                                                    <div>${data.answer || ''}</div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
+
                             </div>
                         </div>
                     `;
                 });
 
                 container.innerHTML = html;
-                wrapTablesResponsive(container);
+
+                // Prepare zoom stages for all rendered questions
+                requestAnimationFrame(() => {
+                    prepareAllZoomStages();
+                    // Re-measure once images/tables settle
+                    setTimeout(prepareAllZoomStages, 300);
+                    setTimeout(prepareAllZoomStages, 900);
+                });
+
                 initPinchZoom();
 
             } catch (error) {
@@ -712,65 +917,35 @@
             window.scrollTo(0, 0);
         };
 
-        // --- ANSWER ZOOM LOGIC ---
-        function applyZoomToStage(stage, labelEl, scale) {
-            const clamped = Math.max(0.45, Math.min(1.85, scale));
-            stage.style.zoom = clamped;
-            const pct = Math.round(clamped * 100) + '%';
-            if (labelEl) labelEl.textContent = pct;
-            stage.dataset.zoom = clamped.toFixed(2);
-        }
-
-        window.zoomAnswer = function(btn, delta) {
-            const answerBox = btn.closest('.answer-box');
-            const stage = answerBox.querySelector('.answer-zoom-stage');
-            const label = answerBox.querySelector('.zoom-label');
-            const current = parseFloat(stage.dataset.zoom || '1');
-            applyZoomToStage(stage, label, current + delta);
-        };
-
-        window.resetAnswerZoom = function(btn) {
-            const answerBox = btn.closest('.answer-box');
-            const stage = answerBox.querySelector('.answer-zoom-stage');
-            const label = answerBox.querySelector('.zoom-label');
-            applyZoomToStage(stage, label, 1);
-        };
-
-        window.fitAnswer = function(btn) {
-            const answerBox = btn.closest('.answer-box');
-            const viewport = answerBox.querySelector('.answer-viewport');
-            const stage = answerBox.querySelector('.answer-zoom-stage');
-            const label = answerBox.querySelector('.zoom-label');
-
-            stage.style.zoom = 1;
-            const availableWidth = viewport.clientWidth - 30;
-            const contentWidth = Math.max(stage.scrollWidth, stage.offsetWidth);
-
-            let fitScale = 1;
-            if (contentWidth > availableWidth && contentWidth > 0) {
-                fitScale = availableWidth / contentWidth;
-            }
-            applyZoomToStage(stage, label, fitScale);
-        };
-
-        // --- PINCH TO ZOOM ON MOBILE ---
-        let pinchState = { active: false, startDist: 0, startScale: 1, stage: null, label: null };
+        // --- PINCH TO ZOOM ON MOBILE (Question + Answer) ---
+        let pinchState = { active: false, startDist: 0, startScale: 1, viewport: null, holder: null, stage: null, label: null };
 
         function initPinchZoom() {
-            document.querySelectorAll('.answer-viewport').forEach(vp => {
+            document.querySelectorAll('.answer-viewport, .question-viewport').forEach(vp => {
                 if (vp.dataset.pinchBound) return;
                 vp.dataset.pinchBound = 'true';
 
                 vp.addEventListener('touchstart', (e) => {
                     if (e.touches.length === 2) {
-                        const stage = vp.querySelector('.answer-zoom-stage');
-                        const label = vp.closest('.answer-box').querySelector('.zoom-label');
+                        const holder = vp.querySelector('.zoom-holder');
+                        const stage = vp.querySelector('.answer-zoom-stage, .question-content');
+                        const parentBox = vp.closest('.answer-box, .question-box');
+                        const label = parentBox ? parentBox.querySelector('.zoom-label') : null;
+
                         const dx = e.touches[0].clientX - e.touches[1].clientX;
                         const dy = e.touches[0].clientY - e.touches[1].clientY;
+
+                        // Ensure natural size is prepared
+                        if (!stage.dataset.naturalWidth) {
+                            prepareZoomStage(vp, holder, stage);
+                        }
+
                         pinchState = {
                             active: true,
                             startDist: Math.hypot(dx, dy),
-                            startScale: parseFloat(stage.dataset.zoom || '1'),
+                            startScale: parseFloat(stage.dataset.zoom || '1') || 1,
+                            viewport: vp,
+                            holder,
                             stage,
                             label
                         };
@@ -786,7 +961,7 @@
                         if (pinchState.startDist > 0) {
                             const ratio = dist / pinchState.startDist;
                             const newScale = pinchState.startScale * ratio;
-                            applyZoomToStage(pinchState.stage, pinchState.label, newScale);
+                            setStageScale(pinchState.holder, pinchState.stage, pinchState.label, newScale);
                         }
                     }
                 }, { passive: false });
@@ -797,17 +972,27 @@
             });
         }
 
+        window.addEventListener('resize', () => {
+            // Re-measure stages on orientation / resize
+            if (document.getElementById('view-content') && !document.getElementById('view-content').classList.contains('hidden')) {
+                prepareAllZoomStages();
+            }
+        });
+
         window.toggleAnswer = function(btn) {
             const card = btn.closest('.q-card');
             if (!card) return;
             const wrapper = card.querySelector('.answer-wrapper');
             const span = btn.querySelector('span');
             const icon = btn.querySelector('i');
-            const hint = card.querySelector('.pt-4 span.text-xs');
+            const hint = card.querySelector('.pt-4 span.text-gray-400, .pt-4 span.text-slate-400, .pt-4 span.text-xs');
 
             if (wrapper.classList.contains('hidden')) {
                 wrapper.classList.remove('hidden');
-                wrapTablesResponsive(wrapper);
+                requestAnimationFrame(() => {
+                    prepareAllZoomStages();
+                    setTimeout(prepareAllZoomStages, 200);
+                });
                 initPinchZoom();
                 btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
                 btn.classList.add('bg-slate-700', 'hover:bg-slate-800');
@@ -835,8 +1020,6 @@
 
                 if (show) {
                     wrapper.classList.remove('hidden');
-                    wrapTablesResponsive(wrapper);
-                    initPinchZoom();
                     btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
                     btn.classList.add('bg-slate-700', 'hover:bg-slate-800');
                     span.textContent = 'Hide Solution';
@@ -851,6 +1034,14 @@
                     if (hint) hint.textContent = 'Tap to reveal solution (slide up/down & zoom)';
                 }
             });
+
+            if (show) {
+                requestAnimationFrame(() => {
+                    prepareAllZoomStages();
+                    setTimeout(prepareAllZoomStages, 250);
+                });
+                initPinchZoom();
+            }
         };
 
         window.backToClasses = function() {
