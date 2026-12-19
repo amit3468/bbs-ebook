@@ -1,307 +1,1241 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Old is Gold - Reader</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      background-color: #f1f5f9;
-      color: #0f172a;
-      padding-bottom: 40px;
-    }
-
-    /* Header */
-    .header {
-      background: #ffffff;
-      padding: 12px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .logo-box {
-      background: #1d6bf3;
-      color: #fff;
-      font-weight: bold;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 14px;
-    }
-
-    .user-info {
-      text-align: right;
-      font-size: 13px;
-    }
-
-    .user-info .email {
-      color: #1d6bf3;
-      font-weight: 600;
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 24px 16px;
-    }
-
-    .page-title {
-      text-align: center;
-      font-size: 28px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: #64748b;
-      font-size: 15px;
-      margin-bottom: 24px;
-      line-height: 1.4;
-    }
-
-    /* Grid */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    /* Card */
-    .card {
-      background: #ffffff;
-      border: 1.5px solid #fde68a;
-      border-radius: 16px;
-      padding: 28px 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      text-align: center;
-      min-height: 220px;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      position: relative;
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
-    }
-
-    .icon-circle {
-      width: 64px;
-      height: 64px;
-      background-color: #fbbf24;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
-      flex-shrink: 0;
-    }
-
-    .icon-circle svg {
-      width: 30px;
-      height: 30px;
-      fill: #ffffff;
-    }
-
-    .card-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: #0f172a;
-      line-height: 1.3;
-      word-break: break-word;
-      white-space: pre-line;
-    }
-
-    @media (max-width: 480px) {
-      .cards-grid {
-        gap: 14px;
-      }
-      .card {
-        padding: 22px 12px;
-        min-height: 190px;
-      }
-      .card-title {
-        font-size: 18px;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Header -->
-  <div class="header">
-    <div class="logo-box">CG</div>
-    <div class="user-info">
-      <div>Test</div>
-      <div class="email">test@test.com</div>
-    </div>
-  </div>
-
-  <!-- Main Content -->
-  <div class="container">
-    <h1 class="page-title" id="pageTitle">Mathematics</h1>
-    <p class="subtitle" id="subtitleText">
-      Select a year to view the Old is Gold Questions &amp; Solutions.
-    </p>
-
-    <!-- Cards Grid -->
-    <div class="cards-grid" id="cardsGrid"></div>
-  </div>
-
-  <script>
-    // ==========================================
-    // STORAGE KEYS (Matches your original app)
-    // Adjust these keys if your admin page uses different localStorage keys
-    // ==========================================
-    const SUBJECTS_KEY = "subjects";
-    const YEARS_KEY = "oldIsGoldYears";
-
-    // If reader.html is opened via ?subject=..., use that; otherwise default to Mathematics
-    const params = new URLSearchParams(window.location.search);
-    const subjectParam = params.get("subject");
-
-    // SVG Icon
-    const fileIconSVG = `
-      <svg viewBox="0 0 24 24">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
-      </svg>
-    `;
-
-    // ==========================================
-    // LOAD DATA
-    // ==========================================
-    function loadSubjects() {
-      try {
-        const saved = localStorage.getItem(SUBJECTS_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Concept Gate Nepal - Premium eBook Reader</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            -webkit-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            background-color: #f1f5f9;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
         }
-      } catch (e) {}
-      // Default subjects shown in your second screenshot
-      return [
-        { id: "mathematics", name: "Mathematics", type: "subject" },
-        { id: "economics", name: "Economics", type: "subject" }
-      ];
-    }
+        img { pointer-events: none; -webkit-user-drag: none; }
 
-    function loadYearsMap() {
-      try {
-        const saved = localStorage.getItem(YEARS_KEY);
-        if (saved) return JSON.parse(saved);
-      } catch (e) {}
-      // Default per-subject years
-      return {
-        mathematics: ["2079", "2080", "2081", "2082", "2083"],
-        economics: [
-          "Chapter-2 Theory Of Demand, Supply and Equilibrium Price Notes",
-          "Microeconomics for Business"
-        ]
-      };
-    }
+        .watermark-overlay {
+            position: fixed; inset: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9999;
+            display: none;
+            flex-wrap: wrap;
+            justify-content: space-around; align-content: space-around;
+            opacity: 0.08; transform: rotate(-25deg);
+            font-size: 18px; font-weight: 700; color: #0f172a;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+        .watermark-overlay span { padding: 12px 18px; white-space: nowrap; }
 
-    // ==========================================
-    // RENDER: SUBJECTS LIST (when no subject param)
-    // ==========================================
-    function renderSubjectsPage() {
-      document.getElementById("pageTitle").textContent = "Old is Gold";
-      document.getElementById("subtitleText").textContent =
-        "Select a subject to view the Old is Gold Questions & Solutions.";
+        #focus-loss-overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(15, 23, 42, 0.97); z-index: 10000;
+            color: white; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center; padding: 20px; cursor: pointer;
+        }
 
-      const grid = document.getElementById("cardsGrid");
-      grid.innerHTML = "";
+        #student-gate {
+            position: fixed; inset: 0; z-index: 10001;
+            background: rgba(15, 23, 42, 0.96);
+            display: flex; align-items: center; justify-content: center;
+            padding: 16px;
+        }
 
-      const subjects = loadSubjects();
+        .reading-area { max-width: 920px; margin: 0 auto; background: transparent; min-height: 80vh; }
 
-      subjects.forEach((subj) => {
-        const card = document.createElement("div");
-        card.className = "card";
+        .q-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+            margin-bottom: 16px;
+            max-width: 100%;
+        }
 
-        const title = typeof subj === "string" ? subj : subj.name;
-        const id = typeof subj === "string" ? subj.toLowerCase().replace(/\s+/g, "-") : subj.id;
+        /* QUESTION BOX + ZOOM */
+        .question-box {
+            border: 1px solid #dbeafe;
+            background: #f8fafc;
+            border-radius: 12px;
+            overflow: hidden;
+            max-width: 100%;
+        }
 
-        card.onclick = () => {
-          window.location.href = `reader.html?subject=${encodeURIComponent(id)}`;
+        .question-header {
+            padding: 10px 14px;
+            background: #eff6ff;
+            border-bottom: 1px solid #dbeafe;
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #1d4ed8;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .question-viewport {
+            width: 100%;
+            max-height: 72vh;
+            overflow-y: auto;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 14px;
+            touch-action: pan-x pan-y;
+            position: relative;
+        }
+
+        .question-content {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #0f172a;
+            word-break: normal !important;
+            overflow-wrap: break-word !important;
+            hyphens: none;
+            transform-origin: top left;
+            will-change: transform;
+        }
+
+        /* ANSWER BOX WITH ZOOM */
+        .answer-box {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-left: 5px solid #10b981;
+            border-radius: 0 12px 12px 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #064e3b;
+            line-height: 1.65;
+            max-width: 100%;
+            overflow: hidden;
+        }
+
+        .answer-header {
+            padding: 10px 14px;
+            background: #dcfce7;
+            border-bottom: 1px solid #bbf7d0;
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #047857;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .answer-zoom-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        .zoom-btn {
+            background: #ffffff;
+            border: 1px solid #86efac;
+            color: #065f46;
+            font-weight: 800;
+            font-size: 12px;
+            padding: 4px 9px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s;
+            line-height: 1.2;
+        }
+        .zoom-btn:hover { background: #bbf7d0; }
+        .zoom-btn:active { transform: scale(0.95); }
+
+        .question-header .zoom-btn {
+            border-color: #93c5fd;
+            color: #1e40af;
+        }
+        .question-header .zoom-btn:hover { background: #dbeafe; }
+
+        .zoom-label {
+            background: #065f46;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            min-width: 48px;
+            text-align: center;
+        }
+        .question-header .zoom-label {
+            background: #1e40af;
+        }
+
+        .answer-viewport {
+            width: 100%;
+            max-height: 72vh;
+            overflow-y: auto;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 14px;
+            touch-action: pan-x pan-y;
+            position: relative;
+        }
+
+        .zoom-holder {
+            position: relative;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        .answer-zoom-stage {
+            transform-origin: top left;
+            will-change: transform;
+            width: 100%;
+            word-break: normal !important;
+            overflow-wrap: break-word !important;
+            hyphens: none;
+        }
+
+        .answer-viewport::-webkit-scrollbar,
+        .question-viewport::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .answer-viewport::-webkit-scrollbar-thumb,
+        .question-viewport::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 8px;
+        }
+
+        .question-content img, .answer-box img {
+            max-width: 100%; height: auto; border-radius: 8px;
+            margin: 12px 0; display: block; border: 1px solid #cbd5e1;
+        }
+
+        .question-content table,
+        .answer-box table {
+            display: table !important;
+            width: auto !important;
+            min-width: 480px;
+            max-width: none;
+            border-collapse: collapse !important;
+            table-layout: auto !important;
+            background: #fff !important;
+            font-size: 0.93rem;
+            margin: 10px 0;
+        }
+        .question-content tbody, .answer-box tbody { display: table-row-group !important; }
+        .question-content tr, .answer-box tr { display: table-row !important; }
+        .question-content td, .question-content th,
+        .answer-box td, .answer-box th {
+            display: table-cell !important;
+            border: 1px solid #cbd5e1 !important;
+            padding: 10px 12px !important;
+            text-align: left !important;
+            vertical-align: top !important;
+            min-width: 110px !important;
+            color: #0f172a !important;
+            white-space: normal !important;
+            word-break: normal !important;
+            overflow-wrap: break-word !important;
+        }
+        .question-content th, .answer-box th {
+            background-color: #f1f5f9 !important; font-weight: 700 !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-100">
+
+    <div class="watermark-overlay" id="watermark"></div>
+
+    <div id="focus-loss-overlay">
+        <i class="fa-solid fa-eye-slash text-6xl mb-4 text-red-500"></i>
+        <h1 class="text-3xl font-bold mb-2 font-sans">Screen Hidden for Security</h1>
+        <p class="text-gray-400 font-sans">Tap anywhere to continue reading.</p>
+    </div>
+
+    <!-- STUDENT LOGIN GATE -->
+    <div id="student-gate">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-7 font-sans">
+            <div class="text-center mb-5">
+                <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-3">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <span class="text-xs font-black uppercase tracking-wider text-blue-600">Concept Gate Nepal</span>
+                <h2 class="text-2xl font-black text-slate-900 mt-1">Student Login</h2>
+                <p class="text-slate-500 text-sm mt-1">Enter your <strong>paid email</strong> and password to unlock your class. Your email will be watermarked on every page.</p>
+            </div>
+
+            <form id="studentLoginForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+                    <input type="text" id="studentNameInput" required placeholder="e.g. Sita Sharma"
+                           class="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Paid Student Email</label>
+                    <input type="email" id="studentEmailInput" required placeholder="student@example.com"
+                           class="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+                    <input type="password" id="studentPasswordInput" required placeholder="Enter password"
+                           class="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500">
+                    <p class="text-[11px] text-slate-400 mt-1">Use your registered password, or <strong>123456</strong> if activated directly by admin.</p>
+                </div>
+
+                <p id="loginErrorMsg" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-lg p-3"></p>
+
+                <button type="submit" id="loginSubmitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-3 rounded-lg transition shadow-md">
+                    <i class="fa-solid fa-right-to-bracket mr-2"></i> Login & Open eBook
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Top Navigation -->
+    <nav class="bg-white border-b border-slate-200 fixed w-full top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between font-sans">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-black text-sm">CG</div>
+                <div class="hidden sm:block">
+                    <span class="font-black text-slate-800 leading-none block">Concept Gate Nepal</span>
+                    <span class="text-[10px] font-bold text-blue-600 uppercase">Premium eBook Portal</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span id="accessBadge" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200 hidden md:inline-flex items-center">
+                    <i class="fa-solid fa-circle-check mr-1"></i> <span id="accessBadgeText">Premium Unlocked</span>
+                </span>
+                <div class="text-right">
+                    <div id="navStudentName" class="text-xs font-bold text-slate-800 leading-tight">Student</div>
+                    <div id="navStudentEmail" class="text-[11px] text-blue-600 font-semibold leading-tight">student@example.com</div>
+                </div>
+                <button onclick="switchStudent()" title="Switch Student" class="text-slate-400 hover:text-blue-600 px-2">
+                    <i class="fa-solid fa-user-pen"></i>
+                </button>
+                <a href="index.html" class="text-slate-400 hover:text-red-500 px-1"><i class="fa-solid fa-right-from-bracket"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-24 pb-20 px-4 max-w-7xl mx-auto">
+
+        <!-- VIEW 1: CLASS SELECTION -->
+        <div id="view-classes">
+            <div class="text-center mb-10">
+                <h1 class="text-3xl font-black text-slate-900 font-sans mb-2">Welcome to Concept Gate Nepal</h1>
+                <p class="text-slate-500 font-sans max-w-2xl mx-auto">Select your unlocked class below to access complete syllabus notes and year-wise Old is Gold solutions.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Class 10 -->
+                <div id="card-class10" onclick="openClass('class10', 'Class 10 (SEE)')" class="relative bg-white rounded-2xl p-8 shadow-sm border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all duration-200 group text-center">
+                    <div id="lock-class10" class="hidden absolute top-4 right-4 bg-slate-800 text-white text-xs font-bold px-2.5 py-1 rounded-full">
+                        <i class="fa-solid fa-lock mr-1"></i> Locked
+                    </div>
+                    <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-full flex items-center justify-center text-3xl mb-6 mx-auto group-hover:scale-110 transition-transform shadow-lg"><i class="fa-solid fa-child"></i></div>
+                    <h3 class="font-black text-2xl text-slate-900 font-sans mb-2">Class 10</h3>
+                    <p class="font-bold text-blue-600 font-sans text-sm mb-4">SEE Preparation</p>
+                    <p class="text-sm text-slate-500 font-sans">Complete notes, solutions, and past papers for all SEE subjects.</p>
+                </div>
+
+                <!-- Class 11 & 12 -->
+                <div id="card-class11_12" onclick="openClass('class11_12', 'Class 11 & 12')" class="relative bg-white rounded-2xl p-8 shadow-sm border border-slate-200 hover:border-emerald-500 hover:shadow-md cursor-pointer transition-all duration-200 group text-center">
+                    <div id="lock-class11_12" class="hidden absolute top-4 right-4 bg-slate-800 text-white text-xs font-bold px-2.5 py-1 rounded-full">
+                        <i class="fa-solid fa-lock mr-1"></i> Locked
+                    </div>
+                    <div class="w-20 h-20 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white rounded-full flex items-center justify-center text-3xl mb-6 mx-auto group-hover:scale-110 transition-transform shadow-lg"><i class="fa-solid fa-user-graduate"></i></div>
+                    <h3 class="font-black text-2xl text-slate-900 font-sans mb-2">Class 11 & 12</h3>
+                    <p class="font-bold text-emerald-600 font-sans text-sm mb-4">Science & Management</p>
+                    <p class="text-sm text-slate-500 font-sans">Comprehensive guides for Physics, Chemistry, Accounts, and more.</p>
+                </div>
+
+                <!-- BBS 1st Year -->
+                <div id="card-bbs1" onclick="openClass('bbs1', 'BBS 1st Year')" class="relative bg-white rounded-2xl p-8 shadow-sm border border-slate-200 hover:border-amber-500 hover:shadow-md cursor-pointer transition-all duration-200 group text-center">
+                    <div id="lock-bbs1" class="hidden absolute top-4 right-4 bg-slate-800 text-white text-xs font-bold px-2.5 py-1 rounded-full">
+                        <i class="fa-solid fa-lock mr-1"></i> Locked
+                    </div>
+                    <div class="w-20 h-20 bg-gradient-to-br from-amber-500 to-orange-500 text-white rounded-full flex items-center justify-center text-3xl mb-6 mx-auto group-hover:scale-110 transition-transform shadow-lg"><i class="fa-solid fa-building-columns"></i></div>
+                    <h3 class="font-black text-2xl text-slate-900 font-sans mb-2">BBS 1st Year</h3>
+                    <p class="font-bold text-amber-600 font-sans text-sm mb-4">Tribhuvan University</p>
+                    <p class="text-sm text-slate-500 font-sans">Old is Gold solutions for MGT 201, 202, 203, 211, and 213.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: SUBJECT SELECTION -->
+        <div id="view-subjects" class="hidden">
+            <div class="mb-6">
+                <button onclick="backToClasses()" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold py-2 px-4 rounded-lg font-sans flex items-center gap-2 transition">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Classes
+                </button>
+            </div>
+
+            <div class="text-center mb-10">
+                <h1 id="subjectViewTitle" class="text-3xl font-black text-slate-900 font-sans mb-2">Class Name</h1>
+                <p class="text-slate-500 font-sans">Select a subject to view the year-wise solutions.</p>
+            </div>
+
+            <div id="subjectGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+
+        <!-- VIEW 3: YEAR SELECTION (ONLY YEARS WITH QUESTIONS FOR THIS SUBJECT) -->
+        <div id="view-years" class="hidden">
+            <div class="mb-6">
+                <button onclick="backToSubjects()" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold py-2 px-4 rounded-lg font-sans flex items-center gap-2 transition">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Subjects
+                </button>
+            </div>
+
+            <div class="text-center mb-10">
+                <h1 id="yearViewTitle" class="text-3xl font-black text-slate-900 font-sans mb-2">Subject Name</h1>
+                <p class="text-slate-500 font-sans">Select a year to view the Old is Gold Questions & Solutions.</p>
+            </div>
+
+            <div id="dynamicYearGrid" class="grid grid-cols-2 md:grid-cols-5 gap-4 max-w-5xl mx-auto">
+                <div class="col-span-full text-center py-8 text-slate-500 font-sans">
+                    <i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i>
+                    <p>Loading years...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 4: READING AREA (Q&A) -->
+        <div id="view-content" class="hidden">
+            <div class="mb-6 flex items-center justify-between flex-wrap gap-3 font-sans">
+                <button onclick="backToYears()" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold py-2 px-4 rounded-lg flex items-center gap-2 transition">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Years
+                </button>
+                <div class="text-xs sm:text-sm font-bold text-slate-500">
+                    <span id="breadcrumbClass">Class</span>
+                    <i class="fa-solid fa-chevron-right mx-1 text-[10px]"></i>
+                    <span id="breadcrumbSubject">Subject</span>
+                    <i class="fa-solid fa-chevron-right mx-1 text-[10px]"></i>
+                    <span id="breadcrumbYear" class="text-blue-600">Year</span>
+                </div>
+            </div>
+
+            <div class="reading-area">
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 mb-6 text-center">
+                    <h1 id="contentTitle" class="text-2xl sm:text-3xl font-black text-blue-950 font-sans">Questions & Solutions</h1>
+                    <p id="questionCountText" class="text-sm text-slate-500 mt-1 font-sans">0 Questions</p>
+
+                    <div class="flex justify-center gap-3 mt-4 font-sans flex-wrap">
+                        <button type="button" onclick="toggleAllAnswers(true)" class="text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3 py-2 rounded-lg border border-emerald-200">
+                            <i class="fa-solid fa-eye mr-1"></i> Show All Solutions
+                        </button>
+                        <button type="button" onclick="toggleAllAnswers(false)" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-lg border border-slate-300">
+                            <i class="fa-solid fa-eye-slash mr-1"></i> Hide All Solutions
+                        </button>
+                    </div>
+                </div>
+
+                <div id="dynamicQuestionsContainer" class="space-y-4">
+                    <div class="text-center py-10 text-slate-500 font-sans">
+                        <i class="fa-solid fa-spinner fa-spin text-3xl mb-3 text-blue-500"></i>
+                        <p>Loading questions from database...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- APP LOGIC -->
+    <script type="module">
+        import {
+            initializeApp
+        } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            query,
+            where,
+            getDocs,
+            doc,
+            getDoc,
+            setDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDydTDF5_DOC3BDH6YAbkcNu_NT0qmRcTc",
+            authDomain: "nepplaygaming.firebaseapp.com",
+            projectId: "nepplaygaming",
+            storageBucket: "nepplaygaming.firebasestorage.app",
+            messagingSenderId: "893565645520",
+            appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5"
         };
 
-        // NO question count shown, NO add/delete buttons
-        card.innerHTML = `
-          <div class="icon-circle">${fileIconSVG}</div>
-          <div class="card-title">${title}</div>
-        `;
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
 
-        grid.appendChild(card);
-      });
-    }
+        let currentClassId = '';
+        let currentClassName = '';
+        let currentSubjectId = '';
+        let currentSubjectName = '';
+        let studentAllowedClass = '';
+        let studentName = '';
+        let studentEmail = '';
 
-    // ==========================================
-    // RENDER: YEARS / ITEMS INSIDE A SUBJECT
-    // ==========================================
-    function renderSubjectItemsPage(subjectKey) {
-      const subjects = loadSubjects();
-      const found = subjects.find((s) => {
-        const id = typeof s === "string" ? s.toLowerCase().replace(/\s+/g, "-") : s.id;
-        return id === subjectKey;
-      });
-
-      const subjectName =
-        found && found.name ? found.name : subjectKey.replace(/-/g, " ").replace(/\b\w/g, l => l.toUpperCase());
-
-      document.getElementById("pageTitle").textContent = subjectName;
-      document.getElementById("subtitleText").textContent =
-        "Select a year to view the Old is Gold Questions & Solutions.";
-
-      const grid = document.getElementById("cardsGrid");
-      grid.innerHTML = "";
-
-      const yearsMap = loadYearsMap();
-      // STRICT FILTER: Only get years for this specific subject
-      const items = yearsMap[subjectKey] || [];
-
-      items.forEach((item) => {
-        const card = document.createElement("div");
-        card.className = "card";
-
-        // Handle both string items ("2079") and object items ({ year: "2079" })
-        const label = typeof item === "string" ? item : item.year;
-        card.onclick = () => {
-          window.location.href = `questions.html?subject=${encodeURIComponent(subjectKey)}&year=${encodeURIComponent(label)}`;
+        const classSubjects = {
+            'class10': [
+                { id: 'c10-math', name: 'Mathematics', icon: 'fa-calculator', color: 'blue' },
+                { id: 'c10-science', name: 'Science', icon: 'fa-flask', color: 'green' },
+                { id: 'c10-english', name: 'English', icon: 'fa-language', color: 'purple' },
+                { id: 'c10-nepali', name: 'Nepali', icon: 'fa-book', color: 'red' },
+                { id: 'c10-opt-math', name: 'Optional Mathematics', icon: 'fa-square-root-variable', color: 'indigo' },
+                { id: 'c10-computer', name: 'Computer Science', icon: 'fa-computer', color: 'cyan' },
+                { id: 'c10-social', name: 'Social Studies', icon: 'fa-globe', color: 'yellow' },
+                { id: 'c10-account', name: 'Accountancy', icon: 'fa-file-invoice-dollar', color: 'amber' }
+            ],
+            'class11_12': [
+                { id: 'c11-phy', name: 'Physics', icon: 'fa-atom', color: 'blue' },
+                { id: 'c11-chem', name: 'Chemistry', icon: 'fa-vial', color: 'green' },
+                { id: 'c11-bio', name: 'Biology', icon: 'fa-dna', color: 'purple' },
+                { id: 'c11-acc', name: 'Accountancy', icon: 'fa-file-invoice-dollar', color: 'yellow' },
+                { id: 'c11-eco', name: 'Economics', icon: 'fa-chart-line', color: 'red' }
+            ],
+            'bbs1': [
+                { id: 'mgt201', name: 'Business English', icon: 'fa-language', color: 'blue' },
+                { id: 'mgt202', name: 'Business Statistics', icon: 'fa-chart-pie', color: 'green' },
+                { id: 'mgt203', name: 'Microeconomics', icon: 'fa-coins', color: 'purple' },
+                { id: 'mgt211', name: 'Financial Accounting', icon: 'fa-calculator', color: 'yellow' },
+                { id: 'mgt213', name: 'Principles of Management', icon: 'fa-users-gear', color: 'red' }
+            ]
         };
 
-        // NO question count ("0 Qs" / "6 Qs") and NO delete buttons
-        card.innerHTML = `
-          <div class="icon-circle">${fileIconSVG}</div>
-          <div class="card-title">${label}</div>
-        `;
+        function isClassAllowed(classId) {
+            if (studentAllowedClass === 'all') return true;
+            return studentAllowedClass === classId;
+        }
 
-        grid.appendChild(card);
-      });
-    }
+        function updateClassCardsLockState() {
+            ['class10', 'class11_12', 'bbs1'].forEach(id => {
+                const lockEl = document.getElementById(`lock-${id}`);
+                const cardEl = document.getElementById(`card-${id}`);
+                if (!lockEl || !cardEl) return;
+                if (isClassAllowed(id)) {
+                    lockEl.classList.add('hidden');
+                    cardEl.classList.remove('opacity-60');
+                } else {
+                    lockEl.classList.remove('hidden');
+                    cardEl.classList.add('opacity-60');
+                }
+            });
+        }
 
-    // ==========================================
-    // INIT
-    // ==========================================
-    if (subjectParam) {
-      renderSubjectItemsPage(subjectParam.trim().toLowerCase());
-    } else {
-      renderSubjectsPage();
-    }
-  </script>
+        window.openClass = function(id, name) {
+            if (!isClassAllowed(id)) {
+                alert('🔒 This class is locked. You have not purchased access for this class. Please contact Concept Gate Nepal on WhatsApp to unlock it.');
+                return;
+            }
+            currentClassId = id; currentClassName = name;
+            document.getElementById('view-classes').classList.add('hidden');
+            document.getElementById('view-subjects').classList.remove('hidden');
+            document.getElementById('view-years').classList.add('hidden');
+            document.getElementById('view-content').classList.add('hidden');
+            document.getElementById('subjectViewTitle').innerText = name;
+
+            const grid = document.getElementById('subjectGrid');
+            grid.innerHTML = '';
+            classSubjects[id].forEach(sub => {
+                grid.innerHTML += `
+                    <div onclick="openSubject('${sub.id}', '${sub.name}')" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-${sub.color}-500 hover:shadow-md cursor-pointer transition-all duration-200 group">
+                        <div class="w-14 h-14 bg-${sub.color}-50 text-${sub.color}-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid ${sub.icon}"></i></div>
+                        <h3 class="font-black text-lg text-slate-900 font-sans mb-1">${sub.name}</h3>
+                        <span class="text-sm text-${sub.color}-600 font-bold font-sans">Open Subject <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                    </div>
+                `;
+            });
+            window.scrollTo(0, 0);
+        };
+
+        // ⭐ ONLY LOAD YEARS THAT ACTUALLY HAVE QUESTIONS FOR THIS SUBJECT (NO 0 Qs CARDS)
+        async function loadYearsForCurrentSubject() {
+            const grid = document.getElementById('dynamicYearGrid');
+            grid.innerHTML = `
+                <div class="col-span-full text-center py-8 text-slate-500 font-sans">
+                    <i class="fa-solid fa-spinner fa-spin text-2xl mb-2 text-amber-500"></i>
+                    <p>Loading available years...</p>
+                </div>
+            `;
+
+            const yearsMap = new Map();
+
+            try {
+                const qSnap = await getDocs(query(
+                    collection(db, "ebook_questions"),
+                    where("subject", "==", currentSubjectId)
+                ));
+
+                qSnap.forEach(d => {
+                    const data = d.data();
+                    const y = String(data.year || '').trim();
+                    if (!y) return;
+                    if (!yearsMap.has(y)) {
+                        yearsMap.set(y, { value: y, label: y });
+                    }
+                });
+            } catch (err) {
+                console.error('Could not load subject years:', err);
+                grid.innerHTML = `<div class="col-span-full text-center py-8 text-red-600 font-sans">Failed to load years: ${err.message}</div>`;
+                return;
+            }
+
+            if (yearsMap.size === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full p-8 bg-white border border-slate-200 rounded-2xl text-center text-slate-500 font-sans">
+                        No questions have been added for this subject yet.
+                    </div>
+                `;
+                return;
+            }
+
+            const yearsArr = Array.from(yearsMap.values()).sort((a, b) =>
+                a.value.localeCompare(b.value, undefined, { numeric: true })
+            );
+
+            grid.innerHTML = '';
+            yearsArr.forEach(y => {
+                grid.innerHTML += `
+                    <div onclick="openYear('${y.value}')" class="bg-white rounded-2xl p-6 shadow-sm border border-amber-200 hover:border-amber-500 cursor-pointer text-center group transition-all">
+                        <div class="w-14 h-14 bg-amber-400 text-white rounded-full flex items-center justify-center text-2xl mb-3 mx-auto group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </div>
+                        <h3 class="font-black text-2xl text-slate-900 font-sans">${y.label || y.value}</h3>
+                    </div>
+                `;
+            });
+        }
+
+        window.openSubject = async function(id, name) {
+            currentSubjectId = id; currentSubjectName = name;
+            document.getElementById('view-subjects').classList.add('hidden');
+            document.getElementById('view-years').classList.remove('hidden');
+            document.getElementById('view-content').classList.add('hidden');
+            document.getElementById('yearViewTitle').innerText = name;
+            window.scrollTo(0, 0);
+
+            await loadYearsForCurrentSubject();
+        };
+
+        // ============================================================
+        // ⭐ UNIVERSAL ZOOM ENGINE (Works on Chrome, Firefox, iOS, Android)
+        // ============================================================
+        const MIN_ZOOM = 0.5;
+        const MAX_ZOOM = 2.5;
+
+        function prepareZoomStage(viewport, holder, stage) {
+            if (!viewport || !holder || !stage) return;
+            const pad = 28;
+            const baseWidth = Math.max(240, viewport.clientWidth - pad);
+
+            stage.style.transform = 'none';
+            stage.style.width = baseWidth + 'px';
+
+            const naturalWidth = Math.max(baseWidth, stage.scrollWidth || stage.offsetWidth || baseWidth);
+            const naturalHeight = Math.max(1, stage.scrollHeight || stage.offsetHeight || 100);
+
+            stage.style.width = naturalWidth + 'px';
+
+            stage.dataset.naturalWidth = String(naturalWidth);
+            stage.dataset.naturalHeight = String(naturalHeight);
+
+            const cur = parseFloat(stage.dataset.zoom || '1') || 1;
+            setStageScale(holder, stage, null, cur);
+        }
+
+        function setStageScale(holder, stage, labelEl, scale) {
+            if (!holder || !stage) return;
+            const clamped = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, scale));
+            const naturalWidth = parseFloat(stage.dataset.naturalWidth || '0') || stage.offsetWidth || 300;
+            const naturalHeight = parseFloat(stage.dataset.naturalHeight || '0') || stage.offsetHeight || 100;
+
+            stage.style.transformOrigin = 'top left';
+            stage.style.transform = `scale(${clamped})`;
+
+            holder.style.width = Math.ceil(naturalWidth * clamped) + 'px';
+            holder.style.height = Math.ceil(naturalHeight * clamped) + 'px';
+
+            stage.dataset.zoom = clamped.toFixed(2);
+            if (labelEl) labelEl.textContent = Math.round(clamped * 100) + '%';
+        }
+
+        function prepareAllZoomStages() {
+            document.querySelectorAll('.question-viewport').forEach(vp => {
+                const holder = vp.querySelector('.zoom-holder');
+                const stage = vp.querySelector('.question-content');
+                const card = vp.closest('.q-card');
+                const label = card ? card.querySelector('.question-header .zoom-label') : null;
+                prepareZoomStage(vp, holder, stage);
+                const cur = parseFloat(stage?.dataset.zoom || '1') || 1;
+                if (stage && holder) setStageScale(holder, stage, label, cur);
+            });
+
+            document.querySelectorAll('.answer-viewport').forEach(vp => {
+                const holder = vp.querySelector('.zoom-holder');
+                const stage = vp.querySelector('.answer-zoom-stage');
+                const box = vp.closest('.answer-box');
+                const label = box ? box.querySelector('.answer-header .zoom-label') : null;
+                prepareZoomStage(vp, holder, stage);
+                const cur = parseFloat(stage?.dataset.zoom || '1') || 1;
+                if (stage && holder) setStageScale(holder, stage, label, cur);
+            });
+        }
+
+        window.zoomQuestion = function(btn, delta) {
+            const box = btn.closest('.question-box');
+            if (!box) return;
+            const holder = box.querySelector('.zoom-holder');
+            const stage = box.querySelector('.question-content');
+            const label = box.querySelector('.zoom-label');
+            const current = parseFloat(stage.dataset.zoom || '1');
+            setStageScale(holder, stage, label, current + delta);
+        };
+
+        window.resetQuestionZoom = function(btn) {
+            const box = btn.closest('.question-box');
+            if (!box) return;
+            const holder = box.querySelector('.zoom-holder');
+            const stage = box.querySelector('.question-content');
+            const label = box.querySelector('.zoom-label');
+            setStageScale(holder, stage, label, 1);
+        };
+
+        window.fitQuestion = function(btn) {
+            const box = btn.closest('.question-box');
+            if (!box) return;
+            const viewport = box.querySelector('.question-viewport');
+            const holder = box.querySelector('.zoom-holder');
+            const stage = box.querySelector('.question-content');
+            const label = box.querySelector('.zoom-label');
+
+            const pad = 28;
+            const availableWidth = Math.max(240, viewport.clientWidth - pad);
+            const naturalWidth = parseFloat(stage.dataset.naturalWidth || '0') || stage.scrollWidth || availableWidth;
+
+            const fitScale = naturalWidth > 0 ? Math.min(1, availableWidth / naturalWidth) : 1;
+            setStageScale(holder, stage, label, fitScale);
+        };
+
+        window.zoomAnswer = function(btn, delta) {
+            const answerBox = btn.closest('.answer-box');
+            if (!answerBox) return;
+            const holder = answerBox.querySelector('.zoom-holder');
+            const stage = answerBox.querySelector('.answer-zoom-stage');
+            const label = answerBox.querySelector('.zoom-label');
+            const current = parseFloat(stage.dataset.zoom || '1');
+            setStageScale(holder, stage, label, current + delta);
+        };
+
+        window.resetAnswerZoom = function(btn) {
+            const answerBox = btn.closest('.answer-box');
+            if (!answerBox) return;
+            const holder = answerBox.querySelector('.zoom-holder');
+            const stage = answerBox.querySelector('.answer-zoom-stage');
+            const label = answerBox.querySelector('.zoom-label');
+            setStageScale(holder, stage, label, 1);
+        };
+
+        window.fitAnswer = function(btn) {
+            const answerBox = btn.closest('.answer-box');
+            if (!answerBox) return;
+            const viewport = answerBox.querySelector('.answer-viewport');
+            const holder = answerBox.querySelector('.zoom-holder');
+            const stage = answerBox.querySelector('.answer-zoom-stage');
+            const label = answerBox.querySelector('.zoom-label');
+
+            const pad = 28;
+            const availableWidth = Math.max(240, viewport.clientWidth - pad);
+            const naturalWidth = parseFloat(stage.dataset.naturalWidth || '0') || stage.scrollWidth || availableWidth;
+
+            const fitScale = naturalWidth > 0 ? Math.min(1, availableWidth / naturalWidth) : 1;
+            setStageScale(holder, stage, label, fitScale);
+        };
+
+        window.openYear = async function(year) {
+            document.getElementById('view-years').classList.add('hidden');
+            document.getElementById('view-content').classList.remove('hidden');
+            document.getElementById('breadcrumbClass').innerText = currentClassName;
+            document.getElementById('breadcrumbSubject').innerText = currentSubjectName;
+            document.getElementById('breadcrumbYear').innerText = year;
+            document.getElementById('contentTitle').innerText = `${currentSubjectName} — ${year}`;
+
+            const container = document.getElementById('dynamicQuestionsContainer');
+            container.innerHTML = '<div class="text-center py-10 text-slate-500 font-sans"><i class="fa-solid fa-spinner fa-spin text-3xl mb-3 text-blue-500"></i><p>Loading questions...</p></div>';
+
+            try {
+                const q = query(
+                    collection(db, "ebook_questions"),
+                    where("subject", "==", currentSubjectId),
+                    where("year", "==", year)
+                );
+                const snap = await getDocs(q);
+
+                if (snap.empty) {
+                    document.getElementById('questionCountText').innerText = '0 Questions';
+                    container.innerHTML = '<div class="p-8 bg-white border border-slate-200 rounded-2xl text-center text-slate-500 font-sans">No questions have been added for this year yet.</div>';
+                    return;
+                }
+
+                const items = [];
+                snap.forEach(d => items.push(d.data()));
+                items.sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
+                document.getElementById('questionCountText').innerText = `${items.length} Question${items.length > 1 ? 's' : ''} Available`;
+
+                let html = '';
+                items.forEach((data, index) => {
+                    html += `
+                        <div class="q-card">
+                            <div class="p-4 sm:p-6 bg-white">
+
+                                <div class="question-box mb-4">
+                                    <div class="question-header">
+                                        <span class="flex items-center gap-2">
+                                            <span class="bg-blue-600 text-white text-xs font-black px-2 py-0.5 rounded font-sans">Q${index + 1}</span>
+                                            <span class="font-sans">Question</span>
+                                        </span>
+                                        <div class="answer-zoom-controls">
+                                            <button type="button" class="zoom-btn" onclick="zoomQuestion(this, -0.15)" title="Zoom Out">−</button>
+                                            <span class="zoom-label">100%</span>
+                                            <button type="button" class="zoom-btn" onclick="zoomQuestion(this, 0.15)" title="Zoom In">+</button>
+                                            <button type="button" class="zoom-btn" onclick="fitQuestion(this)" title="Fit to Screen Width">Fit</button>
+                                            <button type="button" class="zoom-btn" onclick="resetQuestionZoom(this)" title="Reset 100%">100%</button>
+                                        </div>
+                                    </div>
+                                    <div class="question-viewport">
+                                        <div class="zoom-holder">
+                                            <div class="question-content question-zoom-stage text-left" data-zoom="1">${data.question || ''}</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3 flex-wrap">
+                                    <button type="button" onclick="toggleAnswer(this)" class="answer-toggle-btn inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-lg transition shadow-sm">
+                                        <i class="fa-solid fa-eye"></i>
+                                        <span>Show Solution</span>
+                                    </button>
+                                    <span class="text-xs text-slate-400 font-sans">Tap to reveal solution (slide up/down & zoom)</span>
+                                </div>
+
+                                <div class="answer-wrapper hidden mt-4">
+                                    <div class="answer-box">
+                                        <div class="answer-header">
+                                            <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check"></i> Solution</span>
+                                            <div class="answer-zoom-controls">
+                                                <button type="button" class="zoom-btn" onclick="zoomAnswer(this, -0.15)" title="Zoom Out">−</button>
+                                                <span class="zoom-label">100%</span>
+                                                <button type="button" class="zoom-btn" onclick="zoomAnswer(this, 0.15)" title="Zoom In">+</button>
+                                                <button type="button" class="zoom-btn" onclick="fitAnswer(this)" title="Fit to Screen Width">Fit</button>
+                                                <button type="button" class="zoom-btn" onclick="resetAnswerZoom(this)" title="Reset 100%">100%</button>
+                                            </div>
+                                        </div>
+                                        <div class="answer-viewport">
+                                            <div class="zoom-holder">
+                                                <div class="answer-zoom-stage" data-zoom="1">
+                                                    <div>${data.answer || ''}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    `;
+                });
+
+                container.innerHTML = html;
+
+                requestAnimationFrame(() => {
+                    prepareAllZoomStages();
+                    setTimeout(prepareAllZoomStages, 300);
+                    setTimeout(prepareAllZoomStages, 900);
+                });
+
+                initPinchZoom();
+
+            } catch (error) {
+                console.error(error);
+                container.innerHTML = `<div class="p-6 bg-red-50 text-red-600 rounded-xl text-center font-sans">Error loading questions: ${error.message}</div>`;
+            }
+            window.scrollTo(0, 0);
+        };
+
+        // --- PINCH TO ZOOM ON MOBILE ---
+        let pinchState = { active: false, startDist: 0, startScale: 1, viewport: null, holder: null, stage: null, label: null };
+
+        function initPinchZoom() {
+            document.querySelectorAll('.answer-viewport, .question-viewport').forEach(vp => {
+                if (vp.dataset.pinchBound) return;
+                vp.dataset.pinchBound = 'true';
+
+                vp.addEventListener('touchstart', (e) => {
+                    if (e.touches.length === 2) {
+                        const holder = vp.querySelector('.zoom-holder');
+                        const stage = vp.querySelector('.answer-zoom-stage, .question-content');
+                        const parentBox = vp.closest('.answer-box, .question-box');
+                        const label = parentBox ? parentBox.querySelector('.zoom-label') : null;
+
+                        const dx = e.touches[0].clientX - e.touches[1].clientX;
+                        const dy = e.touches[0].clientY - e.touches[1].clientY;
+
+                        if (!stage.dataset.naturalWidth) {
+                            prepareZoomStage(vp, holder, stage);
+                        }
+
+                        pinchState = {
+                            active: true,
+                            startDist: Math.hypot(dx, dy),
+                            startScale: parseFloat(stage.dataset.zoom || '1') || 1,
+                            viewport: vp,
+                            holder,
+                            stage,
+                            label
+                        };
+                    }
+                }, { passive: true });
+
+                vp.addEventListener('touchmove', (e) => {
+                    if (pinchState.active && e.touches.length === 2) {
+                        e.preventDefault();
+                        const dx = e.touches[0].clientX - e.touches[1].clientX;
+                        const dy = e.touches[0].clientY - e.touches[1].clientY;
+                        const dist = Math.hypot(dx, dy);
+                        if (pinchState.startDist > 0) {
+                            const ratio = dist / pinchState.startDist;
+                            const newScale = pinchState.startScale * ratio;
+                            setStageScale(pinchState.holder, pinchState.stage, pinchState.label, newScale);
+                        }
+                    }
+                }, { passive: false });
+
+                vp.addEventListener('touchend', () => {
+                    pinchState.active = false;
+                });
+            });
+        }
+
+        window.addEventListener('resize', () => {
+            if (document.getElementById('view-content') && !document.getElementById('view-content').classList.contains('hidden')) {
+                prepareAllZoomStages();
+            }
+        });
+
+        window.toggleAnswer = function(btn) {
+            const card = btn.closest('.q-card');
+            if (!card) return;
+            const wrapper = card.querySelector('.answer-wrapper');
+            const span = btn.querySelector('span');
+            const icon = btn.querySelector('i');
+            const hint = card.querySelector('.pt-4 span.text-slate-400, .pt-4 span.text-xs');
+
+            if (wrapper.classList.contains('hidden')) {
+                wrapper.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    prepareAllZoomStages();
+                    setTimeout(prepareAllZoomStages, 200);
+                });
+                initPinchZoom();
+                btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+                btn.classList.add('bg-slate-700', 'hover:bg-slate-800');
+                span.textContent = 'Hide Solution';
+                icon.className = 'fa-solid fa-eye-slash';
+                if (hint) hint.textContent = 'Solution revealed — slide up/down or use zoom buttons';
+            } else {
+                wrapper.classList.add('hidden');
+                btn.classList.remove('bg-slate-700', 'hover:bg-slate-800');
+                btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+                span.textContent = 'Show Solution';
+                icon.className = 'fa-solid fa-eye';
+                if (hint) hint.textContent = 'Tap to reveal solution (slide up/down & zoom)';
+            }
+        };
+
+        window.toggleAllAnswers = function(show) {
+            document.querySelectorAll('.q-card').forEach(card => {
+                const wrapper = card.querySelector('.answer-wrapper');
+                const btn = card.querySelector('.answer-toggle-btn');
+                if (!wrapper || !btn) return;
+                const span = btn.querySelector('span');
+                const icon = btn.querySelector('i');
+                const hint = card.querySelector('.pt-4 span.text-xs');
+
+                if (show) {
+                    wrapper.classList.remove('hidden');
+                    btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+                    btn.classList.add('bg-slate-700', 'hover:bg-slate-800');
+                    span.textContent = 'Hide Solution';
+                    icon.className = 'fa-solid fa-eye-slash';
+                    if (hint) hint.textContent = 'Solution revealed — slide up/down or use zoom buttons';
+                } else {
+                    wrapper.classList.add('hidden');
+                    btn.classList.remove('bg-slate-700', 'hover:bg-slate-800');
+                    btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+                    span.textContent = 'Show Solution';
+                    icon.className = 'fa-solid fa-eye';
+                    if (hint) hint.textContent = 'Tap to reveal solution (slide up/down & zoom)';
+                }
+            });
+
+            if (show) {
+                requestAnimationFrame(() => {
+                    prepareAllZoomStages();
+                    setTimeout(prepareAllZoomStages, 250);
+                });
+                initPinchZoom();
+            }
+        };
+
+        window.backToClasses = function() {
+            document.getElementById('view-subjects').classList.add('hidden');
+            document.getElementById('view-classes').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        };
+        window.backToSubjects = function() {
+            document.getElementById('view-years').classList.add('hidden');
+            document.getElementById('view-subjects').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        };
+        window.backToYears = function() {
+            document.getElementById('view-content').classList.add('hidden');
+            document.getElementById('view-years').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        };
+
+        // --- STUDENT VERIFICATION ---
+        const loginForm = document.getElementById("studentLoginForm");
+        const nameInput = document.getElementById("studentNameInput");
+        const emailInput = document.getElementById("studentEmailInput");
+        const passwordInput = document.getElementById("studentPasswordInput");
+        const loginError = document.getElementById("loginErrorMsg");
+        const loginButton = document.getElementById("loginSubmitBtn");
+        const studentGate = document.getElementById("student-gate");
+        const watermarkDiv = document.getElementById("watermark");
+
+        function showLoginError(message) {
+            if (!loginError) return;
+            loginError.textContent = message;
+            loginError.className = "text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-lg p-3 block";
+        }
+
+        function clearLoginError() {
+            if (!loginError) return;
+            loginError.textContent = "";
+            loginError.classList.add("hidden");
+        }
+
+        function updateWatermark() {
+            if (!studentEmail) return;
+            document.getElementById('navStudentName').innerText = studentName || 'Student';
+            document.getElementById('navStudentEmail').innerText = studentEmail;
+
+            const badgeMap = {
+                'bbs1': 'BBS 1st Year Unlocked',
+                'class10': 'Class 10 Unlocked',
+                'class11_12': 'Class 11 & 12 Unlocked',
+                'all': 'All Classes Unlocked'
+            };
+            document.getElementById('accessBadgeText').innerText = badgeMap[studentAllowedClass] || 'Premium Unlocked';
+
+            let watermarkHTML = '';
+            const label = `${studentEmail} • ${studentName || 'Student'} • Concept Gate Nepal`;
+            for (let i = 0; i < 36; i++) {
+                watermarkHTML += `<span>${label}</span>`;
+            }
+            watermarkDiv.innerHTML = watermarkHTML;
+            watermarkDiv.style.display = "flex";
+        }
+
+        function showStudentAccess(name, email, classLevel) {
+            studentName = name || "Student";
+            studentEmail = email;
+            studentAllowedClass = classLevel || "bbs1";
+
+            localStorage.setItem("ebook_student_name", studentName);
+            localStorage.setItem("ebook_student_email", studentEmail);
+            localStorage.setItem("ebook_allowed_class", studentAllowedClass);
+
+            if (studentGate) studentGate.style.display = "none";
+            updateWatermark();
+            updateClassCardsLockState();
+        }
+
+        async function verifyAndLogin(email, password, nameVal) {
+            let authSuccess = false;
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                authSuccess = true;
+            } catch (authErr) {
+                console.warn("Firebase Auth login failed, trying Firestore paid_students check:", authErr.message);
+            }
+
+            const stuRef = doc(db, "paid_students", email);
+            const stuSnap = await getDoc(stuRef);
+
+            if (!stuSnap.exists()) {
+                if (authSuccess) await signOut(auth);
+                throw new Error("❌ This email is not activated yet. Please pay Rs. 250 via WhatsApp QR and contact Concept Gate Nepal admin.");
+            }
+
+            const data = stuSnap.data();
+            if (data.active === false) {
+                if (authSuccess) await signOut(auth);
+                throw new Error("❌ Your access is currently inactive. Please contact Concept Gate Nepal admin.");
+            }
+
+            if (!authSuccess) {
+                const storedPassword = String(data.password || "").trim();
+                const defaultPasswords = ["123456", email, String(data.phone || "").trim()].filter(Boolean);
+
+                if (storedPassword) {
+                    if (password !== storedPassword) {
+                        throw new Error("❌ Incorrect password. Please check your password or contact admin.");
+                    }
+                } else {
+                    if (!defaultPasswords.includes(password) && password.length < 4) {
+                        throw new Error("❌ Incorrect password. Use default 123456 or contact admin.");
+                    }
+                }
+            }
+
+            try {
+                await setDoc(doc(db, "ebook_users", email), {
+                    email,
+                    name: nameVal || data.name || "Student",
+                    paid: true,
+                    classLevel: data.classLevel || "bbs1",
+                    app: "concept_gate_nepal",
+                    lastLoginAt: serverTimestamp()
+                }, { merge: true });
+            } catch (logErr) {
+                console.warn("Could not update ebook_users:", logErr);
+            }
+
+            showStudentAccess(
+                nameVal || data.name || "Student",
+                email,
+                data.classLevel || "bbs1"
+            );
+        }
+
+        loginForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+            clearLoginError();
+
+            const nameVal = nameInput.value.trim();
+            const email = emailInput.value.trim().toLowerCase();
+            const password = passwordInput.value;
+
+            if (!nameVal) return showLoginError("Please enter your full name.");
+            if (!email) return showLoginError("Please enter your email address.");
+            if (!password) return showLoginError("Please enter your password (default: 123456).");
+
+            loginButton.disabled = true;
+            loginButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Verifying...';
+
+            try {
+                await verifyAndLogin(email, password, nameVal);
+            } catch (error) {
+                showLoginError(error.message || "Login failed. Please try again.");
+            } finally {
+                loginButton.disabled = false;
+                loginButton.innerHTML = '<i class="fa-solid fa-right-to-bracket mr-2"></i> Login & Open eBook';
+            }
+        });
+
+        onAuthStateChanged(auth, async function(user) {
+            if (user && user.email) {
+                const email = user.email.toLowerCase();
+                try {
+                    const stuSnap = await getDoc(doc(db, "paid_students", email));
+                    if (stuSnap.exists() && stuSnap.data().active !== false) {
+                        const data = stuSnap.data();
+                        showStudentAccess(
+                            nameInput.value.trim() || data.name || user.displayName || "Student",
+                            email,
+                            data.classLevel || "bbs1"
+                        );
+                        return;
+                    }
+                } catch (err) {
+                    console.error("Auth state paid check error:", err);
+                }
+                await signOut(auth);
+            } else {
+                studentAllowedClass = null;
+                studentName = "";
+                studentEmail = "";
+                if (studentGate) studentGate.style.display = "flex";
+                watermarkDiv.innerHTML = "";
+                watermarkDiv.style.display = "none";
+                updateClassCardsLockState();
+            }
+        });
+
+        window.switchStudent = async function() {
+            try { await signOut(auth); } catch (e) {}
+            studentAllowedClass = null;
+            studentName = "";
+            studentEmail = "";
+            localStorage.removeItem("ebook_student_name");
+            localStorage.removeItem("ebook_student_email");
+            localStorage.removeItem("ebook_allowed_class");
+
+            if (loginForm) loginForm.reset();
+            if (studentGate) studentGate.style.display = "flex";
+            if (watermarkDiv) {
+                watermarkDiv.innerHTML = "";
+                watermarkDiv.style.display = "none";
+            }
+            updateClassCardsLockState();
+            clearLoginError();
+        };
+
+        // --- SECURITY ---
+        document.addEventListener('contextmenu', event => event.preventDefault());
+
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'p' || e.key === 's')) {
+                e.preventDefault();
+                alert("Copying, printing, and saving are disabled for security.");
+            }
+            if (e.key === 'PrintScreen' || e.keyCode === 44) {
+                blurScreen();
+            }
+        });
+
+        window.addEventListener('blur', blurScreen);
+
+        function blurScreen() {
+            const overlay = document.getElementById('focus-loss-overlay');
+            overlay.style.display = 'flex';
+            try { navigator.clipboard.writeText(''); } catch (err) {}
+        }
+
+        const overlayEl = document.getElementById('focus-loss-overlay');
+        if (overlayEl) {
+            overlayEl.addEventListener('click', function() {
+                this.style.display = 'none';
+                window.focus();
+            });
+        }
+    </script>
 </body>
 </html>
