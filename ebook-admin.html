@@ -455,7 +455,7 @@
 
     <input type="file" id="directImageInput" accept="image/*" multiple style="display: none;">
 
-    <!-- 1. Admin Login + Dropdown + Visual Table Builder + Cloudinary Upload Logic -->
+    <!-- 1. GLOBAL SCRIPT: Login + Dropdown + Table Builder + Edit Mode + Cloudinary Upload Logic -->
     <script>
         const ADMIN_USERNAME = "concept";
         const ADMIN_PASSWORD = "concept@20$";
@@ -472,6 +472,19 @@
         window.editingQuestionId = null;
 
         let gridData = [];
+
+        // ⭐ GLOBAL HELPER (fixes Edit button error!)
+        window.ensureYearOptionExists = function(selectEl, yearVal) {
+            if (!selectEl || !yearVal) return;
+            const val = String(yearVal);
+            const exists = Array.from(selectEl.options).some(o => o.value === val);
+            if (!exists) {
+                const opt = document.createElement('option');
+                opt.value = val;
+                opt.textContent = val;
+                selectEl.appendChild(opt);
+            }
+        };
 
         window.showUploadToast = function(text, showSpinner = true) {
             const toast = document.getElementById('uploadToast');
@@ -632,27 +645,60 @@
             }
         });
 
+        // ⭐ FIXED: EDIT MODE (no ReferenceError, auto-starts editors if needed)
         window.enterEditMode = function(id, item) {
-            window.editingQuestionId = id;
-            classSelect.value = item.classLevel || '';
-            populateSubjects();
-            subjectSelect.value = item.subject || '';
-            ensureYearOptionExists(document.getElementById('year'), item.year || '');
-            document.getElementById('year').value = item.year || '';
+            try {
+                window.editingQuestionId = id;
 
-            if (window.editors.question && window.editors.answer) {
-                window.editors.question.$.html.set(item.question || '');
-                window.editors.answer.$.html.set(item.answer || '');
+                // Make sure editors exist
+                if ((!window.editors.question || !window.editors.answer) && typeof window.startAdminEditors === 'function') {
+                    window.startAdminEditors();
+                }
+
+                // Set Class & Subject
+                if (item.classLevel && classSubjects[item.classLevel]) {
+                    classSelect.value = item.classLevel;
+                    populateSubjects();
+                } else {
+                    classSelect.value = item.classLevel || '';
+                    populateSubjects();
+                }
+
+                if (item.subject) {
+                    ensureYearOptionExists(subjectSelect, item.subject);
+                    subjectSelect.value = item.subject;
+                }
+
+                // Set Year
+                const yearSelect = document.getElementById('year');
+                if (item.year) {
+                    ensureYearOptionExists(yearSelect, item.year);
+                    yearSelect.value = item.year;
+                }
+
+                // Load HTML into SunEditor
+                if (window.editors.question && window.editors.answer) {
+                    window.editors.question.$.html.set(item.question || '');
+                    window.editors.answer.$.html.set(item.answer || '');
+                }
+
+                // Update UI to Edit mode
+                document.getElementById('formCardTitle').innerText = 'Edit Question';
+                document.getElementById('saveBtn').innerHTML = '<i class="fa-solid fa-floppy-disk mr-2"></i> Update Question';
+                document.getElementById('editBanner').classList.remove('hidden');
+                document.getElementById('editBannerText').innerText = `Editing Question ID: ${id}`;
+
+                const statusMsg = document.getElementById('statusMsg');
+                statusMsg.classList.add('hidden');
+                statusMsg.textContent = '';
+
+                // Scroll up to Add/Edit form
+                document.getElementById('addSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            } catch (err) {
+                console.error('enterEditMode error:', err);
+                alert('Could not open edit mode: ' + err.message);
             }
-
-            document.getElementById('formCardTitle').innerText = 'Edit Question';
-            document.getElementById('saveBtn').innerHTML = '<i class="fa-solid fa-floppy-disk mr-2"></i> Update Question';
-            document.getElementById('editBanner').classList.remove('hidden');
-            document.getElementById('editBannerText').innerText = `Editing Question ID: ${id}`;
-
-            const statusMsg = document.getElementById('statusMsg');
-            statusMsg.classList.add('hidden');
-            document.getElementById('addSection').scrollIntoView({ behavior: 'smooth' });
         };
 
         window.exitEditMode = function(clearEditors = true) {
@@ -792,7 +838,7 @@
             closeTableBuilder();
         };
 
-        // ⭐ COMPRESS IMAGE (max 1080px, JPEG 0.7) so 16+ images stay fast & light
+        // ⭐ COMPRESS IMAGE (max 1080px, JPEG 0.7)
         async function compressImageFile(file, maxSide = 1080, quality = 0.7) {
             return new Promise((resolve, reject) => {
                 if (!file || !file.type.startsWith('image/')) {
@@ -833,7 +879,7 @@
         }
 
         // ⭐ UPLOAD TO CLOUDINARY (Unsigned Preset)
-        async function uploadImageFileToHost(file) {
+        window.uploadImageFileToHost = async function(file) {
             const compressedBlob = await compressImageFile(file, 1080, 0.7);
 
             const formData = new FormData();
@@ -853,10 +899,10 @@
                 throw new Error(data.error?.message || 'Cloudinary upload failed');
             }
             return data.secure_url;
-        }
+        };
 
         // ⭐ CONVERT ANY PASTED/EMBEDDED BASE64 IMAGES TO CLOUDINARY URLS
-        async function convertBase64ImagesToHostedUrls(html, statusCallback) {
+        window.convertBase64ImagesToHostedUrls = async function(html, statusCallback) {
             if (!html || !html.includes('data:image/')) return html;
 
             const imgRegex = /<img\b[^>]*src=["'](data:image\/[^"']+)["'][^>]*>/gi;
@@ -877,7 +923,7 @@
                     const res = await fetch(dataUrl);
                     const blob = await res.blob();
                     const file = new File([blob], `pasted-${count}.jpg`, { type: blob.type || 'image/jpeg' });
-                    const hostedUrl = await uploadImageFileToHost(file);
+                    const hostedUrl = await window.uploadImageFileToHost(file);
                     updatedHtml = updatedHtml.replace(fullTag, fullTag.replace(dataUrl, hostedUrl));
                 } catch (err) {
                     console.error('Base64 conversion error:', err);
@@ -886,7 +932,7 @@
                 }
             }
             return updatedHtml;
-        }
+        };
 
         const directImageInput = document.getElementById('directImageInput');
         window.triggerImageUpload = function(which) {
@@ -912,7 +958,7 @@
                     const progressText = `Uploading image ${i + 1} / ${files.length} to Cloudinary...`;
                     window.showUploadToast(progressText, true);
 
-                    const imageUrl = await uploadImageFileToHost(file);
+                    const imageUrl = await window.uploadImageFileToHost(file);
                     combinedHtml += `<img src="${imageUrl}" alt="Uploaded Image" style="max-width:100%;height:auto;border-radius:8px;margin:10px 0;display:block;"><p><br></p>`;
                 }
 
@@ -1047,18 +1093,6 @@
             try {
                 localStorage.setItem('cg_ebook_years', JSON.stringify(list));
             } catch (e) {}
-        }
-
-        function ensureYearOptionExists(selectEl, yearVal) {
-            if (!selectEl || !yearVal) return;
-            const val = String(yearVal);
-            const exists = Array.from(selectEl.options).some(o => o.value === val);
-            if (!exists) {
-                const opt = document.createElement('option');
-                opt.value = val;
-                opt.textContent = val;
-                selectEl.appendChild(opt);
-            }
         }
 
         function renderYearSelects() {
@@ -1251,7 +1285,7 @@
                 for (let i = 0; i < files.length; i++) {
                     const file = files[i];
                     window.showUploadToast(`Uploading ${i + 1}/${files.length} to Cloudinary...`, true);
-                    const hostedUrl = await uploadImageFileToHost(file);
+                    const hostedUrl = await window.uploadImageFileToHost(file);
                     results.push({
                         url: hostedUrl,
                         name: file.name,
@@ -1359,22 +1393,19 @@
                 let questionHTML = window.editors.question.$.html.get();
                 let answerHTML = window.editors.answer.$.html.get();
 
-                // Convert any Base64 images (pasted screenshots, etc.) to Cloudinary URLs
                 if (questionHTML.includes('data:image/')) {
-                    questionHTML = await convertBase64ImagesToHostedUrls(questionHTML, showStatus);
+                    questionHTML = await window.convertBase64ImagesToHostedUrls(questionHTML, showStatus);
                     window.editors.question.$.html.set(questionHTML);
                 }
                 if (answerHTML.includes('data:image/')) {
-                    answerHTML = await convertBase64ImagesToHostedUrls(answerHTML, showStatus);
+                    answerHTML = await window.convertBase64ImagesToHostedUrls(answerHTML, showStatus);
                     window.editors.answer.$.html.set(answerHTML);
                 }
 
-                // STRICT GUARD: Never allow Base64 images into Firestore
                 if (questionHTML.includes('data:image/') || answerHTML.includes('data:image/')) {
                     throw new Error('One or more images are still embedded as Base64. Please delete those images and insert them again using the "Insert Image" button.');
                 }
 
-                // Check size against Firestore 1MB limit
                 const totalBytes = new Blob([questionHTML, answerHTML]).size;
                 if (totalBytes > 900000) {
                     throw new Error(`Content is too large (${Math.round(totalBytes / 1024)} KB). Remove some very large text/tables and try again.`);
@@ -1393,7 +1424,7 @@
                         updatedAt: serverTimestamp()
                     });
                     showStatus('✅ Question updated successfully!', 'text-green-600');
-                    exitEditMode(true);
+                    window.exitEditMode(true);
                     document.getElementById('loadQuestionsBtn').click();
                     refreshDashboardStats();
                 } else {
@@ -1488,10 +1519,15 @@
                 });
 
                 manageList.querySelectorAll('.edit-q-btn').forEach(btn => {
-                    btn.addEventListener('click', () => {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
                         const id = btn.dataset.id;
                         const item = window.loadedQuestionsMap[id];
-                        if (item) window.enterEditMode(id, item);
+                        if (item) {
+                            window.enterEditMode(id, item);
+                        } else {
+                            alert('Question data not found. Please click Load Questions again.');
+                        }
                     });
                 });
 
@@ -1504,7 +1540,7 @@
                         try {
                             await deleteDoc(doc(db, "ebook_questions", id));
                             btn.closest('div.flex').remove();
-                            if (window.editingQuestionId === id) exitEditMode(true);
+                            if (window.editingQuestionId === id) window.exitEditMode(true);
                             manageStatus.textContent = '✅ Question deleted.';
                             manageStatus.className = 'mt-4 text-sm font-bold text-green-600 block';
                             refreshDashboardStats();
